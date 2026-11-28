@@ -19,12 +19,14 @@ import {
   renderLlmsTxt,
 } from "./render.mjs";
 import { validateSnapshot } from "./schema.mjs";
+import { renderMockup, renderAboutPage } from "./maquettes.mjs";
 import { INDEXNOW_KEY } from "./indexnow.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export async function build({
   snapshotPath = path.join(root, "content/published.json"),
   output = path.join(root, "dist"),
   assetRoot = root,
+  maquettes = process.env.HSC_MAQUETTES === "1",
 } = {}) {
   // Validate and render everything before touching last-known-good output.
   const raw = await readFile(snapshotPath, "utf8");
@@ -104,6 +106,19 @@ export async function build({
     await writeFile(path.join(stage, "index.html"), index);
     await writeFile(path.join(stage, "offres.html"), offers);
     await writeFile(path.join(stage, "llms.txt"), llms);
+    // Private homepage mockups: preview deployments only, not in the sitemap.
+    if (maquettes) {
+      await mkdir(path.join(stage, "maquettes"));
+      for (const id of ["a", "b", "c"])
+        await writeFile(
+          path.join(stage, "maquettes", `${id}.html`),
+          renderMockup(snapshot, id),
+        );
+      await writeFile(
+        path.join(stage, "maquettes", "a-propos.html"),
+        renderAboutPage(snapshot),
+      );
+    }
     await writeFile(path.join(stage, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
     if (articles.length) {
       await mkdir(path.join(stage, "blog"));

@@ -51,3 +51,11 @@ Sans JavaScript ou avec les animations réduites, chaque carte affiche son état
 ## Page Offres (/offres)
 
 Sept écrans : hero, tri des demandes, point du matin, rappel d’échéances, veille d’appels d’offres, conversation et contact. Source : `/home/hermes/Documents/AI consulting/OFFRES-PAGE.md`. Les durées « Mise en place » sont des hypothèses non validées à confirmer avec Zacaria avant production.
+
+## Maquettes « offre PME » (28/11, en attente du choix de Zacaria)
+
+Retour de Clotilde : l’offre est floue pour un dirigeant de TPE/PME et il manque des tarifs (référence : linai.fr). Trois accueils candidats, construits seulement en aperçu (`HSC_MAQUETTES=1 make build`, source `scripts/maquettes.mjs`, styles `client/assets/maquettes.css`) : `/maquettes/a` (proche de linai : hero résultat, ligne de prix, fondateur, démos avec prix, outils, méthode, grille de prix, engagements, contact), `/maquettes/b` (offre de lancement d’abord : « Trois PME auront leur assistant IA à moitié prix »), `/maquettes/c` (la plus courte : hero, tableau de prix, un bouton). `/maquettes/a-propos` reçoit le portfolio dev (bio, projets, conférences, notes) qui sort de l’accueil.
+
+- Prix HT provisoires (carte t_739d9c57, non validés) : tri des demandes 1 500 € (lancement 750 €), point du matin 900 € (450 €), rappel d’échéances 400 € (200 €), veille d’appels d’offres 900 € (450 €). Lancement : −50 % pour les 3 premières PME contre une mesure du temps gagné avant/après et l’accord d’être cité. Diagnostic 30 min gratuit, suivi optionnel 50 €/mois, coûts d’IA éventuels en plus.
+- Outils nommés : seulement ceux réellement pris en charge (Gmail, Google Sheets / Google Workspace via Apps Script, BOAMP). Outlook et Excel ne sont pas construits : la page invite à en parler au diagnostic.
+- Le build de production n’émet aucune maquette (test `tests/maquettes.test.mjs`). Après le choix : la variante retenue remplace `renderIndex`, les deux autres et ce dispositif sont supprimés.

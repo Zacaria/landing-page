@@ -1,0 +1,431 @@
+/* Private homepage mockups (HSC_MAQUETTES=1 builds only). */
+.mq-hero {
+  padding: 72px 0 48px;
+}
+.mq-hero h1 {
+  font-size: clamp(42px, 5.2vw, 76px);
+  max-width: 14em;
+}
+.mq-hero .hero-grid {
+  align-items: center;
+}
+.mq-short h1 {
+  max-width: 12em;
+}
+.mq-priceline {
+  margin-top: 22px;
+  font:
+    13px/1.7 "Geist Mono",
+    monospace;
+  color: #cfc9bb;
+}
+.mq-priceline a {
+  color: #d7f25c;
+}
+.mq-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+.mq-cta .offer-button {
+  font-weight: 700;
+}
+.mq-cta a:not(.offer-button) {
+  margin-top: 24px;
+}
+.mq-founder {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px 18px;
+  align-items: center;
+  border: 1px solid #373730;
+  border-radius: 12px;
+  padding: 18px;
+}
+.mq-founder img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  grid-row: span 2;
+}
+.mq-founder p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #d6d1c7;
+}
+.mq-founder a {
+  font:
+    12px/1.5 "Geist Mono",
+    monospace;
+  color: #d7f25c;
+}
+.mq-section {
+  padding: clamp(40px, 6vw, 72px) 0;
+  border-top: 1px solid var(--border);
+}
+.mq-section > h2,
+.mq-contact h2 {
+  font:
+    400 clamp(34px, 4.2vw, 56px)/1.02 "Instrument Serif",
+    serif;
+  letter-spacing: -0.02em;
+  margin: 10px 0 28px;
+  max-width: 18em;
+}
+.mq-section h2 em {
+  color: #d7f25c;
+}
+.mq-section > p:not(.mono):not(.mq-note) {
+  max-width: 40em;
+  color: #d6d1c7;
+}
+.mq-grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.mq-grid4 > div {
+  border-top: 1px solid #5a5a50;
+  padding-top: 14px;
+}
+.mq-grid4 h3,
+.mq-steps h3,
+.mq-deal h3 {
+  font:
+    400 28px/1.05 "Instrument Serif",
+    serif;
+  margin: 6px 0 8px;
+}
+.mq-grid4 p,
+.mq-steps p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #cfc9bb;
+}
+.mq-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.mq-from {
+  margin-top: 12px;
+  font:
+    13px/1.5 "Geist Mono",
+    monospace;
+  color: #cfc9bb;
+}
+.mq-from b {
+  color: #d7f25c;
+  font-weight: 500;
+}
+.mq-from s {
+  color: #8a867c;
+}
+.mq-more {
+  display: inline-block;
+  margin-top: 10px;
+  font:
+    12px/1.5 "Geist Mono",
+    monospace;
+}
+.mq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+.mq-chips li {
+  font:
+    500 13px/1 "Geist Mono",
+    monospace;
+  border: 1px solid #5a5a50;
+  border-radius: 999px;
+  padding: 10px 14px;
+}
+.mq-note {
+  margin-top: 18px;
+  font:
+    12.5px/1.6 "Geist Mono",
+    monospace;
+  color: #aaa597;
+  max-width: 60em;
+}
+.mq-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  counter-reset: step;
+}
+.mq-steps li {
+  border-top: 1px solid #5a5a50;
+  padding-top: 14px;
+  counter-increment: step;
+}
+.mq-steps li::before {
+  content: counter(step, lower-roman);
+  font:
+    500 11px/1.5 "Geist Mono",
+    monospace;
+  color: #aaa597;
+}
+.mq-prices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.mq-price {
+  border: 1px solid #383830;
+  border-radius: 16px;
+  background: #141412;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mq-price h3 {
+  font:
+    400 26px/1.05 "Instrument Serif",
+    serif;
+  min-height: 2.1em;
+}
+.mq-amount {
+  font:
+    400 52px/1 "Instrument Serif",
+    serif;
+}
+.mq-amount small {
+  font:
+    12px/1 "Geist Mono",
+    monospace;
+  color: #aaa597;
+}
+.mq-launch {
+  font:
+    13px/1.5 "Geist Mono",
+    monospace;
+  color: #d7f25c;
+}
+.mq-launch b {
+  font-weight: 500;
+}
+.mq-price p:last-child {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #cfc9bb;
+}
+.mq-banner {
+  margin-top: 20px;
+  display: flex;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  background: #d7f25c;
+  color: #0c0c0b;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.mq-banner b {
+  font:
+    700 12px/1.5 "Geist Mono",
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mq-banner p {
+  flex: 1 1 24em;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.mq-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+.mq-contact h2 {
+  margin-top: 0;
+}
+.mq-contact p {
+  color: #d6d1c7;
+  margin-top: 12px;
+}
+.mq-ticket {
+  border: 1px solid #d7f25c;
+  border-radius: 16px;
+  padding: 22px;
+  background: #141412;
+}
+.mq-ticket .mono {
+  color: #d7f25c;
+}
+.mq-ticket ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.mq-ticket li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #383830;
+}
+.mq-ticket li a {
+  font:
+    400 24px/1.1 "Instrument Serif",
+    serif;
+  text-decoration: none;
+}
+.mq-ticket li span {
+  font:
+    14px/1.2 "Geist Mono",
+    monospace;
+  white-space: nowrap;
+}
+.mq-ticket s {
+  color: #8a867c;
+}
+.mq-ticket b {
+  color: #d7f25c;
+  font-weight: 500;
+}
+.mq-deal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.mq-deal > div {
+  border: 1px solid #383830;
+  border-radius: 16px;
+  padding: 22px;
+}
+.mq-deal > div:last-child {
+  border-color: #d7f25c;
+}
+.mq-deal ul {
+  margin: 0;
+  padding-left: 1.1em;
+  color: #d6d1c7;
+}
+.mq-deal li + li {
+  margin-top: 8px;
+}
+.mq-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mq-table th,
+.mq-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 18px 12px 18px 0;
+  border-bottom: 1px solid #383830;
+}
+.mq-table thead th {
+  font:
+    500 11px/1.5 "Geist Mono",
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #aaa597;
+  padding-top: 0;
+}
+.mq-table tbody th a {
+  display: block;
+  font:
+    400 30px/1.05 "Instrument Serif",
+    serif;
+  text-decoration: none;
+}
+.mq-table tbody th span {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #cfc9bb;
+  max-width: 34em;
+}
+.mq-table td {
+  font:
+    400 34px/1 "Instrument Serif",
+    serif;
+  white-space: nowrap;
+}
+.mq-table td b {
+  font-weight: 400;
+  color: #d7f25c;
+}
+@media (max-width: 1000px) {
+  .mq-cards,
+  .mq-prices,
+  .mq-grid4,
+  .mq-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .mq-contact,
+  .mq-deal {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .mq-hero {
+    padding: 40px 0 32px;
+  }
+  .mq-cards,
+  .mq-prices,
+  .mq-grid4,
+  .mq-steps {
+    grid-template-columns: 1fr;
+  }
+  .mq-price h3 {
+    min-height: 0;
+  }
+  .mq-table thead {
+    display: none;
+  }
+  .mq-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid #383830;
+    padding: 16px 0;
+  }
+  .mq-table th,
+  .mq-table td {
+    border: 0;
+    padding: 4px 0;
+  }
+  .mq-table tbody th {
+    grid-column: 1 / -1;
+  }
+  .mq-table td::before {
+    display: block;
+    font:
+      500 10px/1.6 "Geist Mono",
+      monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #aaa597;
+  }
+  .mq-table td:nth-of-type(1)::before {
+    content: "À partir de";
+  }
+  .mq-table td:nth-of-type(2)::before {
+    content: "3 premières PME";
+  }
+  .mq-table td {
+    font-size: 30px;
+  }
+  .mq-ticket li a {
+    font-size: 20px;
+  }
+}

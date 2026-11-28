@@ -114,7 +114,7 @@ const homepageCopy = [
     "Écrivez-moi en deux lignes ce qui vous fait perdre du temps. Je vous réponds pour fixer un appel d’une demi-heure.",
   ],
 ];
-const specimens = [
+export const specimens = [
   {
     id: "tri",
     title: "Le tri des demandes",
@@ -206,9 +206,9 @@ const specimens = [
 function cards() {
   return `<section id="assistants" class="specimens" aria-label="Assistants en démonstration"><div class="cards">${specimens.map((card, index) => `<article class="card" data-demo="${card.id}"><div class="demo"><div class="bar"><span class="mono live">en direct</span><button type="button" class="mono restart" aria-label="Rejouer la démo : ${escape(card.title)}">⟲ rejouer</button></div><div class="demo-visual" role="img" aria-label="${escape(card.label)}">${card.visual}</div></div><div class="card-body"><span class="mono">0${index + 1}</span><h3>${escape(card.title)}</h3><p>${escape(card.text)}</p><div class="tags">${card.tags.map((tag) => `<span>${escape(tag)}</span>`).join("")}</div></div></article>`).join("")}</div><p class="offers-link"><a href="/offres">Voir les quatre offres →</a></p></section>`;
 }
-const interest = `<section class="interest" id="suivre"><h2>Un processus qui vous fait perdre du temps ?</h2><p>Je publie ce que j’apprends en regardant des processus réels de PME : ce qui se simplifie, ce qui ne vaut pas l’automatisation, ce que l’IA fait ou ne fait pas. Laissez votre courriel pour recevoir ces retours, et être prévenu si je prends de nouvelles missions de conseil.</p><form class="interest-form" method="post" action="https://interest.havesomecode.io/subscribe" data-interest><input type="hidden" name="source" value="landing" /><div class="field"><label for="interest-email">Votre courriel professionnel</label><input id="interest-email" type="email" name="email" autocomplete="email" placeholder="prenom@entreprise.fr" maxlength="254" required /></div><div class="trap" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div><div class="consent"><input id="interest-consent" type="checkbox" name="consent" value="on" required /><label for="interest-consent">Je souhaite recevoir par courriel l’actualité de HaveSomeCode sur le conseil IA pour les PME.</label></div><button type="submit">Je veux suivre</button><p class="interest-note">Seule votre adresse est enregistrée, uniquement pour ces courriels. Un lien de désinscription figure dans chacun. Détails dans la <a href="/confidentialite">politique de confidentialité</a>.</p><p class="interest-status" role="status" data-interest-status></p></form></section>`;
+export const interest = `<section class="interest" id="suivre"><h2>Un processus qui vous fait perdre du temps ?</h2><p>Je publie ce que j’apprends en regardant des processus réels de PME : ce qui se simplifie, ce qui ne vaut pas l’automatisation, ce que l’IA fait ou ne fait pas. Laissez votre courriel pour recevoir ces retours, et être prévenu si je prends de nouvelles missions de conseil.</p><form class="interest-form" method="post" action="https://interest.havesomecode.io/subscribe" data-interest><input type="hidden" name="source" value="landing" /><div class="field"><label for="interest-email">Votre courriel professionnel</label><input id="interest-email" type="email" name="email" autocomplete="email" placeholder="prenom@entreprise.fr" maxlength="254" required /></div><div class="trap" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div><div class="consent"><input id="interest-consent" type="checkbox" name="consent" value="on" required /><label for="interest-consent">Je souhaite recevoir par courriel l’actualité de HaveSomeCode sur le conseil IA pour les PME.</label></div><button type="submit">Je veux suivre</button><p class="interest-note">Seule votre adresse est enregistrée, uniquement pour ces courriels. Un lien de désinscription figure dans chacun. Détails dans la <a href="/confidentialite">politique de confidentialité</a>.</p><p class="interest-status" role="status" data-interest-status></p></form></section>`;
 
-function about(snapshot) {
+export function about(snapshot) {
   return `<section class="about" id="about"><div><h2>${escape(homepageCopy[1][0])}</h2><p>${escape(homepageCopy[1][1])}</p><ul class="markers"><li>Développeur</li><li>Lead technique</li><li>Club Med</li></ul><ul class="contact-links">${snapshot.site.contact.map((c) => `<li>${anchor(c.href, escape(c.label))}</li>`).join("")}</ul></div><img src="/assets/portrait-responsive/portrait-w_600.jpg" alt="Portrait de Zacaria Chtatar" /></section>`;
 }
 const contact = `<section class="contact-panel" id="contact"><h2>${escape(homepageCopy[2][0])}</h2><p>${escape(homepageCopy[2][1])}</p><p class="quick-links"><a href="${MISSION_HREF}">Discutons de votre projet</a></p><p><a href="mailto:z@havesomecode.io">z@havesomecode.io</a></p></section>`;
@@ -405,16 +405,16 @@ ${contact}
 const analyticsSnippet =
   '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "04f11759a0bd40a5900231a4e43dc019"}\'></script>';
 
-function document(title, description, path, content, snapshot, options) {
+export function document(title, description, path, content, snapshot, options) {
   return `<!doctype html>
 <html lang="fr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${escape(title)}</title><meta name="description" content="${escape(description)}" />
 ${options.preview ? '<meta name="robots" content="noindex, nofollow" />' : `<link rel="canonical" href="${ORIGIN}${escape(path)}" />`}
 <meta property="og:type" content="${path === "/" ? "website" : "article"}" /><meta property="og:title" content="${escape(title)}" /><meta property="og:description" content="${escape(description)}" /><meta property="og:image" content="${ORIGIN}/assets/social-card.png?v=2" /><meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/assets/favicon.ico" sizes="any" /><link rel="preload" href="/assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/assets/fonts/geist-regular.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin /><link rel="stylesheet" href="/assets/styles.css" />
-<link rel="stylesheet" href="/appearance-fallback.css" />${options.preview ? "" : '<link rel="stylesheet" href="/api/appearance?target=site" />'}
-${path === "/" && !options.preview ? structuredData(snapshot) : ""}<script src="/assets/theme-init.js"></script><script defer src="/assets/site.js"></script>${path === "/" ? '<script defer src="/assets/vendor/motion.js"></script><script defer src="/assets/specimens.js"></script>' : path === "/offres" ? '<script defer src="/assets/vendor/motion.js"></script><script defer src="/assets/offres.js"></script>' : ""}<script defer src="/assets/interest.js"></script>${options.preview ? "" : analyticsSnippet}</head><body>
-<a class="skip" href="#main-content">Aller au contenu</a><div class="outer"><div class="site">${options.preview ? '<p class="preview-banner" role="status">APERÇU PRIVÉ · Non publié</p>' : ""}${header(snapshot, path !== "/", path === "/offres")}<main id="main-content">${content}${path === "/" ? topics(snapshot) : path === "/offres" ? "" : sidebar(snapshot)}</main>${footer()}</div></div></body></html>\n`;
+<link rel="stylesheet" href="/appearance-fallback.css" />${options.stylesheet ? `<link rel="stylesheet" href="${escape(options.stylesheet)}" />` : ""}${options.preview ? "" : '<link rel="stylesheet" href="/api/appearance?target=site" />'}
+${path === "/" && !options.preview ? structuredData(snapshot) : ""}<script src="/assets/theme-init.js"></script><script defer src="/assets/site.js"></script>${path === "/" || options.demos ? '<script defer src="/assets/vendor/motion.js"></script><script defer src="/assets/specimens.js"></script>' : path === "/offres" ? '<script defer src="/assets/vendor/motion.js"></script><script defer src="/assets/offres.js"></script>' : ""}<script defer src="/assets/interest.js"></script>${options.preview ? "" : analyticsSnippet}</head><body>
+<a class="skip" href="#main-content">Aller au contenu</a><div class="outer"><div class="site">${options.preview ? '<p class="preview-banner" role="status">APERÇU PRIVÉ · Non publié</p>' : ""}${options.header ?? header(snapshot, path !== "/", path === "/offres")}<main id="main-content">${content}${options.header !== undefined || path === "/offres" ? "" : path === "/" ? topics(snapshot) : sidebar(snapshot)}</main>${footer()}</div></div></body></html>\n`;
 }
 function noteDate(article) {
   return article.originalPublication?.publishedAt ?? article.publishedAt;
@@ -429,7 +429,7 @@ function articleMeta(article, preview) {
 function row(article) {
   return `<li class="post" data-search="${escape(`${article.title} ${article.excerpt} ${article.topics.join(" ")}`)}" data-topics="${escape(JSON.stringify(article.topics))}">${anchor(`/blog/${article.slug}`, escape(article.title))}<span class="meta">${time(noteDate(article))}${article.topics.length ? ` · ${escape(article.topics.join(", "))}` : ""}</span></li>`;
 }
-function projects(snapshot) {
+export function projects(snapshot) {
   if (!snapshot.projects.length) return "";
   return `<section class="products" id="projects"><h2>Projets personnels</h2><div class="product-grid">${[
     ...snapshot.projects,
@@ -441,7 +441,7 @@ function projects(snapshot) {
     )
     .join("")}</div></section>`;
 }
-function talk() {
+export function talk() {
   return `<section class="updates" id="speaking"><h2>Conférences &amp; apprentissage</h2><p class="section-label">HaveSome…</p><ul class="post-list"><li class="post"><a href="https://havesomecode.github.io/havesome-oidc/">HaveSome OIDC</a><span class="meta">Guide interactif · 2026</span><p>OAuth 2.0, OIDC et PKCE à travers un parcours guidé et un laboratoire pratique.</p></li><li class="post"><a href="https://zacaria.github.io/havesome-worktrees/">HaveSome Worktrees</a><span class="meta">Slides · 2026</span><p>Isoler et relire le travail avec les worktrees Git, les agents IA et Codex.</p></li><li class="post"><a href="https://www.youtube.com/watch?v=eSo3e3ugn5g">Rust APIs</a><span class="meta">API Days Paris · 2023</span><p>Oubliez TypeScript : Rust pour construire des API robustes, rapides et économiques.</p><a class="source-link" href="https://havesome-rust-apidays.surge.sh/" aria-label="Voir les slides Rust APIs">Slides →</a></li></ul><a class="more" href="https://github.com/Zacaria/zacaria#links">Toutes les présentations →</a></section>`;
 }
 export function renderIndex(snapshot, options = {}) {
