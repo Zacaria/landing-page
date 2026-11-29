@@ -13,6 +13,7 @@ const MAIL = "z@havesomecode.io";
 const mailto = (subject) =>
   `mailto:${MAIL}?subject=${encodeURIComponent(subject)}`;
 const lowestLaunch = Math.min(...offers.map((o) => o.launch));
+const highestLaunch = Math.max(...offers.map((o) => o.launch));
 // The specimen demos, with the tender-watch card rebuilt for an SMB.
 const aoVisual = `<div class="veille-list"><p>Lundi 8 h · 3 retenues</p>${[
   ["Rénovation des menuiseries d’une école", "BOAMP · Vincennes"],
@@ -54,7 +55,7 @@ function variantB(snapshot) {
     .join(
       "",
     )}</ul><p class="mq-note">Prix « à partir de », hors taxes.</p></div></div></header>`;
-  const deal = `<section class="mq-section"><p class="mono">Le marché</p><h2>Ce que vous obtenez, <em>ce que je vous demande.</em></h2><div class="mq-deal"><div><h3>Vous obtenez</h3><ul><li>La mise en place à −50 %, de ${euro(lowestLaunch)} à ${euro(750)} HT selon l’assistant.</li><li>Le diagnostic de 30 minutes, gratuit.</li><li>Un assistant qui tourne dans votre propre compte, avec son mode d’emploi.</li></ul></div><div><h3>Je vous demande</h3><ul><li>De mesurer avec moi le temps passé sur la tâche, avant et après.</li><li>D’accepter que je cite votre entreprise et ce temps mesuré.</li></ul></div></div><p class="mq-note">${conditions}</p></section>`;
+  const deal = `<section class="mq-section"><p class="mono">Le marché</p><h2>Ce que vous obtenez, <em>ce que je vous demande.</em></h2><div class="mq-deal"><div><h3>Vous obtenez</h3><ul><li>La mise en place à −50 %, de ${euro(lowestLaunch)} à ${euro(highestLaunch)} HT selon l’assistant.</li><li>Le diagnostic de 30 minutes, gratuit.</li><li>Un assistant qui tourne dans votre propre compte, avec son mode d’emploi.</li></ul></div><div><h3>Je vous demande</h3><ul><li>De mesurer avec moi le temps passé sur la tâche, avant et après.</li><li>D’accepter que je cite votre entreprise et ce temps mesuré.</li></ul></div></div><p class="mq-note">${conditions}</p></section>`;
   const demos = `<section class="specimens mq-section" id="assistants" aria-label="Assistants en démonstration"><p class="mono">Au choix</p><h2>Quatre assistants, une tâche chacun.</h2>${offerCards({ launch: true })}</section>`;
   return [
     hero,

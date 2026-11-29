@@ -23,7 +23,7 @@
     "client/assets/vendor/motion.js": "d8b344a48578cb8616dad0110658017a1434cdb99873adc96d0efe64abc07e8c",
     "licenses/motion-MIT.txt": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1",
     "client/assets/offres.js": "1079d081a981610e46da4e69631784e3fcbcc91aff899b1d53dc76ae25ab87d0",
-    "scripts/home.mjs": "16b0a2b3a3f0b2982b1690f90e45eebaa42c59d3f59fdd30f6c89b93bb5b0ccb",
+    "scripts/home.mjs": "3947c01c12736cd99835a23df1cec45855ddd6aceecb99025094af863807e032",
     "scripts/offers.mjs": "47e999334bd853739a52b26544a39326d956b481995678a5a6c8792612650ee8",
     "client/assets/home.css": "bde71f7ec24877c0d28c0579a9a47bda8c83f6123521ea7b56a97bcea6c08a66"
   }
