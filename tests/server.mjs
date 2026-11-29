@@ -2,7 +2,11 @@
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { renderIndex, renderArticle } from "../scripts/render.mjs";
+import {
+  renderIndex,
+  renderArticle,
+  renderBlogIndex,
+} from "../scripts/render.mjs";
 import { fixture, historicalFixture } from "./fixtures.mjs";
 const root = path.resolve("dist");
 const types = {
@@ -17,7 +21,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://127.0.0.1");
   if (url.pathname === "/history-fixture") {
     res.setHeader("Content-Type", types[".html"]);
-    return res.end(renderIndex(historicalFixture()));
+    return res.end(renderBlogIndex(historicalFixture()));
   }
   if (
     ["/history-fixture/article", "/history-fixture/preview"].includes(

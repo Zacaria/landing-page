@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { historicalFixture as historical } from "./fixtures.mjs";
 import { pinSnapshot, validateSnapshot } from "../scripts/schema.mjs";
-import { renderArticle, renderIndex } from "../scripts/render.mjs";
+import { renderArticle, renderBlogIndex } from "../scripts/render.mjs";
 import { build } from "../scripts/build.mjs";
 import { mkdir, mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import path from "node:path";
@@ -28,7 +28,7 @@ test("static build retains original dates without attribution and fails closed w
     assert.ok(!article.includes(s.articles[0].originalPublication.url));
     assert.match(article, /datetime="2026-03-01T10:00:00.000Z"/);
     assert.match(
-      await readFile(path.join(output, "index.html"), "utf8"),
+      await readFile(path.join(output, "blog/index.html"), "utf8"),
       /2026-03-01<\/time>/,
     );
     s.articles[0].originalPublication.publishedAt = "9999-01-01T00:00:00.000Z";
@@ -46,7 +46,7 @@ test("static build retains original dates without attribution and fails closed w
 test("notes sort by plain original dates, not import time, alongside ordinary notes", () => {
   const s = historical();
   validateSnapshot(s);
-  const html = renderIndex(s);
+  const html = renderBlogIndex(s);
   assert.ok(
     html.indexOf('href="/blog/ordinary"') <
       html.indexOf('href="/blog/newer-import"'),

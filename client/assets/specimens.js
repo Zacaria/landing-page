@@ -96,40 +96,6 @@
       );
     });
   }
-  function prix(card, state) {
-    card.querySelectorAll(".prow").forEach((row, i) => {
-      const status = row.querySelector(".st");
-      const bar = row.querySelector(".new");
-      status.className = "st";
-      status.textContent = "en attente";
-      bar.style.visibility = "hidden";
-      schedule(
-        state,
-        () => {
-          bar.style.visibility = "visible";
-          state.animations.push(
-            animate(bar, { scaleX: [0, 1] }, { duration: 0.8 }),
-          );
-          const change = row.dataset.change;
-          if (change === "inchangé") {
-            status.textContent = change;
-          } else {
-            status.textContent = `${change} · à valider`;
-            status.classList.add("wait");
-            schedule(
-              state,
-              () => {
-                status.textContent = "validé ✓";
-                status.className = "st ok";
-              },
-              1800 + i * 250,
-            );
-          }
-        },
-        500 + i * 420,
-      );
-    });
-  }
   function echeance(card, state) {
     const cursor = card.querySelector(".cur");
     const toast = card.querySelector(".toast");
@@ -194,34 +160,7 @@
       2100,
     );
   }
-  function mails(card, state) {
-    const chips = card.querySelectorAll(".inbox-chip");
-    const draft = card.querySelector(".draft p");
-    const text = draft.textContent;
-    chips.forEach((chip) => (chip.style.visibility = "hidden"));
-    draft.textContent = "";
-    chips.forEach((chip, i) =>
-      schedule(
-        state,
-        () => {
-          chip.style.visibility = "visible";
-          state.animations.push(
-            animate(chip, { opacity: [0, 1], x: [12, 0] }, { duration: 0.3 }),
-          );
-        },
-        300 + i * 350,
-      ),
-    );
-    for (let i = 1; i <= text.length; i++)
-      schedule(
-        state,
-        () => {
-          draft.textContent = text.slice(0, i);
-        },
-        2500 + i * 25,
-      );
-  }
-  const registry = { tri, matin, prix, echeance, veille, mails };
+  const registry = { tri, matin, echeance, veille };
   function start(card) {
     stop(card);
     if (reduced.matches || document.hidden) return;

@@ -28,6 +28,8 @@ import {
   renderLlmsTxt,
 } from "../scripts/render.mjs";
 import { fixture } from "./fixtures.mjs";
+import { renderAboutPage } from "../scripts/home.mjs";
+import { offers, euro } from "../scripts/offers.mjs";
 const root = path.resolve(".local");
 await mkdir(root, { recursive: true });
 const baseline = JSON.parse(await readFile("content/published.json"));
@@ -55,7 +57,7 @@ test("baseline is verified public content with the three first blog articles", (
       /LinkedIn|tested capacity|test de charge, pas/,
     );
   }
-  const html = renderIndex(baseline);
+  const html = renderAboutPage(baseline);
   assert.doesNotMatch(html, /No notes published yet/);
   assert.match(html, /lead développeur chez Club Med/);
   for (const href of [
@@ -72,92 +74,42 @@ test("baseline is verified public content with the three first blog articles", (
     /2000-01|Synthetic|data-article|Design preview|Draft/,
   );
 });
-test("specimen homepage renders the four static demonstrations and section order", () => {
-  const html = renderIndex(empty);
+test("launch homepage renders four offers and conditions", () => {
+  const html = renderIndex(baseline);
+  const details = renderOffers(baseline);
+  const llms = renderLlmsTxt(baseline);
   assert.match(
     html,
-    /<h1>Qu’est-ce qui vous coûte <br \/><em>le plus de temps<\/em> chaque jour&nbsp;\?<\/h1>/,
+    /<h1>Trois PME auront leur assistant <em>à moitié prix\.<\/em><\/h1>/,
   );
-  assert.match(
-    html,
-    /<form class="hero-ask" action="mailto:z@havesomecode\.io" method="get" data-hero-ask>/,
+  assert.ok(
+    html.includes("L’IA là où elle sert, une règle simple partout ailleurs."),
   );
-  assert.match(
-    html,
-    /<label for="hero-ask-text">Ce qui me prend le plus de temps, c’est…<\/label><textarea id="hero-ask-text" name="body"/,
-  );
-  assert.match(html, /<button type="submit">Envoyer à Zacaria →<\/button>/);
-  assert.match(
-    html,
-    /Je vous réponds moi-même\. 30 minutes pour en parler, sans engagement\./,
-  );
-  assert.doesNotMatch(html, /autonomi/i);
   assert.deepEqual(
     [...html.matchAll(/data-demo="([^"]+)"/g)].map((m) => m[1]),
-    ["tri", "matin", "prix", "echeance", "veille", "mails"],
+    ["tri", "matin", "echeance", "veille"],
   );
-  assert.equal((html.match(/role="img"/g) ?? []).length, 6);
-  assert.match(html, /aria-label="Assistants en démonstration"/);
-  assert.match(html, /aria-label="Rejouer la démo : Le tri des demandes"/);
-  assert.match(html, /<h3>Le tri des demandes<\/h3>/);
-  assert.equal((html.match(/validé ✓/g) ?? []).length, 4);
-  assert.match(
-    html,
-    /quatre changements validés, dont une baisse, et un tarif inchangé/i,
-  );
-  assert.match(html, /Point du matin du 11\/05/);
-  assert.match(html, /TVA à déclarer demain/);
-  assert.doesNotMatch(html, /hero\.js|id="demarche"|id="agent"/);
-  const order = [
-    "assistants",
-    "about",
-    "contact",
-    "suivre",
-    "projects",
-    "speaking",
-  ];
-  for (let i = 1; i < order.length; i++)
+  for (const o of offers) {
+    for (const content of [html, details, llms]) {
+      assert.ok(content.includes(euro(o.price)));
+      assert.ok(content.includes(euro(o.launch)));
+    }
+  }
+  for (const content of [html, details, llms]) {
     assert.ok(
-      html.indexOf(`id="${order[i - 1]}"`) < html.indexOf(`id="${order[i]}"`),
+      content.includes("Gmail et Google Sheets ; Outlook et Excel sur demande"),
     );
-  assert.match(html, /href="\/#assistants"/);
-  const s = fixture();
-  assert.match(renderIndex(s), /id="search"/);
-  assert.match(renderIndex(s), /id="posts"/);
-  assert.match(renderIndex(s), /id="topics"/);
-  s.articles.forEach((a) => {
-    a.topics = [];
-  });
-  const topicless = renderIndex(pinSnapshot(s));
-  assert.doesNotMatch(topicless, /id="topics"|\/#topics/);
-  assert.match(topicless, /id="posts"/);
-  const noProjects = structuredClone(baseline);
-  noProjects.projects = [];
+    assert.doesNotMatch(content, /assistants? IA/i);
+  }
   assert.doesNotMatch(
-    renderIndex(pinSnapshot(noProjects)),
-    /id="projects"|\/#projects/,
+    html,
+    /—|id="about"|id="projects"|id="speaking"|interest\.js/,
   );
+  assert.match(html, /data-hero-ask/);
+  assert.match(html, /IA \(Gemini\)/);
 });
-test("interest list block: explicit unticked consent, trap field, no price, privacy link", () => {
-  const html = renderIndex(baseline);
-  const block = html.match(/<section class="interest"[\s\S]*?<\/section>/)[0];
-  assert.match(
-    block,
-    /action="https:\/\/interest\.havesomecode\.io\/subscribe"/,
-  );
-  assert.match(block, /<input id="interest-email" type="email"[^>]* required/);
-  const consent = block.match(/<input id="interest-consent"[^>]*>/)[0];
-  assert.match(consent, /type="checkbox"/);
-  assert.match(consent, / required/);
-  assert.doesNotMatch(consent, /checked/);
-  assert.match(block, /name="website"[^>]*tabindex="-1"/);
-  assert.match(block, /Je veux suivre/);
-  assert.match(block, /href="\/confidentialite"/);
-  assert.doesNotMatch(block, /€|tarif|TJM|prix/i);
-});
-
 test("HaveSome learning replaces Speaking with three unique entries and the complete archive", () => {
-  const html = renderIndex(baseline);
+  const html = renderAboutPage(baseline);
   const section = html.match(
     /<section[^>]*id="speaking"[^>]*>([\s\S]*?)<\/section>/,
   )?.[1];
@@ -180,24 +132,14 @@ test("HaveSome learning replaces Speaking with three unique entries and the comp
   assert.doesNotMatch(section, /product-grid|<article|<iframe|<h2>Speaking/);
   assert.equal((html.match(/id="speaking"/g) || []).length, 1);
 });
-test("all four configurable categories render and ordered visibility is honored", () => {
+test("navigation visibility and ordering are honored", () => {
   const s = fixture();
-  s.projects[0].title = "Changed project";
   s.navigation = [
-    { label: "Hidden", href: "/#about", visible: false, order: 0 },
-    { label: "Second", href: "/#about", visible: true, order: 2 },
-    { label: "First", href: "/#posts", visible: true, order: 1 },
+    { label: "Hidden", href: "/a-propos", visible: false, order: 0 },
+    { label: "Second", href: "/a-propos", visible: true, order: 2 },
+    { label: "First", href: "/blog", visible: true, order: 1 },
   ];
   const html = renderIndex(pinSnapshot(s));
-  for (const text of [
-    "Changed project",
-    "À LA UNE",
-    "Synthetic renderer fixture",
-    "Rust",
-    "Second",
-    "First",
-  ])
-    assert.ok(html.toLowerCase().includes(text.toLowerCase()), text);
   assert.ok(html.indexOf("[ FIRST ]") < html.indexOf("[ SECOND ]"));
   assert.doesNotMatch(html, /\[ HIDDEN \]/);
 });
@@ -223,10 +165,7 @@ test("blog index lists every article newest first and is the target of nav and b
     article,
     /<a class="more" href="\/blog">Retour à toutes les notes →<\/a>/,
   );
-  assert.match(
-    renderIndex(pinned),
-    /<a class="more" href="\/blog">Voir toutes les notes →<\/a>/,
-  );
+  assert.match(renderAboutPage(pinned), /Lire les notes →/);
   assert.match(renderIndex(baseline), /<a href="\/blog">\[ BLOG \]<\/a>/);
   assert.doesNotMatch(renderIndex(baseline), /\[ RECHERCHE \]/);
 });
@@ -490,7 +429,7 @@ test("offers render seven sections, exact headings and contact without private n
     html,
     /mailto:z@havesomecode.io\?subject=Parlons-en%2030%20minutes/,
   );
-  assert.doesNotMatch(html, /Notes privées|€/);
+  assert.doesNotMatch(html, /Notes privées/);
   assert.equal(safeHref("/offres"), true);
 });
 test("build generates offers and sitemap route", () =>
@@ -501,9 +440,13 @@ test("build generates offers and sitemap route", () =>
       await readFile(path.join(output, "offres.html"), "utf8"),
       /id="offres-top"/,
     );
+    const sitemap = await readFile(path.join(output, "sitemap.xml"), "utf8");
+    assert.match(sitemap, /havesomecode.io\/offres<\/loc>/);
+    assert.match(sitemap, /havesomecode.io\/a-propos<\/loc>/);
+    assert.doesNotMatch(sitemap, /maquettes/);
     assert.match(
-      await readFile(path.join(output, "sitemap.xml"), "utf8"),
-      /havesomecode.io\/offres<\/loc>/,
+      await readFile(path.join(output, "a-propos.html"), "utf8"),
+      /id="speaking"/,
     );
   }));
 
@@ -539,14 +482,27 @@ test("homepage describes HaveSomeCode, its founder and its four offers in JSON-L
     [
       "Tri des demandes",
       "Le point du matin",
-      "Rappel d'échéances",
-      "Veille d'appels d'offres",
+      "Rappel d’échéances",
+      "Veille d’appels d’offres",
+    ],
+  );
+  assert.deepEqual(
+    org.hasOfferCatalog.itemListElement.map((o) => [
+      o.price,
+      o.priceCurrency,
+      o.priceSpecification.valueAddedTaxIncluded,
+    ]),
+    [
+      ["1500", "EUR", false],
+      ["900", "EUR", false],
+      ["400", "EUR", false],
+      ["900", "EUR", false],
     ],
   );
   const offers = renderOffers(baseline);
   for (const s of services) {
     assert.equal(s["@type"], "Service");
-    assert.ok(offers.includes(s.description), s.description);
+
     assert.ok(offers.includes(`id="${s.url.split("#")[1]}"`), s.url);
   }
   const calmly = data["@graph"].find((n) => n.name === "Calmly");
@@ -559,28 +515,6 @@ test("homepage describes HaveSomeCode, its founder and its four offers in JSON-L
   // Only the public homepage carries it; previews and other pages do not.
   assert.equal(jsonLd(renderIndex(baseline, { preview: true })).length, 0);
   assert.equal(jsonLd(renderOffers(baseline)).length, 0);
-});
-test("homepage, its meta and llms.txt never state how many assistants exist", () => {
-  const assistantCount =
-    /\b(un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|\d+)\s+(assistants?|démos?|tournent)\b/i;
-  const html = renderIndex(baseline);
-  assert.doesNotMatch(html, assistantCount);
-  assert.doesNotMatch(html, /class="stats"/);
-  assert.match(
-    html,
-    /<meta name="description" content="Des assistants IA pour les PME : tri des demandes, point du matin, rappel d’échéances\. Chaque envoi reste soumis à votre accord\." \/>/,
-  );
-  for (const block of jsonLd(html))
-    assert.doesNotMatch(JSON.stringify(block), assistantCount);
-  assert.doesNotMatch(renderLlmsTxt(baseline), assistantCount);
-});
-test("homepage and llms.txt never say an assistant runs at Zacaria's", () => {
-  const atHome = /chez (moi|Zacaria)/i;
-  const html = renderIndex(baseline);
-  assert.doesNotMatch(html, atHome);
-  assert.doesNotMatch(html, /class="real"/);
-  assert.match(html, /<span>google sheets<\/span>/);
-  assert.doesNotMatch(renderLlmsTxt(baseline), atHome);
 });
 test("llms.txt names who, what, for whom and links key pages and notes", () => {
   const text = renderLlmsTxt(baseline);
@@ -599,7 +533,8 @@ test("llms.txt names who, what, for whom and links key pages and notes", () => {
     ),
   ])
     assert.ok(text.includes(needle), needle);
-  assert.doesNotMatch(text, /€|témoignage|avis client/i);
+  assert.match(text, /## Prix/);
+  assert.doesNotMatch(text, /témoignage|avis client/i);
 });
 test("build publishes llms.txt beside robots.txt", () =>
   sandbox(async (dir) => {

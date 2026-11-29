@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "files": {
-    "scripts/render.mjs": "6e7baab803e446813a4dce9cbefe4e83cbddae5d81e7cfbedffa232f96993fbc",
+    "scripts/render.mjs": "a59f2335121a903d2aacc616aefff1d2422bea90c08fa352cd97207f886ed760",
     "scripts/schema.mjs": "c3452d7c01a861d433161c9a82a1582ba2b8c7dfe6538ba897d299889910c975",
     "client/assets/styles.css": "4ae592d7b12f78e29de7bbcf2a20eb8d57d9f30d8fb6eda84c7946e500c7dcff",
     "client/assets/design-tokens.json": "7997e6d8b09646b6586ec54ec415a88b3f3538d9e972b6f110d5102af6faf977",
     "client/assets/theme-init.js": "a4186cc897008e9707d19962aa5531b63dad13dab4cf4362414ae1f6266d2916",
-    "client/assets/site.js": "404c2ef3e8044cad3cdabd462b13963bacb15b832af7004e822bc715d44f4812",
+    "client/assets/site.js": "abf0d8112eb46d7b4dc78660cfa1b48e427930cb5fc39991f1108ff55fb25e1c",
     "client/assets/fonts/geist-mono.woff2": "684ad5b531f81d43c1e8c7038262d5db7cdc1f68006e04d6c7769efa8d33c8cc",
     "client/assets/fonts/geist-regular.woff2": "12e7c80de776bc74044973a26bb96842ca4bfe9e16fc6128fa5c6420e8e1d8fc",
     "client/assets/fonts/geist-bold.woff2": "25c8b03dbf9668157bfb8448c0a8aa234d8c85222499295845035acbae184870",
@@ -15,13 +15,16 @@
     "licenses/geist-mono-OFL.txt": "17a3dc24a665b5fc448aa6997ced191fafd7424244d2e85608c4026e86324d53",
     "licenses/geist-OFL.txt": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
     "licenses/instrument-serif-OFL.txt": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521",
-    "content/published.json": "c679d3cb0d3e303ee0be0509ec9e534defde8e36793332597e222df1273aa56c",
+    "content/published.json": "60ea6a901aee25221cd2970102959d82cc29abbd1737ec58bbffb3c9eb622a17",
     "scripts/appearance.mjs": "0989933e349843f5f092302b55c1f8f5b274de80a1f5fc39bae51613d0abf82a",
     "appearance/catalogue.json": "8b32f175931264a4c7377e1fc61b148c3a51dceea88daf28c0878537f2aabcb9",
     "client/appearance-fallback.css": "dc185a1d648e4d3fa02192cda2879a18b12d8e6283ca19106a73483bd3cd4ce5",
-    "client/assets/specimens.js": "a6d47d7a4865510526a3c2c09575755f73601d23a1d1f5c56ed5ef0b36a470c1",
+    "client/assets/specimens.js": "0c5b7663fae314e9e50def67e2095ae8050f2ccdd51bb69b1e139260f0c8e2ea",
     "client/assets/vendor/motion.js": "d8b344a48578cb8616dad0110658017a1434cdb99873adc96d0efe64abc07e8c",
     "licenses/motion-MIT.txt": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1",
-    "client/assets/offres.js": "1079d081a981610e46da4e69631784e3fcbcc91aff899b1d53dc76ae25ab87d0"
+    "client/assets/offres.js": "1079d081a981610e46da4e69631784e3fcbcc91aff899b1d53dc76ae25ab87d0",
+    "scripts/home.mjs": "16b0a2b3a3f0b2982b1690f90e45eebaa42c59d3f59fdd30f6c89b93bb5b0ccb",
+    "scripts/offers.mjs": "47e999334bd853739a52b26544a39326d956b481995678a5a6c8792612650ee8",
+    "client/assets/home.css": "bde71f7ec24877c0d28c0579a9a47bda8c83f6123521ea7b56a97bcea6c08a66"
   }
 }

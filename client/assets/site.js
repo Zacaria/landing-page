@@ -27,66 +27,12 @@
   ask?.addEventListener("submit", (event) => {
     event.preventDefault();
     const text = ask.elements.body.value.trim();
+    const subject = ask.elements.subject?.value;
+    const params = [];
+    if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
+    if (text) params.push(`body=${encodeURIComponent(text)}`);
     window.location.href =
       "mailto:z@havesomecode.io" +
-      (text ? `?body=${encodeURIComponent(text)}` : "");
+      (params.length ? `?${params.join("&")}` : "");
   });
-
-  const input = document.getElementById("search");
-  if (!input) return;
-  const rows = [...document.querySelectorAll(".post[data-search]")];
-  const topicLinks = [...document.querySelectorAll("[data-topic-link]")];
-  let topic = "";
-  function filter() {
-    const query = input.value.trim().toLocaleLowerCase();
-    let count = 0;
-    rows.forEach((row) => {
-      const topics = JSON.parse(row.dataset.topics);
-      row.hidden = !(
-        row.dataset.search.toLocaleLowerCase().includes(query) &&
-        (!topic || topics.includes(topic))
-      );
-      if (!row.hidden) count++;
-    });
-    document.getElementById("posts-label").textContent = query
-      ? "RÉSULTATS :"
-      : topic
-        ? `NOTES ${topic.toUpperCase()} :`
-        : "DERNIÈRES NOTES :";
-    document.getElementById("no-results").hidden = !rows.length || count > 0;
-    document.getElementById("result-count").textContent =
-      `${count} ${count === 1 ? "note trouvée" : "notes trouvées"}`;
-    document.querySelectorAll("[data-featured]").forEach((el) => {
-      el.hidden = !!query || !!topic;
-    });
-    topicLinks.forEach((a) => {
-      if (a.dataset.topicLink === topic) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
-    });
-  }
-  input.addEventListener("input", filter);
-  topicLinks.forEach((a) =>
-    a.addEventListener("click", (event) => {
-      event.preventDefault();
-      topic = a.dataset.topicLink;
-      filter();
-    }),
-  );
-  document.querySelectorAll("[data-all]").forEach((a) =>
-    a.addEventListener("click", (event) => {
-      event.preventDefault();
-      topic = "";
-      input.value = "";
-      filter();
-      document.getElementById("posts").scrollIntoView();
-    }),
-  );
-  // Topic links on article pages still work as normal navigable links.
-  const requestedTopic = new URLSearchParams(location.search).get("topic");
-  if (
-    requestedTopic &&
-    topicLinks.some((a) => a.dataset.topicLink === requestedTopic)
-  )
-    topic = requestedTopic;
-  filter();
 })();

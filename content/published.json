@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "1818c19143bdd063853bcb6a7de6266d9360b373b8717a12b8d64e620fef1517",
+  "revision": "c9ead0d4bb936612b10f6dfd435ff2815b78130f36b4c86082033806c760d4d9",
   "articles": [
     {
       "schemaVersion": 1,
@@ -329,52 +329,34 @@
   },
   "navigation": [
     {
-      "label": "Assistants",
-      "href": "/#assistants",
+      "label": "Offres",
+      "href": "/offres",
       "visible": true,
       "order": 0
+    },
+    {
+      "label": "Tarifs",
+      "href": "/#tarifs",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "label": "À propos",
+      "href": "/a-propos",
+      "visible": true,
+      "order": 2
     },
     {
       "label": "Blog",
       "href": "/blog",
       "visible": true,
-      "order": 2
-    },
-    {
-      "label": "Projets",
-      "href": "/#projects",
-      "visible": true,
       "order": 3
-    },
-    {
-      "label": "Recherche",
-      "href": "/#search",
-      "visible": false,
-      "order": 4
-    },
-    {
-      "label": "Sujets",
-      "href": "/#topics",
-      "visible": true,
-      "order": 5
-    },
-    {
-      "label": "À propos",
-      "href": "/#about",
-      "visible": true,
-      "order": 6
     },
     {
       "label": "Contact",
       "href": "/#contact",
       "visible": true,
-      "order": 7
-    },
-    {
-      "label": "Offres",
-      "href": "/offres",
-      "visible": true,
-      "order": 1
+      "order": 4
     }
   ]
 }

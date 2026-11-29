@@ -1,6 +1,6 @@
 # Interest list (conseil IA)
 
-Form on www.havesomecode.io (`#suivre`, rendered by `scripts/render.mjs`, enhanced by `client/assets/interest.js`) posting to a separate Cloudflare Worker, `hsc-interest`, at https://interest.havesomecode.io. Source: `workers/interest/`. Not part of the Vercel build (`.vercelignore`).
+The homepage no longer contains an interest form. The separate deployed Cloudflare Worker `hsc-interest` remains at https://interest.havesomecode.io to serve existing confirmation and unsubscribe links. Source: `workers/interest/`. Not part of the Vercel build (`.vercelignore`).
 
 Texts and schema come from the owner's `listes-interet/` drafts. Double opt-in, no price, one purpose (news about HaveSomeCode's AI consulting for SMEs).
 

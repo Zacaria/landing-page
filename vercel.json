@@ -6,7 +6,7 @@
   "redirects": [
     {
       "source": "/about",
-      "destination": "/#about",
+      "destination": "/a-propos",
       "permanent": true
     }
   ],

@@ -60,9 +60,9 @@ class PublicSiteAcceptance(unittest.TestCase):
         self.assertNotIn('Manrope', css)
 
     def test_homepage_order_and_private_notes(self):
-        ids = ['assistants', 'about', 'contact', 'suivre', 'projects', 'speaking', 'posts']
+        ids = ['tarifs', 'assistants', 'contact']
         self.assertEqual([i for i in self.page.ids if i in ids], ids)
-        self.assertIn('<h1>Qu’est-ce qui vous coûte <br /><em>le plus de temps</em> chaque jour&nbsp;?</h1>', self.source)
+        self.assertIn('<h1>Trois PME auront leur assistant <em>à moitié prix.</em></h1>', self.source)
         self.assertNotIn('Notes privées pour Zacaria', self.source)
         self.assertNotIn('—', self.source)
 
@@ -73,7 +73,7 @@ class PublicSiteAcceptance(unittest.TestCase):
                      'https://www.youtube.com/watch?v=eSo3e3ugn5g', 'https://cv.havesomecode.io/',
                      'https://www.linkedin.com/in/zacariachtatar/', 'mailto:z@havesomecode.io',
                      '/confidentialite'):
-            self.assertIn(href, self.page.links)
+            self.assertIn(href, Page((OUTPUT / 'a-propos.html').read_text()).links)
 
     def test_all_local_links_assets_and_anchors_resolve(self):
         self.assertEqual(len(self.page.ids), len(set(self.page.ids)))
@@ -96,9 +96,9 @@ class PublicSiteAcceptance(unittest.TestCase):
 
     def test_legacy_about_redirect_privacy_and_404_remain(self):
         about = (OUTPUT / 'about.html').read_text()
-        self.assertIn('url=/#about', about)
+        self.assertIn('url=/a-propos', about)
         config = json.loads((ROOT / 'vercel.json').read_text())
-        self.assertIn({'source': '/about', 'destination': '/#about', 'permanent': True}, config['redirects'])
+        self.assertIn({'source': '/about', 'destination': '/a-propos', 'permanent': True}, config['redirects'])
         self.assertTrue(config['cleanUrls'])
         privacy = (OUTPUT / 'linkedin-editorial-scout-privacy.html').read_bytes()
         self.assertEqual(privacy, (ROOT / 'client/linkedin-editorial-scout-privacy.html').read_bytes())
@@ -106,9 +106,12 @@ class PublicSiteAcceptance(unittest.TestCase):
 
     def test_no_private_projection_or_fixture_is_packaged(self):
         paths = [str(p.relative_to(OUTPUT)) for p in OUTPUT.rglob('*') if p.is_file()]
+        for html in OUTPUT.rglob('*.html'):
+            self.assertNotIn('—', html.read_text(), str(html))
         for value in paths:
             self.assertNotIn('published.json', value)
             self.assertNotIn('fixture', value)
+            self.assertNotIn('maquettes', value)
             self.assertNotIn('preview', value)
             self.assertNotIn('.env', value)
         for private in ('notionPageId', 'sourceVersion', 'Evidence and context', 'NOTION_TOKEN', 'api/admin', 'Draft/Blog'):

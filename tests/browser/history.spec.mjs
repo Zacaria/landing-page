@@ -6,15 +6,15 @@ for (const width of [390, 1440]) {
   }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/history-fixture");
-    await expect(page.locator("#posts .post > a")).toHaveText([
+    await expect(page.locator(".blog-index .post > a")).toHaveText([
       "Ordinary note",
       "Newer import",
       "Older import",
     ]);
     await expect(
-      page.locator("#posts .post").last().locator(".meta time"),
+      page.locator(".blog-index .post").last().locator(".meta time"),
     ).toHaveText("2026-03-01");
-    await expect(page.locator("#posts")).not.toContainText("LinkedIn");
+    await expect(page.locator(".blog-index")).not.toContainText("LinkedIn");
     await page.goto("/history-fixture/article");
     const meta = page.locator(".article-meta");
     await expect(meta.locator("a")).toHaveCount(0);
