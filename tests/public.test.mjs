@@ -74,7 +74,23 @@ test("baseline is verified public content with the three first blog articles", (
     /2000-01|Synthetic|data-article|Design preview|Draft/,
   );
 });
-test("launch homepage renders four offers and conditions", () => {
+test("agent devis is present with its price and draft-only promise", () => {
+  const offer = offers.find((o) => o.id === "agent-devis");
+  assert.ok(offer);
+  assert.equal(offer.price, 1800);
+  assert.equal(offer.launch, 900);
+  for (const text of [
+    renderIndex(baseline),
+    renderOffers(baseline),
+    renderLlmsTxt(baseline),
+  ]) {
+    assert.match(text, /Agent devis/);
+    assert.ok(text.includes(euro(1800)));
+    assert.ok(text.includes(euro(900)));
+    assert.match(text, /n’envoie rien/);
+  }
+});
+test("launch homepage renders five offers and conditions", () => {
   const html = renderIndex(baseline);
   const details = renderOffers(baseline);
   const llms = renderLlmsTxt(baseline);
@@ -87,7 +103,7 @@ test("launch homepage renders four offers and conditions", () => {
   );
   assert.deepEqual(
     [...html.matchAll(/data-demo="([^"]+)"/g)].map((m) => m[1]),
-    ["tri", "matin", "echeance", "veille"],
+    ["tri", "matin", "echeance", "veille", "devis"],
   );
   for (const o of offers) {
     for (const content of [html, details, llms]) {
@@ -415,16 +431,17 @@ test("offers render seven sections, exact headings and contact without private n
     "point-du-matin",
     "rappel-echeances",
     "veille-appels-offres",
+    "agent-devis",
     "conversation",
     "contact",
   ])
     assert.match(html, new RegExp(`id="${id}"`));
   assert.match(
     html,
-    /Quatre petites choses qui font gagner du temps à votre équipe/,
+    /Cinq petites choses qui font gagner du temps à votre équipe/,
   );
   for (const dt of ["Je vous livre", "Vous gardez", "Mise en place"])
-    assert.equal(html.split(`<dt>${dt}</dt>`).length - 1, 4);
+    assert.equal(html.split(`<dt>${dt}</dt>`).length - 1, 5);
   assert.match(
     html,
     /mailto:z@havesomecode.io\?subject=Parlons-en%2030%20minutes/,
@@ -456,7 +473,7 @@ function jsonLd(html) {
   ];
   return blocks.map((m) => JSON.parse(m[1]));
 }
-test("homepage describes HaveSomeCode, its founder and its four offers in JSON-LD", () => {
+test("homepage describes HaveSomeCode, its founder and its five offers in JSON-LD", () => {
   const [data, ...extra] = jsonLd(renderIndex(baseline));
   assert.equal(extra.length, 0);
   assert.equal(data["@context"], "https://schema.org");
@@ -484,6 +501,7 @@ test("homepage describes HaveSomeCode, its founder and its four offers in JSON-L
       "Le point du matin",
       "Rappel d’échéances",
       "Veille d’appels d’offres",
+      "Agent devis",
     ],
   );
   assert.deepEqual(
@@ -497,6 +515,7 @@ test("homepage describes HaveSomeCode, its founder and its four offers in JSON-L
       ["900", "EUR", false],
       ["400", "EUR", false],
       ["900", "EUR", false],
+      ["1800", "EUR", false],
     ],
   );
   const offers = renderOffers(baseline);

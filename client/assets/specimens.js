@@ -160,7 +160,8 @@
       2100,
     );
   }
-  const registry = { tri, matin, echeance, veille };
+  // The quote draft types its subject then reveals the PDF, like the morning mail.
+  const registry = { tri, matin, echeance, veille, devis: matin };
   function start(card) {
     stop(card);
     if (reduced.matches || document.hidden) return;

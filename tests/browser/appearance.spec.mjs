@@ -151,7 +151,7 @@ test("owner bands recolor the current hero without changing homepage geometry or
     geometry = current;
     backgrounds.push(measured.background);
     await expect(page.locator(".announcement, .rail")).toHaveCount(0);
-    await expect(page.locator(".card")).toHaveCount(4);
+    await expect(page.locator(".card")).toHaveCount(5);
     await expect(page.locator(".topline")).toBeVisible();
     await expect(page.locator(".hero h1")).toHaveText(
       "Trois PME auront leur assistant à moitié prix.",

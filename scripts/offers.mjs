@@ -35,10 +35,19 @@ export const offers = [
     launch: 450,
     tags: ["BOAMP", "règle simple"],
   },
+  {
+    id: "agent-devis",
+    demo: "devis",
+    name: "Agent devis",
+    text: "Une demande arrive : l’agent prépare le devis PDF et le brouillon de réponse. Il n’envoie rien.",
+    price: 1800,
+    launch: 900,
+    tags: ["Gmail", "Google Sheets", "IA (Gemini)", "devis PDF"],
+  },
 ];
 
 export const euro = (n) =>
   `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")}\u00a0€`;
-export const conditions = `Diagnostic de 30 minutes gratuit. Suivi optionnel : ${euro(50)} HT par mois. Pour le tri des demandes, l’IA de Google (Gemini) est facturée à votre nom, selon l’usage.`;
+export const conditions = `Diagnostic de 30 minutes gratuit. Suivi optionnel : ${euro(50)} HT par mois. Pour le tri des demandes et l’agent devis, l’IA de Google (Gemini) est facturée à votre nom, selon l’usage.`;
 export const launchDeal =
   "−50 % pour les 3 premières PME. En échange, on mesure ensemble le temps gagné avant et après, et vous acceptez que je cite votre entreprise.";

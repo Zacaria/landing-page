@@ -105,7 +105,11 @@
   color: #cfc9bb;
 }
 .mq-cards {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* The quote agent closes the grid on a wide card: 3 + 2 on desktop, 2 + 2 + 1 on tablet. */
+.mq-cards #agent-devis {
+  grid-column: span 2;
 }
 .mq-from {
   margin-top: 12px;
@@ -386,6 +390,9 @@
   .mq-grid4,
   .mq-steps {
     grid-template-columns: 1fr;
+  }
+  .mq-cards #agent-devis {
+    grid-column: auto;
   }
   .mq-price h3 {
     min-height: 0;

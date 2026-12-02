@@ -1110,6 +1110,47 @@ main > section > h2 {
 .mail-entry {
   display: block;
 }
+.devis-pdf {
+  display: grid;
+  gap: 3px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: #f4efe4;
+  color: #1c1c19;
+  border-radius: 4px;
+  font:
+    500 9.5px/1.2 "Geist Mono",
+    monospace;
+}
+.devis-pdf b {
+  color: #b5452a;
+}
+.devis-pdf span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.devis-pdf i {
+  font-style: normal;
+}
+.devis-pdf .devis-total {
+  border-top: 1px solid #1c1c19;
+  padding-top: 3px;
+  font-weight: 700;
+}
+.devis-hold {
+  display: inline-block;
+  margin-top: 8px;
+  font:
+    500 9px/1 "Geist Mono",
+    monospace;
+  text-transform: uppercase;
+  color: #d7f25c;
+}
+.devis-hold[hidden],
+.devis-pdf[hidden] {
+  display: none;
+}
 .mail-reveal[hidden] {
   display: none;
 }
@@ -1284,7 +1325,7 @@ main > section > h2 {
 }
 .offer-fan {
   position: relative;
-  min-height: 410px;
+  min-height: 500px;
   counter-reset: sheet;
 }
 .offer-sheet {
@@ -1335,6 +1376,11 @@ main > section > h2 {
   top: 222px;
   left: 27%;
   transform: rotate(3deg);
+}
+.sheet-5 {
+  top: 322px;
+  left: 9%;
+  transform: rotate(1deg);
 }
 .offer-section {
   display: grid;

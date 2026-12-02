@@ -56,7 +56,7 @@ function variantB(snapshot) {
       "",
     )}</ul><p class="mq-note">Prix « à partir de », hors taxes.</p></div></div></header>`;
   const deal = `<section class="mq-section"><p class="mono">Le marché</p><h2>Ce que vous obtenez, <em>ce que je vous demande.</em></h2><div class="mq-deal"><div><h3>Vous obtenez</h3><ul><li>La mise en place à −50 %, de ${euro(lowestLaunch)} à ${euro(highestLaunch)} HT selon l’assistant.</li><li>Le diagnostic de 30 minutes, gratuit.</li><li>Un assistant qui tourne dans votre propre compte, avec son mode d’emploi.</li></ul></div><div><h3>Je vous demande</h3><ul><li>De mesurer avec moi le temps passé sur la tâche, avant et après.</li><li>D’accepter que je cite votre entreprise et ce temps mesuré.</li></ul></div></div><p class="mq-note">${conditions}</p></section>`;
-  const demos = `<section class="specimens mq-section" id="assistants" aria-label="Assistants en démonstration"><p class="mono">Au choix</p><h2>Quatre assistants, une tâche chacun.</h2>${offerCards({ launch: true })}</section>`;
+  const demos = `<section class="specimens mq-section" id="assistants" aria-label="Assistants en démonstration"><p class="mono">Au choix</p><h2>Un assistant par tâche.</h2>${offerCards({ launch: true })}</section>`;
   return [
     hero,
     `${deal}${demos}${tools}${contact("Offre de lancement", "Une des trois places vous intéresse&nbsp;?")}`,
@@ -68,7 +68,7 @@ export function renderHome(snapshot, options = {}) {
   const [head, content] = variantB(snapshot);
   return document(
     "HaveSomeCode · Des assistants pour PME, prix affichés",
-    "Trois PME auront leur assistant à moitié prix : tri des demandes avec l’IA, point du matin, rappel d’échéances, veille d’appels d’offres. Gmail et Google Sheets ; Outlook et Excel sur demande.",
+    "Trois PME auront leur assistant à moitié prix : tri des demandes avec l’IA, point du matin, rappel d’échéances, veille d’appels d’offres et agent devis. Gmail et Google Sheets ; Outlook et Excel sur demande.",
     "/",
     content,
     snapshot,

@@ -14,8 +14,8 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(page.locator(".hero-sub").first()).toHaveText(
       "L’IA là où elle sert, une règle simple partout ailleurs.",
     );
-    await expect(page.locator(".card")).toHaveCount(4);
-    await expect(page.locator("#tarifs li")).toHaveCount(4);
+    await expect(page.locator(".card")).toHaveCount(5);
+    await expect(page.locator("#tarifs li")).toHaveCount(5);
     await expect(
       page
         .getByRole("navigation", { name: "Navigation principale" })
@@ -32,7 +32,7 @@ for (const width of [1440, 768, 390, 320]) {
     await page.getByRole("link", { name: "[ OFFRES ]" }).click();
     await expect(
       page.locator(".offer-copy dt", { hasText: "Prix" }),
-    ).toHaveCount(4);
+    ).toHaveCount(5);
   });
 }
 test("Uncommon identity uses editorial serif, above-hero navigation and local fonts", async ({
@@ -162,7 +162,7 @@ test("JavaScript disabled: all useful destinations and auto-dark content remain 
   });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:8793/");
-  await expect(page.locator(".card")).toHaveCount(4);
+  await expect(page.locator(".card")).toHaveCount(5);
   await expect(page.locator(".bin b")).toHaveText(["3", "2", "1"]);
   await expect(page.locator(".toast")).toContainText("demain");
   await expect(page.locator('[data-demo="matin"] .mail')).toContainText(
@@ -251,8 +251,8 @@ for (const width of [1280, 390, 320])
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto("/offres");
-    await expect(page.locator("[data-offer-visual]")).toHaveCount(4);
-    await expect(page.locator(".offer-reveal")).toHaveCount(13);
+    await expect(page.locator("[data-offer-visual]")).toHaveCount(5);
+    await expect(page.locator(".offer-reveal")).toHaveCount(16);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
