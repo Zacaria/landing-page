@@ -4,7 +4,7 @@
 import { authorized, recordClick, weeklyReport } from "./clicks.mjs";
 
 export const LIST = "havesomecode-conseil-ia";
-export const CONSENT_VERSION = "v1-2026-11-20";
+export const CONSENT_VERSION = "v2-2026-12-03";
 export const CONSENT_TEXT =
   "Je souhaite recevoir par courriel l’actualité de HaveSomeCode sur le conseil IA pour les entrepreneurs.";
 
