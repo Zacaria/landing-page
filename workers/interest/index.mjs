@@ -1,5 +1,7 @@
 // Interest list for www.havesomecode.io: double opt-in, one-click unsubscribe.
 // Cloudflare Worker + D1. See ../../docs/interest-list.md.
+// Also counts link clicks on the site (POST /click, GET /report): ./clicks.mjs.
+import { authorized, recordClick, weeklyReport } from "./clicks.mjs";
 
 export const LIST = "havesomecode-conseil-ia";
 export const CONSENT_VERSION = "v1-2026-11-20";
@@ -394,6 +396,19 @@ export async function purge(env, now = Date.now()) {
 
 export async function handle(request, env, now = Date.now()) {
   const url = new URL(request.url);
+  if (url.pathname === "/click" && request.method === "POST")
+    return ALLOWED_ORIGINS.includes(request.headers.get("Origin"))
+      ? recordClick(request, env, now, corsHeaders(request))
+      : new Response(null, { status: 403 });
+  if (url.pathname === "/report" && request.method === "GET")
+    return authorized(request, env)
+      ? new Response(await weeklyReport(env, now), {
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "no-store",
+          },
+        })
+      : new Response("Unauthorized", { status: 401 });
   if (request.method === "OPTIONS" && url.pathname === "/subscribe")
     return new Response(null, {
       status: 204,
