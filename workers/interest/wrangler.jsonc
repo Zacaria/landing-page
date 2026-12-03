@@ -18,7 +18,9 @@
   "vars": {
     "PUBLIC_ORIGIN": "https://interest.havesomecode.io",
     "SITE_ORIGIN": "https://www.havesomecode.io",
-    "MAIL_FROM": "zacaria@mail.havesomecode.io"
+    "MAIL_FROM": "zacaria@mail.havesomecode.io",
+    "CF_ACCOUNT_ID": "a9810618a62922b9e27799339c9ee2c4",
+    "CF_SITE_TAG": "4b24a41dbef145e5b45bdf230f6684b9"
   },
   "triggers": { "crons": ["30 3 * * *"] },
   "observability": { "enabled": false }

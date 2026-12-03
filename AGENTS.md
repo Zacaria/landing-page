@@ -30,3 +30,5 @@ Read the shared file below before changing this project. Its development rules a
 Record project-specific corrections in this project's `## Lessons` section, not in the shared file.
 
 ## Lessons
+
+- When changing `client/assets/site.js`, refresh its sha256 in `scripts/renderer-manifest.json`, or `npm test` fails on renderer drift. Click counting (beacon, Worker `/click` and `/report`, weekly Discord cron) is described in `docs/clicks.md`.
