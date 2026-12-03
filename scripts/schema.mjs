@@ -159,15 +159,6 @@ function articleContent(a) {
 function snapshotContent(s) {
   return {
     schemaVersion: 1,
-    projects: s.projects.map((p) => ({
-      slug: p.slug,
-      title: p.title,
-      description: p.description,
-      href: p.href,
-      featured: p.featured,
-      order: p.order,
-      ...("image" in p ? { image: p.image } : {}),
-    })),
     site: {
       contact: s.site.contact.map((c) => ({ label: c.label, href: c.href })),
       selectedSlugs: s.site.selectedSlugs,
@@ -293,8 +284,8 @@ export function validateArticle(article) {
 export function validateSnapshot(snapshot) {
   object(
     snapshot,
-    ["schemaVersion", "revision", "articles", "projects", "site", "navigation"],
-    ["schemaVersion", "revision", "articles", "projects", "site", "navigation"],
+    ["schemaVersion", "revision", "articles", "site", "navigation"],
+    ["schemaVersion", "revision", "articles", "site", "navigation"],
     "root",
   );
   if (snapshot.schemaVersion !== 1) fail("schemaVersion");
@@ -302,23 +293,6 @@ export function validateSnapshot(snapshot) {
   list(snapshot.articles, 500, "articles");
   snapshot.articles.forEach(validateArticle);
   unique(snapshot.articles, (a) => a.slug, "articles");
-  list(snapshot.projects, 100, "projects");
-  snapshot.projects.forEach((p) => {
-    object(
-      p,
-      ["slug", "title", "description", "href", "image", "featured", "order"],
-      ["slug", "title", "description", "href", "featured", "order"],
-      "project",
-    );
-    slug(p.slug, "project.slug");
-    text(p.title, 200, "project.title");
-    text(p.description, 2000, "project.description", true);
-    href(p.href, "project.href");
-    bool(p.featured, "project.featured");
-    order(p.order, "project.order");
-    if ("image" in p) asset(p.image, "project.image");
-  });
-  unique(snapshot.projects, (p) => p.slug, "projects");
   object(
     snapshot.site,
     ["contact", "selectedSlugs"],

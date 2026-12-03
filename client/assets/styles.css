@@ -220,34 +220,6 @@ main > section > h2 {
   margin: 12px 0;
   max-width: 740px;
 }
-.product-grid {
-  display: grid;
-}
-.product {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr) auto;
-  gap: 16px 32px;
-  align-items: start;
-  padding: 24px 0;
-}
-.product + .product {
-  border-top: 1px solid var(--border);
-}
-.product h3 {
-  font:
-    400 30px/1.2 "Instrument Serif",
-    serif;
-  letter-spacing: -0.02em;
-}
-.product p {
-  font-size: 16px;
-  color: var(--muted-foreground);
-}
-.product img {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: auto;
-}
 .source-link {
   display: inline-flex;
   align-items: center;
@@ -547,10 +519,6 @@ main > section > h2 {
   }
 }
 @media (max-width: 600px) {
-  .product {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
   .intro {
     font-size: 17px;
     margin: 0 0 24px;

@@ -86,7 +86,7 @@ components:
 
 On 22 October 2026, the owner replaced the CV/Sandstone direction with `https://webdev.teknium.io/#react` (Uncommon Web), then accepted a HaveSomeCode adaptation. Keep the recruiter-focused content cleanup: name, hands-on role, professional evidence and direct CV/contact access before personal experiments. This accepts the reference direction, not a production release or article publication.
 
-The homepage follows `docs/homepage-script.md`: the launch offer, assistant demonstrations, prices, tools and contact; biography and portfolio are on /a-propos. The demonstrations have accessible static final states and optional replayable animation.
+The homepage follows `docs/homepage-script.md`: the launch offer, assistant demonstrations, prices, tools and contact; biography is on /a-propos and projects are on /projets. The demonstrations have accessible static final states and optional replayable animation.
 
 Use Instrument Serif for the name and large section/project titles, including an italic accent; Geist Sans for reading; Geist Mono for compact metadata and process-step numbering; homepage section headings are unnumbered. Capture the real reference at desktop/mobile dimensions and compare its bottom-weighted hero, above-hero navigation, restrained surfaces and thin rules—not only its palette. Locally bundle licensed fonts; no network font dependency. Keep the attached CV private and do not turn the homepage into its chronology.
 
@@ -94,13 +94,13 @@ The inspected reference is a custom HTML/CSS/JavaScript shell; `#react` is a cat
 
 ## Composition and behavior
 
-Use a left-aligned editorial frame up to 1200px, a black full-bleed hero, ivory serif headline, lime accent and navigation above the hero. Specimen cards remain readable without JavaScript or motion and at 320px without horizontal overflow. Present each project once in a compact ruled list.
+Use a left-aligned editorial frame up to 1200px, a black full-bleed hero, ivory serif headline, lime accent and navigation above the hero. Specimen cards remain readable without JavaScript or motion and at 320px without horizontal overflow. Present each project once in a responsive image-led card.
 
 Appearance choices sit in the subdued footer beside the site credit, not in the identity/header or as a primary call to action (owner revision, 13 October 2026). Keep their transparent, borderless text styling and 44px touch targets. They carry aria-pressed, persist when storage works, and Auto follows device changes. Dark is the default, including without JavaScript. Focus is visible and reduced motion disables smooth scrolling.
 
 ## Honest content
 
-The committed snapshot contains published articles, real projects, CV, talks, profile/contact links and the preserved privacy destination. Omit notes, search, topics and their navigation links when their published content is absent; restore them automatically when published data exists. Never fill gaps with draft titles, fabricated dates, sponsors, courses or publishing history. Published notes alone participate in search and topic filtering.
+The committed snapshot contains published articles, CV, talks, profile/contact links; projects come from `content/projets.md` and the preserved privacy destination. Omit notes, search, topics and their navigation links when their published content is absent; restore them automatically when published data exists. Never fill gaps with draft titles, fabricated dates, sponsors, courses or publishing history. Published notes alone participate in search and topic filtering.
 
 ## Rendering boundary
 

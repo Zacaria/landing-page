@@ -1,12 +1,4 @@
-import {
-  escape,
-  specimens,
-  about,
-  projects,
-  talk,
-  document,
-  header,
-} from "./render.mjs";
+import { escape, specimens, about, talk, document, header } from "./render.mjs";
 import { validateSnapshot } from "./schema.mjs";
 import { offers, euro, conditions, launchDeal } from "./offers.mjs";
 const MAIL = "z@havesomecode.io";
@@ -130,7 +122,7 @@ export function renderAboutPage(snapshot) {
     "À propos · Zacaria Chtatar · HaveSomeCode",
     "Zacaria Chtatar, développeur et lead technique, construit les assistants HaveSomeCode.",
     "/a-propos",
-    `${about(snapshot)}${projects(snapshot)}${talk()}${notes}`,
+    `${about(snapshot)}<section class="mq-section"><h2>Projets</h2><p>Des produits, des guides et des jeux que je construis.</p><a class="more" href="/projets">Voir les projets →</a></section>${talk()}${notes}`,
     snapshot,
     { header: head, stylesheet: "/assets/home.css" },
   );

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "c9ead0d4bb936612b10f6dfd435ff2815b78130f36b4c86082033806c760d4d9",
+  "revision": "5fc5850dbd4efea37b381c253acc0666eb7deb778f28dbd0064e4b14ec7e730e",
   "articles": [
     {
       "schemaVersion": 1,
@@ -248,64 +248,6 @@
       ]
     }
   ],
-  "projects": [
-    {
-      "slug": "float",
-      "title": "Float",
-      "description": "Un petit outil de bureau qui garde une image de référence au-dessus de l’éditeur, avec une opacité réglable.",
-      "href": "https://zacaria.github.io/float/",
-      "featured": true,
-      "order": 2
-    },
-    {
-      "slug": "pathfinding",
-      "title": "Pathfinding",
-      "description": "Un terrain de jeu Rust/WebAssembly pour explorer les algorithmes de recherche : éditez une grille, choisissez un algorithme et suivez ses décisions pas à pas.",
-      "href": "https://pathfinding-client.vercel.app/",
-      "featured": true,
-      "order": 1
-    },
-    {
-      "slug": "kibana-mcp",
-      "title": "Kibana Log Investigation MCP",
-      "description": "Des outils Kibana en lecture seule pour agents IA, de la découverte des sources de logs aux requêtes ciblées. Un projet personnel pour l’investigation structurée des logs.",
-      "href": "https://havesomecode.github.io/kibana-mcp-server/",
-      "featured": true,
-      "order": 0
-    },
-    {
-      "slug": "havesome-go",
-      "title": "HaveSome Go",
-      "description": "Un guide pour comprendre le langage Go et ses choix : des services simples à lire, à déployer et à faire évoluer, avec des exemples à modifier dans le navigateur.",
-      "href": "https://havesome-go.vercel.app",
-      "featured": false,
-      "order": 3
-    },
-    {
-      "slug": "havesome-gitops",
-      "title": "HaveSome GitOps",
-      "description": "Un guide sur la boucle GitOps : une intention versionnée dans Git, et un contrôleur qui observe le cluster et le réconcilie avec elle.",
-      "href": "https://havesome-gitops.vercel.app",
-      "featured": false,
-      "order": 4
-    },
-    {
-      "slug": "havesome-kubernetes",
-      "title": "HaveSome Kubernetes",
-      "description": "Un guide pour comprendre Kubernetes, qui rapproche en continu le réel de l’état demandé. Lecture libre, sans cluster à installer.",
-      "href": "https://havesome-kubernetes.vercel.app",
-      "featured": false,
-      "order": 5
-    },
-    {
-      "slug": "havesome-memory",
-      "title": "HaveSome Memory",
-      "description": "Un comparatif de 13 approches de mémoire pour agents IA : ce que chacune conserve, comment elle retrouve une information et ce qui change quand un fait évolue. Page en anglais.",
-      "href": "https://zacaria.github.io/havesome-memory/",
-      "featured": false,
-      "order": 6
-    }
-  ],
   "site": {
     "contact": [
       {
@@ -332,31 +274,37 @@
       "label": "Offres",
       "href": "/offres",
       "visible": true,
-      "order": 0
+      "order": 1
     },
     {
       "label": "Tarifs",
       "href": "/#tarifs",
       "visible": true,
-      "order": 1
+      "order": 2
+    },
+    {
+      "label": "Projets",
+      "href": "/projets",
+      "visible": true,
+      "order": 3
     },
     {
       "label": "À propos",
       "href": "/a-propos",
       "visible": true,
-      "order": 2
+      "order": 4
     },
     {
       "label": "Blog",
       "href": "/blog",
       "visible": true,
-      "order": 3
+      "order": 5
     },
     {
       "label": "Contact",
       "href": "/#contact",
       "visible": true,
-      "order": 4
+      "order": 6
     }
   ]
 }

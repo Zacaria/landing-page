@@ -15,6 +15,7 @@ const types = {
   ".js": "text/javascript",
   ".woff2": "font/woff2",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".ico": "image/x-icon",
 };
 const server = http.createServer(async (req, res) => {

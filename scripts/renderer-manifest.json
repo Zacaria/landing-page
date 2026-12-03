@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "files": {
-    "scripts/render.mjs": "085b3aaffccd889f5fbcf66c48514fc2d5ba2c34af18d774c2c793113b7ccc81",
-    "scripts/schema.mjs": "c3452d7c01a861d433161c9a82a1582ba2b8c7dfe6538ba897d299889910c975",
-    "client/assets/styles.css": "26473a22853bfb6847436cfa23f1457aafd928ee8eda73ffd3313696e54e0c98",
+    "scripts/render.mjs": "5f14cfad88fddde86b3f663d3cb118bdc04fe6543ae474fe114be29bca4831b8",
+    "scripts/schema.mjs": "7ee55b78945dfdab9e0a8a38c93ba5effd5277ccb3dead489eabfea04143633a",
+    "client/assets/styles.css": "1758915fddf875aec99118acff2545379d9a7a53cd0228a0272b20639bf4976f",
     "client/assets/design-tokens.json": "7997e6d8b09646b6586ec54ec415a88b3f3538d9e972b6f110d5102af6faf977",
     "client/assets/theme-init.js": "a4186cc897008e9707d19962aa5531b63dad13dab4cf4362414ae1f6266d2916",
     "client/assets/site.js": "abf0d8112eb46d7b4dc78660cfa1b48e427930cb5fc39991f1108ff55fb25e1c",
@@ -15,7 +15,7 @@
     "licenses/geist-mono-OFL.txt": "17a3dc24a665b5fc448aa6997ced191fafd7424244d2e85608c4026e86324d53",
     "licenses/geist-OFL.txt": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
     "licenses/instrument-serif-OFL.txt": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521",
-    "content/published.json": "60ea6a901aee25221cd2970102959d82cc29abbd1737ec58bbffb3c9eb622a17",
+    "content/published.json": "06f68da31e6fcdceda864b895fed48846908c901723750d29034d03396f1285a",
     "scripts/appearance.mjs": "0989933e349843f5f092302b55c1f8f5b274de80a1f5fc39bae51613d0abf82a",
     "appearance/catalogue.json": "8b32f175931264a4c7377e1fc61b148c3a51dceea88daf28c0878537f2aabcb9",
     "client/appearance-fallback.css": "dc185a1d648e4d3fa02192cda2879a18b12d8e6283ca19106a73483bd3cd4ce5",
@@ -23,8 +23,9 @@
     "client/assets/vendor/motion.js": "d8b344a48578cb8616dad0110658017a1434cdb99873adc96d0efe64abc07e8c",
     "licenses/motion-MIT.txt": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1",
     "client/assets/offres.js": "1079d081a981610e46da4e69631784e3fcbcc91aff899b1d53dc76ae25ab87d0",
-    "scripts/home.mjs": "487b069d98d9f6350c57f40de6a3377221791acfb0acdf7a29531a214f529070",
+    "scripts/home.mjs": "c96a997222da1b829478535877cee67636d0aa6111403e823881357b99128b88",
     "scripts/offers.mjs": "5e16a48273e3404b70ea8fd968f146751d001a8eba70f8b0db8295e2b9be82a9",
-    "client/assets/home.css": "47225f8a5edd7825258e3cd859ea7648edc250003a3ee3d130f2b62925823457"
+    "client/assets/home.css": "186c3a4414b1039a20690efb143cb9305908fd267561d609854b22bbaaab8caf",
+    "scripts/projets.mjs": "c56e26c9142ae2d099d36087e54bd26cc30221555d08b1ca8984c9be49c502d9"
   }
 }

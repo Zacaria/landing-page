@@ -20,10 +20,12 @@ import {
 } from "./render.mjs";
 import { validateSnapshot } from "./schema.mjs";
 import { renderAboutPage } from "./home.mjs";
+import { parseProjets, renderProjetsPage } from "./projets.mjs";
 import { INDEXNOW_KEY } from "./indexnow.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export async function build({
   snapshotPath = path.join(root, "content/published.json"),
+  projetsPath = path.join(root, "content/projets.md"),
   output = path.join(root, "dist"),
   assetRoot = root,
 } = {}) {
@@ -32,9 +34,15 @@ export async function build({
   if (Buffer.byteLength(raw) > 8 * 1024 * 1024)
     throw new Error("Published snapshot is too large");
   const snapshot = validateSnapshot(JSON.parse(raw));
+  const sections = parseProjets(await readFile(projetsPath, "utf8"));
+  for (const project of sections.flatMap((section) => section.projects)) {
+    const image = path.join(root, "client/assets/projets", project.image);
+    if (!(await lstat(image)).isFile())
+      throw new Error(`Missing project image: ${project.image}`);
+  }
   const index = renderIndex(snapshot);
   const offers = renderOffers(snapshot);
-  const llms = renderLlmsTxt(snapshot);
+  const llms = renderLlmsTxt(snapshot, sections);
   const articles = snapshot.articles.map((a) => [
     a.slug,
     renderArticle(a, snapshot),
@@ -44,7 +52,6 @@ export async function build({
       ...snapshot.articles.flatMap((a) =>
         a.blocks.filter((b) => b.asset).map((b) => b.asset),
       ),
-      ...snapshot.projects.filter((p) => p.image).map((p) => p.image),
     ]),
   ];
   const assetCopies = [];
@@ -104,6 +111,10 @@ export async function build({
       await cp(path.join(root, "client", page), path.join(stage, page));
     await writeFile(path.join(stage, "index.html"), index);
     await writeFile(path.join(stage, "offres.html"), offers);
+    await writeFile(
+      path.join(stage, "projets.html"),
+      renderProjetsPage(snapshot, sections),
+    );
     await writeFile(path.join(stage, "llms.txt"), llms);
     await writeFile(
       path.join(stage, "a-propos.html"),
@@ -128,6 +139,7 @@ export async function build({
       "/",
       "/offres",
       "/a-propos",
+      "/projets",
       ...(articles.length ? ["/blog"] : []),
       ...snapshot.articles.map((a) => `/blog/${a.slug}`),
     ];

@@ -29,10 +29,12 @@ import {
 } from "../scripts/render.mjs";
 import { fixture } from "./fixtures.mjs";
 import { renderAboutPage } from "../scripts/home.mjs";
+import { parseProjets } from "../scripts/projets.mjs";
 import { offers, euro } from "../scripts/offers.mjs";
 const root = path.resolve(".local");
 await mkdir(root, { recursive: true });
 const baseline = JSON.parse(await readFile("content/published.json"));
+const sections = parseProjets(await readFile("content/projets.md", "utf8"));
 // The site without articles: notes, search, topics and the Blog link disappear.
 const empty = pinSnapshot({ ...baseline, articles: [] });
 function reject(mutator) {
@@ -61,9 +63,7 @@ test("baseline is verified public content with the three first blog articles", (
   assert.doesNotMatch(html, /No notes published yet/);
   assert.match(html, /lead développeur chez Club Med/);
   for (const href of [
-    "https://zacaria.github.io/float/",
-    "https://pathfinding-client.vercel.app/",
-    "https://havesomecode.github.io/kibana-mcp-server/",
+    "/projets",
     "https://cv.havesomecode.io/",
     "https://www.youtube.com/watch?v=eSo3e3ugn5g",
     "/confidentialite",
@@ -82,7 +82,7 @@ test("agent devis is present with its price and draft-only promise", () => {
   for (const text of [
     renderIndex(baseline),
     renderOffers(baseline),
-    renderLlmsTxt(baseline),
+    renderLlmsTxt(baseline, sections),
   ]) {
     assert.match(text, /Agent devis/);
     assert.ok(text.includes(euro(1800)));
@@ -93,7 +93,7 @@ test("agent devis is present with its price and draft-only promise", () => {
 test("launch homepage renders five offers and conditions", () => {
   const html = renderIndex(baseline);
   const details = renderOffers(baseline);
-  const llms = renderLlmsTxt(baseline);
+  const llms = renderLlmsTxt(baseline, sections);
   const h1 = html.match(/<h1>(.*?)<\/h1>/)[1];
   assert.equal(
     h1,
@@ -287,14 +287,9 @@ for (const [name, mutate] of [
         asset: "https://example.com/signed?token=secret",
       }),
   ],
-  [
-    "svg image",
-    (s) => (s.projects[0].image = "/content/assets/" + "b".repeat(64) + ".svg"),
-  ],
-  ["empty image field", (s) => (s.projects[0].image = "")],
   ["bad boolean", (s) => (s.navigation[0].visible = "false")],
   ["invalid timestamp", (s) => (s.articles[0].publishedAt = "yesterday")],
-  ["oversized text", (s) => (s.projects[0].description = "x".repeat(4001))],
+  ["oversized text", (s) => (s.articles[0].title = "x".repeat(4001))],
   [
     "bad URL",
     (s) => (s.articles[0].blocks[0].spans[0].href = "javascript:alert(1)"),
@@ -306,7 +301,7 @@ test("tampered content or revision never passes published validation", () => {
     s.articles[0].title = "Unapproved changed title";
   });
   reject((s) => {
-    s.projects[0].description = "Unapproved project edit";
+    s.navigation[0].label = "Unapproved navigation edit";
   });
   reject((s) => {
     s.revision = "b".repeat(64);
@@ -412,7 +407,6 @@ test("frozen image copy uses exact bytes/digest and rejects corruption and symli
       spans: [{ text: "Fixture pixel" }],
       asset,
     });
-    s.projects[0].image = asset;
     const snapshotPath = path.join(dir, "snapshot.json"),
       output = path.join(dir, "dist");
     await writeFile(snapshotPath, JSON.stringify(pinSnapshot(s)));
@@ -548,14 +542,14 @@ test("homepage describes HaveSomeCode, its founder and its five offers in JSON-L
   assert.equal(jsonLd(renderOffers(baseline)).length, 0);
 });
 test("llms.txt names who, what, for whom and links key pages and notes", () => {
-  const text = renderLlmsTxt(baseline);
+  const text = renderLlmsTxt(baseline, sections);
   assert.match(text, /^# HaveSomeCode\n\n> /);
   for (const needle of [
     "Zacaria Chtatar",
     "PME",
     "https://www.havesomecode.io/offres",
     "https://www.havesomecode.io/blog",
-    "https://calmly.havesomecode.io/",
+    "https://calmly.havesomecode.io",
     "https://cv.havesomecode.io/llms.txt",
     "https://www.linkedin.com/in/zacariachtatar/",
     "mailto:z@havesomecode.io",
@@ -573,7 +567,7 @@ test("build publishes llms.txt beside robots.txt", () =>
     await build({ output });
     assert.equal(
       await readFile(path.join(output, "llms.txt"), "utf8"),
-      renderLlmsTxt(baseline),
+      renderLlmsTxt(baseline, sections),
     );
   }));
 test("build serves the IndexNow key and the payload lists only sitemap URLs", () =>

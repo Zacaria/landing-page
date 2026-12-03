@@ -1,4 +1,80 @@
-/* Homepage and about-page styles. */
+/* Homepage, about and project-page styles. */
+.projets-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px 22px;
+}
+.projet {
+  min-width: 0;
+}
+.projet a {
+  display: block;
+  color: var(--foreground);
+  text-decoration: none;
+}
+.projet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+.projet a:hover img,
+.projet a:focus-visible img {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.projet h3 {
+  font:
+    400 32px/1.1 "Instrument Serif",
+    serif;
+  margin: 16px 0 8px;
+}
+.projet p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+.projet .projet-why {
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+.projet-status,
+.projet-host {
+  display: block;
+  font:
+    12px/1.6 "Geist Mono",
+    monospace;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.projet-status {
+  margin-bottom: 5px;
+}
+@media (min-width: 700px) {
+  .projets-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .projets-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projet img {
+    transition: none;
+  }
+  .projet a:hover img,
+  .projet a:focus-visible img {
+    transform: none;
+  }
+}
 .mq-hero {
   padding: 72px 0 48px;
 }

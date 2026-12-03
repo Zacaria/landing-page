@@ -20,14 +20,16 @@ for (const width of [1440, 768, 390, 320]) {
       page
         .getByRole("navigation", { name: "Navigation principale" })
         .getByRole("link"),
-    ).toHaveCount(5);
+    ).toHaveCount(6);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
     await page.getByRole("link", { name: "[ À PROPOS ]" }).click();
-    await expect(page.locator("#projects")).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Voir les projets →" }),
+    ).toBeVisible();
     await expect(page.locator("#speaking .post")).toHaveCount(3);
     await page.getByRole("link", { name: "[ OFFRES ]" }).click();
     await expect(
@@ -35,6 +37,19 @@ for (const width of [1440, 768, 390, 320]) {
     ).toHaveCount(5);
   });
 }
+test("projects page is responsive and images load", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/projets");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const image = page.locator(".projet img").first();
+  await expect(image).toBeVisible();
+  await expect
+    .poll(() => image.evaluate((el) => el.complete && el.naturalWidth > 0))
+    .toBe(true);
+});
 test("Uncommon identity uses editorial serif, above-hero navigation and local fonts", async ({
   page,
 }) => {

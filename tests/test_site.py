@@ -69,13 +69,20 @@ class PublicSiteAcceptance(unittest.TestCase):
         self.assertNotIn('—', self.source)
 
     def test_required_public_destinations_are_preserved(self):
-        for href in ('https://zacaria.github.io/float/', 'https://pathfinding-client.vercel.app/',
-                     'https://havesomecode.github.io/kibana-mcp-server/', 'https://github.com/Zacaria/float',
-                     'https://github.com/Zacaria/pathfinding-client', 'https://github.com/Havesomecode/kibana-mcp-server',
-                     'https://www.youtube.com/watch?v=eSo3e3ugn5g', 'https://cv.havesomecode.io/',
+        for href in ('/projets', 'https://www.youtube.com/watch?v=eSo3e3ugn5g', 'https://cv.havesomecode.io/',
                      'https://www.linkedin.com/in/zacariachtatar/', 'mailto:z@havesomecode.io',
                      '/confidentialite'):
             self.assertIn(href, Page((OUTPUT / 'a-propos.html').read_text()).links)
+
+    def test_projects_page_and_discovery(self):
+        page = (OUTPUT / 'projets.html').read_text()
+        self.assertIn('Bagaj', page)
+        self.assertIn('en test', page)
+        self.assertNotIn('Kasumi', page)
+        self.assertNotRegex(page, r'(?i)\b\d+\s+projets\b')
+        self.assertIn('/projets', self.page.links)
+        self.assertIn('https://www.havesomecode.io/projets', (OUTPUT / 'sitemap.xml').read_text())
+        self.assertIn('https://www.havesomecode.io/projets', (OUTPUT / 'llms.txt').read_text())
 
     def test_all_local_links_assets_and_anchors_resolve(self):
         self.assertEqual(len(self.page.ids), len(set(self.page.ids)))

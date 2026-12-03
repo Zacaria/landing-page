@@ -162,17 +162,11 @@ export function about(snapshot) {
   return `<section class="about" id="about"><div><h2>${escape(biographyTitle)}</h2><p>${escape(biography)}</p><ul class="markers"><li>Développeur</li><li>Lead technique</li><li>Club Med</li></ul><ul class="contact-links">${snapshot.site.contact.map((c) => `<li>${anchor(c.href, escape(c.label))}</li>`).join("")}</ul></div><img src="/assets/portrait-responsive/portrait-w_600.jpg" alt="Portrait de Zacaria Chtatar" /></section>`;
 }
 
-const sources = {
-  float: "https://github.com/Zacaria/float",
-  pathfinding: "https://github.com/Zacaria/pathfinding-client",
-  "kibana-mcp": "https://github.com/Havesomecode/kibana-mcp-server",
-};
 function availableLink(href, snapshot) {
   if (["/blog", "/#posts", "/#search"].includes(href))
     return snapshot.articles.length > 0;
   if (href === "/#topics")
     return snapshot.articles.some((a) => a.topics.length);
-  if (href === "/#projects") return snapshot.projects.length > 0;
   return href !== "/#thinking";
 }
 export function header(snapshot, article, offers = false) {
@@ -291,7 +285,7 @@ function structuredData(snapshot) {
   };
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 }
-export function renderLlmsTxt(snapshot) {
+export function renderLlmsTxt(snapshot, sections) {
   validateSnapshot(snapshot);
   const articles = [...snapshot.articles].sort((a, b) =>
     noteDate(b).localeCompare(noteDate(a)),
@@ -326,9 +320,10 @@ ${launchDeal} ${conditions}
 - [Offres](${ORIGIN}/offres): le détail des offres, ce qui est livré et ce que vous gardez.
 - [À propos](${ORIGIN}/a-propos): qui est Zacaria Chtatar.
 ${articles.length ? `- [Blog](${ORIGIN}/blog): notes sur les API, l'observabilité et les agents de code.\n` : ""}
-## Produit
+## Projets
 
-- [Calmly](${CALMLY}): produit de HaveSomeCode. ${CALMLY_TEXT}
+- [Tous les projets](${ORIGIN}/projets)
+${sections.flatMap((section) => section.projects.map((p) => `- [${p.title}](${p.url}): ${p.quoi}`)).join("\n")}
 ${articles.length ? `\n## Notes\n\n${articles.map((a) => `- [${a.title}](${ORIGIN}/blog/${a.slug}): ${a.excerpt}`).join("\n")}\n` : ""}
 ## Zacaria Chtatar
 
@@ -360,18 +355,6 @@ function time(date) {
 function articleMeta(article, preview) {
   if (preview && !article.originalPublication) return "";
   return `<p class="article-meta">${time(noteDate(article))}${article.topics.length ? ` · ${escape(article.topics.join(", "))}` : ""}</p>`;
-}
-export function projects(snapshot) {
-  if (!snapshot.projects.length) return "";
-  return `<section class="products" id="projects"><h2>Projets personnels</h2><div class="product-grid">${[
-    ...snapshot.projects,
-  ]
-    .sort((a, b) => a.order - b.order)
-    .map(
-      (p) =>
-        `<article class="product">${p.image ? `<img src="${escape(p.image)}" alt="" loading="lazy" />` : ""}<h3>${anchor(p.href, escape(p.title))}</h3><p>${escape(p.description)}</p>${sources[p.slug] ? anchor(sources[p.slug], "Source →", ` class="source-link" aria-label="Voir la source de ${escape(p.title)}"`) : ""}</article>`,
-    )
-    .join("")}</div></section>`;
 }
 export function talk() {
   return `<section class="updates" id="speaking"><h2>Conférences &amp; apprentissage</h2><p class="section-label">HaveSome…</p><ul class="post-list"><li class="post"><a href="https://havesomecode.github.io/havesome-oidc/">HaveSome OIDC</a><span class="meta">Guide interactif · 2026</span><p>OAuth 2.0, OIDC et PKCE à travers un parcours guidé et un laboratoire pratique.</p></li><li class="post"><a href="https://zacaria.github.io/havesome-worktrees/">HaveSome Worktrees</a><span class="meta">Slides · 2026</span><p>Isoler et relire le travail avec les worktrees Git, les agents IA et Codex.</p></li><li class="post"><a href="https://www.youtube.com/watch?v=eSo3e3ugn5g">Rust APIs</a><span class="meta">API Days Paris · 2023</span><p>Oubliez TypeScript : Rust pour construire des API robustes, rapides et économiques.</p><a class="source-link" href="https://havesome-rust-apidays.surge.sh/" aria-label="Voir les slides Rust APIs">Slides →</a></li></ul><a class="more" href="https://github.com/Zacaria/zacaria#links">Toutes les présentations →</a></section>`;
