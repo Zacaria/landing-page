@@ -66,7 +66,7 @@ function contact(subject, title) {
   return `<section class="mq-section mq-contact" id="contact"><div><h2>${title}</h2><p>Écrivez-moi en deux lignes. Je vous réponds moi-même pour fixer 30 minutes, gratuites et sans engagement.</p><p><a href="mailto:${MAIL}">${MAIL}</a></p></div><form class="hero-ask" action="mailto:${MAIL}" method="get" data-hero-ask><input type="hidden" name="subject" value="${escape(subject)}" /><label for="mq-ask">Ce qui me prend le plus de temps, c’est…</label><textarea id="mq-ask" name="body" rows="4"></textarea><button type="submit">Envoyer à Zacaria →</button></form></section>`;
 }
 function variantA(snapshot) {
-  const hero = `${header(snapshot, false, true)}<header class="hero mq-hero" id="top"><div class="hero-grid"><div><p class="kicker"><span>Est parisien · et à distance</span><b>PME de 8 à 40 personnes</b></p><h1>Des assistants pour les PME&nbsp;: <em>reprenez les heures</em> perdues dans vos mails et vos tableurs.</h1><p class="hero-sub">Je branche un assistant sur les outils que vous avez déjà. Il trie, résume et rappelle. Rien ne part chez un client sans votre accord.</p><p class="mq-priceline">Diagnostic de 30 min gratuit · à partir de ${euro(lowest)} HT · −50 % pour les 3 premières PME · <a href="#tarifs">voir les prix</a></p><p class="mq-cta"><a class="offer-button" href="${mailto("Diagnostic de 30 minutes")}">Réserver mon diagnostic gratuit</a></p></div><div class="mq-founder"><img src="/assets/portrait-responsive/portrait-w_600.jpg" alt="Portrait de Zacaria Chtatar" /><p>Vous parlez directement à Zacaria, qui construit votre assistant et en assure le suivi. Pas d’intermédiaire.</p><a href="/a-propos">Qui je suis →</a></div></div></header>`;
+  const hero = `${header(snapshot, false, true)}<header class="hero mq-hero" id="top"><div class="hero-grid"><div><p class="kicker"><span>Est parisien · et à distance</span><b>Entrepreneurs et indépendants</b></p><h1>Des assistants pour les entrepreneurs&nbsp;: <em>reprenez les heures</em> perdues dans vos mails et vos tableurs.</h1><p class="hero-sub">Je branche un assistant sur les outils que vous avez déjà. Il trie, résume et rappelle. Rien ne part chez un client sans votre accord.</p><p class="mq-priceline">Diagnostic de 30 min gratuit · à partir de ${euro(lowest)} HT · −50 % pour les 3 premiers entrepreneurs · <a href="#tarifs">voir les prix</a></p><p class="mq-cta"><a class="offer-button" href="${mailto("Diagnostic de 30 minutes")}">Réserver mon diagnostic gratuit</a></p></div><div class="mq-founder"><img src="/assets/portrait-responsive/portrait-w_600.jpg" alt="Portrait de Zacaria Chtatar" /><p>Vous parlez directement à Zacaria, qui construit votre assistant et en assure le suivi. Pas d’intermédiaire.</p><a href="/a-propos">Qui je suis →</a></div></div></header>`;
   const pains = `<section class="mq-section"><p class="mono">Ce que je fais disparaître</p><h2>Chaque semaine, des heures partent dans des gestes répétés.</h2><div class="mq-grid4 mq-pains">${[
     ["Trier", "des dizaines de mails avant d’avoir commencé la journée."],
     ["Chercher", "dans le tableur ce qui attend encore une réponse."],
@@ -79,7 +79,7 @@ function variantA(snapshot) {
     )
     .join("")}</div></section>`;
   const demos = `<section class="specimens mq-section" id="assistants" aria-label="Assistants en démonstration"><p class="mono">Un assistant par tâche</p><h2>Le travail répétitif en moins.</h2>${offerCards()}</section>`;
-  const method = `<section class="mq-section"><p class="mono">Comment on travaille</p><h2>Simple pour vous, réglé sur votre entreprise.</h2><ol class="mq-steps">${[
+  const method = `<section class="mq-section"><p class="mono">Comment on travaille</p><h2>Simple pour vous, réglé sur votre activité.</h2><ol class="mq-steps">${[
     [
       "On en parle",
       "30 minutes, gratuites. Vous me décrivez la tâche qui vous pèse.",
@@ -104,8 +104,8 @@ export function renderHome(snapshot, options = {}) {
   validateSnapshot(snapshot);
   const [head, content] = variantA(snapshot);
   return document(
-    "HaveSomeCode · Des assistants pour PME, prix affichés",
-    "Des assistants pour les PME : tri des demandes, point du matin, rappels, veille et agent devis, dans Gmail et Google Sheets. Diagnostic gratuit, prix affichés.",
+    "HaveSomeCode · Des assistants pour entrepreneurs, prix affichés",
+    "Des assistants pour les entrepreneurs : tri des demandes, point du matin, rappels, veille et agent devis, dans Gmail et Google Sheets. Diagnostic gratuit, prix affichés.",
     "/",
     content,
     snapshot,

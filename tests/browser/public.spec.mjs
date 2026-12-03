@@ -9,7 +9,7 @@ for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await expect(page.locator("h1")).toHaveText(
-      "Des assistants pour les PME : reprenez les heures perdues dans vos mails et vos tableurs.",
+      "Des assistants pour les entrepreneurs : reprenez les heures perdues dans vos mails et vos tableurs.",
     );
     await expect(page.locator(".hero-sub").first()).toHaveText(
       "Je branche un assistant sur les outils que vous avez déjà. Il trie, résume et rappelle. Rien ne part chez un client sans votre accord.",

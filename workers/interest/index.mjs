@@ -6,7 +6,7 @@ import { authorized, recordClick, weeklyReport } from "./clicks.mjs";
 export const LIST = "havesomecode-conseil-ia";
 export const CONSENT_VERSION = "v1-2026-11-20";
 export const CONSENT_TEXT =
-  "Je souhaite recevoir par courriel l’actualité de HaveSomeCode sur le conseil IA pour les PME.";
+  "Je souhaite recevoir par courriel l’actualité de HaveSomeCode sur le conseil IA pour les entrepreneurs.";
 
 const WEEK_MS = 7 * 24 * 3600 * 1000;
 const HOUR_MS = 3600 * 1000;
@@ -175,7 +175,7 @@ function confirmationMail(env, row) {
   const privacy = `${env.SITE_ORIGIN}/confidentialite`;
   const text = `Bonjour,
 
-Vous avez demandé à recevoir l’actualité de HaveSomeCode sur le conseil IA pour les PME. Pour confirmer que cette adresse est bien la vôtre :
+Vous avez demandé à recevoir l’actualité de HaveSomeCode sur le conseil IA pour les entrepreneurs. Pour confirmer que cette adresse est bien la vôtre :
 
 Confirmer mon adresse : ${confirmUrl}
 
@@ -185,7 +185,7 @@ Zacaria Chtatar
 HaveSomeCode
 Se désinscrire : ${unsubUrl} · Confidentialité : ${privacy}
 `;
-  const html = `<p>Bonjour,</p><p>Vous avez demandé à recevoir l’actualité de HaveSomeCode sur le conseil IA pour les PME. Pour confirmer que cette adresse est bien la vôtre :</p><p><a href="${confirmUrl}">Confirmer mon adresse</a></p><p>Ce lien est valable 7 jours. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message : rien ne sera enregistré et vous ne recevrez rien.</p><p>Zacaria Chtatar<br>HaveSomeCode<br><a href="${unsubUrl}">Se désinscrire</a> · <a href="${privacy}">Confidentialité</a></p>`;
+  const html = `<p>Bonjour,</p><p>Vous avez demandé à recevoir l’actualité de HaveSomeCode sur le conseil IA pour les entrepreneurs. Pour confirmer que cette adresse est bien la vôtre :</p><p><a href="${confirmUrl}">Confirmer mon adresse</a></p><p>Ce lien est valable 7 jours. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message : rien ne sera enregistré et vous ne recevrez rien.</p><p>Zacaria Chtatar<br>HaveSomeCode<br><a href="${unsubUrl}">Se désinscrire</a> · <a href="${privacy}">Confidentialité</a></p>`;
   return {
     from: { email: env.MAIL_FROM, name: "Zacaria — HaveSomeCode" },
     replyTo: "z@havesomecode.io",

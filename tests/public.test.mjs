@@ -97,7 +97,7 @@ test("launch homepage renders five offers and conditions", () => {
   const h1 = html.match(/<h1>(.*?)<\/h1>/)[1];
   assert.equal(
     h1,
-    "Des assistants pour les PME&nbsp;: <em>reprenez les heures</em> perdues dans vos mails et vos tableurs.",
+    "Des assistants pour les entrepreneurs&nbsp;: <em>reprenez les heures</em> perdues dans vos mails et vos tableurs.",
   );
   assert.doesNotMatch(h1, /\bIA\b/);
   assert.doesNotMatch(html, /(?:Quatre|Cinq) assistants/i);
@@ -444,7 +444,7 @@ test("offers render seven sections, exact headings and contact without private n
     assert.match(html, new RegExp(`id="${id}"`));
   assert.match(
     html,
-    /Cinq petites choses qui font gagner du temps à votre équipe/,
+    /Cinq petites choses qui vous font gagner du temps/,
   );
   for (const dt of ["Je vous livre", "Vous gardez", "Mise en place"])
     assert.equal(html.split(`<dt>${dt}</dt>`).length - 1, 5);
@@ -546,7 +546,7 @@ test("llms.txt names who, what, for whom and links key pages and notes", () => {
   assert.match(text, /^# HaveSomeCode\n\n> /);
   for (const needle of [
     "Zacaria Chtatar",
-    "PME",
+    "entrepreneurs",
     "https://www.havesomecode.io/offres",
     "https://www.havesomecode.io/blog",
     "https://calmly.havesomecode.io",

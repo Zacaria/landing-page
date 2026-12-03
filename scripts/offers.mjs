@@ -50,4 +50,4 @@ export const euro = (n) =>
   `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")}\u00a0€`;
 export const conditions = `Diagnostic de 30 minutes gratuit. Suivi optionnel : ${euro(50)} HT par mois. Pour le tri des demandes et l’agent devis, l’IA de Google (Gemini) est facturée à votre nom, selon l’usage.`;
 export const launchDeal =
-  "−50 % pour les 3 premières PME. En échange, on mesure ensemble le temps gagné avant et après, et vous acceptez que je cite votre entreprise.";
+  "−50 % pour les 3 premiers entrepreneurs. En échange, on mesure ensemble le temps gagné avant et après, et vous acceptez que je cite votre activité.";

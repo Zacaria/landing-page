@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "files": {
-    "scripts/render.mjs": "5f14cfad88fddde86b3f663d3cb118bdc04fe6543ae474fe114be29bca4831b8",
+    "scripts/render.mjs": "bbe007e76e77dbb5db2147e4aaea2bc48bac78b9ca28dcd1b18a0f043607fcad",
     "scripts/schema.mjs": "7ee55b78945dfdab9e0a8a38c93ba5effd5277ccb3dead489eabfea04143633a",
     "client/assets/styles.css": "1758915fddf875aec99118acff2545379d9a7a53cd0228a0272b20639bf4976f",
     "client/assets/design-tokens.json": "7997e6d8b09646b6586ec54ec415a88b3f3538d9e972b6f110d5102af6faf977",
@@ -23,8 +23,8 @@
     "client/assets/vendor/motion.js": "d8b344a48578cb8616dad0110658017a1434cdb99873adc96d0efe64abc07e8c",
     "licenses/motion-MIT.txt": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1",
     "client/assets/offres.js": "1079d081a981610e46da4e69631784e3fcbcc91aff899b1d53dc76ae25ab87d0",
-    "scripts/home.mjs": "c96a997222da1b829478535877cee67636d0aa6111403e823881357b99128b88",
-    "scripts/offers.mjs": "5e16a48273e3404b70ea8fd968f146751d001a8eba70f8b0db8295e2b9be82a9",
+    "scripts/home.mjs": "d32a84c5fbb1461ba63e9f52f5de0c0240dcd567fea8bab3e89e6927affae845",
+    "scripts/offers.mjs": "5cb803d5884662c64e7fea35b71ad721c743a8648ee00d66ec23a62b8f2a432d",
     "client/assets/home.css": "186c3a4414b1039a20690efb143cb9305908fd267561d609854b22bbaaab8caf",
     "scripts/projets.mjs": "c56e26c9142ae2d099d36087e54bd26cc30221555d08b1ca8984c9be49c502d9"
   }
