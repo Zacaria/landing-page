@@ -78,7 +78,7 @@ class PublicSiteAcceptance(unittest.TestCase):
         page = (OUTPUT / 'projets.html').read_text()
         self.assertIn('Bagaj', page)
         self.assertIn('en test', page)
-        self.assertNotIn('Kasumi', page)
+        self.assertIn('https://kasumi-lac.pages.dev/', page)
         self.assertNotRegex(page, r'(?i)\b\d+\s+projets\b')
         self.assertIn('/projets', self.page.links)
         self.assertIn('https://www.havesomecode.io/projets', (OUTPUT / 'sitemap.xml').read_text())

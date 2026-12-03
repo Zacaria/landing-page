@@ -6,10 +6,15 @@ import { build } from "../scripts/build.mjs";
 import { parseProjets } from "../scripts/projets.mjs";
 
 const source = await readFile("content/projets.md", "utf8");
-test("the real project source excludes masked entries", () => {
-  const projects = parseProjets(source).flatMap((section) => section.projects);
-  assert.ok(projects.some((project) => project.title === "Bagaj"));
-  assert.ok(!projects.some((project) => project.title === "Kasumi"));
+test("the real project source parses and masked entries stay off the page", () => {
+  const titles = (markdown) =>
+    parseProjets(markdown).flatMap((section) =>
+      section.projects.map((project) => project.title),
+    );
+  assert.ok(titles(source).includes("Bagaj"));
+  assert.ok(titles(source).includes("Kasumi Lac"));
+  const masked = `${source}\n### Brouillon\n- Statut : en test\n- Masqué : oui\n- Quoi : Pas encore.\n`;
+  assert.ok(!titles(masked).includes("Brouillon"));
 });
 test("missing project images fail without replacing existing output", async () => {
   await mkdir(".local", { recursive: true });
