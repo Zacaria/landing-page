@@ -8,7 +8,7 @@ The accepted content architecture is the signed service spec `35096fa5964fd2591a
 
 ## Public schema v1
 
-Homepage correction: follow `docs/homepage-script.md` and the direction B specimen cards. Keep CV/contact and the existing published projects and notes available. Navigation points to `/#assistants`; snapshot pins remain mandatory.
+Homepage: follow `docs/homepage-script.md` and direction A, with specimen cards and shared offer prices. Keep CV/contact and the existing published projects and notes available. Navigation points to `/#tarifs`; snapshot pins remain mandatory.
 
 Approved HaveSome curation: replace the existing Speaking heading with Talks & learning, retaining `#speaking`. Show the HaveSome… series as three compact list entries: OIDC (interactive guide, 2026), Worktrees (slides, 2026) and Rust APIs (API Days Paris, 2023). Retain the existing talk video, add its slides, and link All presentations to `https://github.com/Zacaria/zacaria#links`. Years and destinations come from that public profile; no new section, cards, article collection, remote embed, dependency or Notion write is needed. The existing schema and published snapshot remain unchanged.
 

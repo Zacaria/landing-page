@@ -60,9 +60,11 @@ class PublicSiteAcceptance(unittest.TestCase):
         self.assertNotIn('Manrope', css)
 
     def test_homepage_order_and_private_notes(self):
-        ids = ['tarifs', 'assistants', 'contact']
+        ids = ['assistants', 'tarifs', 'contact']
         self.assertEqual([i for i in self.page.ids if i in ids], ids)
-        self.assertIn('<h1>Trois PME auront leur assistant <em>à moitié prix.</em></h1>', self.source)
+        self.assertIn('<h1>Des assistants pour les PME&nbsp;: <em>reprenez les heures</em> perdues dans vos mails et vos tableurs.</h1>', self.source)
+        self.assertIn('data-hero-ask', self.source)
+        self.assertNotRegex(self.source, r'(Quatre|Cinq) assistants')
         self.assertNotIn('Notes privées pour Zacaria', self.source)
         self.assertNotIn('—', self.source)
 

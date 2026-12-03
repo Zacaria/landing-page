@@ -94,13 +94,28 @@ test("launch homepage renders five offers and conditions", () => {
   const html = renderIndex(baseline);
   const details = renderOffers(baseline);
   const llms = renderLlmsTxt(baseline);
-  assert.match(
-    html,
-    /<h1>Trois PME auront leur assistant <em>à moitié prix\.<\/em><\/h1>/,
+  const h1 = html.match(/<h1>(.*?)<\/h1>/)[1];
+  assert.equal(
+    h1,
+    "Des assistants pour les PME&nbsp;: <em>reprenez les heures</em> perdues dans vos mails et vos tableurs.",
   );
-  assert.ok(
-    html.includes("L’IA là où elle sert, une règle simple partout ailleurs."),
-  );
+  assert.doesNotMatch(h1, /\bIA\b/);
+  assert.doesNotMatch(html, /(?:Quatre|Cinq) assistants/i);
+  const prices = html.match(
+    /<section class="mq-section" id="tarifs">([\s\S]*?)<\/section>/,
+  )[1];
+  assert.equal((prices.match(/class="mq-price"/g) || []).length, offers.length);
+  for (const o of offers) {
+    const card = prices.match(
+      new RegExp(
+        `<article class="mq-price"><h3>${o.name}</h3>([\\s\\S]*?)</article>`,
+      ),
+    );
+    assert.ok(card, o.name);
+    assert.ok(card[1].includes(euro(o.price)));
+    assert.ok(card[1].includes(euro(o.launch)));
+  }
+  assert.match(html, /href="\/#tarifs"/);
   assert.deepEqual(
     [...html.matchAll(/data-demo="([^"]+)"/g)].map((m) => m[1]),
     ["tri", "matin", "echeance", "veille", "devis"],
@@ -112,9 +127,6 @@ test("launch homepage renders five offers and conditions", () => {
     }
   }
   for (const content of [html, details, llms]) {
-    assert.ok(
-      content.includes("Gmail et Google Sheets ; Outlook et Excel sur demande"),
-    );
     assert.doesNotMatch(content, /assistants? IA/i);
   }
   assert.doesNotMatch(

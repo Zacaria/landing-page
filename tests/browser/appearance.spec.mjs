@@ -154,7 +154,7 @@ test("owner bands recolor the current hero without changing homepage geometry or
     await expect(page.locator(".card")).toHaveCount(5);
     await expect(page.locator(".topline")).toBeVisible();
     await expect(page.locator(".hero h1")).toHaveText(
-      "Trois PME auront leur assistant à moitié prix.",
+      "Des assistants pour les PME : reprenez les heures perdues dans vos mails et vos tableurs.",
     );
   }
   // Vercel accent and contrast intentionally share black; soft remains distinct.

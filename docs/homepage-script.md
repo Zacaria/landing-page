@@ -1,8 +1,8 @@
 # Page d’accueil : offre de lancement
 
-La direction B est retenue pour l’accueil public : offre de lancement, tableau des prix, conditions, démonstrations, outils et contact. La navigation mène aux offres, tarifs, à propos, blog publié et contact. Le portfolio, les projets et les conférences sont sur `/a-propos`.
+La direction A est l’accueil public : accroche, difficultés, démonstrations, outils, méthode, tarifs, engagements et contact avec formulaire de question. La navigation mène aux offres, tarifs, à propos, blog publié et contact. Le portfolio, les projets et les conférences sont sur `/a-propos`.
 
-Le titre est « Trois PME auront leur assistant à moitié prix. » et son sous-titre « L’IA là où elle sert, une règle simple partout ailleurs. » Le tri des demandes et l’agent devis utilisent l’IA de Google (Gemini), facturée au client selon l’usage. Les autres assistants suivent une règle simple. Outils : Gmail et Google Sheets ; Outlook et Excel sur demande.
+Le titre est « Des assistants pour les PME : reprenez les heures perdues dans vos mails et vos tableurs. » Le tri des demandes et l’agent devis utilisent l’IA de Google (Gemini), facturée au client selon l’usage. Les autres assistants suivent une règle simple. Outils : Gmail et Google Sheets ; Outlook et Excel sur demande.
 
 Prix HT : tri des demandes 1 500 € (lancement 750 €), point du matin 900 € (450 €), rappel d’échéances 400 € (200 €), veille d’appels d’offres 900 € (450 €), agent devis 1 800 € (900 €). L’agent devis prépare un PDF joint à un brouillon Gmail sans rien envoyer. L’offre de lancement accorde −50 % aux trois premières PME en échange d’une mesure du temps gagné avant et après et de leur accord pour être citées. Diagnostic de 30 minutes gratuit ; suivi optionnel 50 € HT par mois.
 

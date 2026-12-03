@@ -9,13 +9,13 @@ for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await expect(page.locator("h1")).toHaveText(
-      "Trois PME auront leur assistant à moitié prix.",
+      "Des assistants pour les PME : reprenez les heures perdues dans vos mails et vos tableurs.",
     );
     await expect(page.locator(".hero-sub").first()).toHaveText(
-      "L’IA là où elle sert, une règle simple partout ailleurs.",
+      "Je branche un assistant sur les outils que vous avez déjà. Il trie, résume et rappelle. Rien ne part chez un client sans votre accord.",
     );
     await expect(page.locator(".card")).toHaveCount(5);
-    await expect(page.locator("#tarifs li")).toHaveCount(5);
+    await expect(page.locator("#tarifs .mq-price")).toHaveCount(5);
     await expect(
       page
         .getByRole("navigation", { name: "Navigation principale" })
@@ -304,9 +304,12 @@ test("offers animate once and preserve complete no-JavaScript visuals", async ({
 for (const [typed, expected] of [
   [
     "Les devis du matin, & le reste ?",
-    "mailto:z@havesomecode.io?subject=Offre%20de%20lancement&body=Les%20devis%20du%20matin%2C%20%26%20le%20reste%20%3F",
+    "mailto:z@havesomecode.io?subject=Une%20t%C3%A2che%20qui%20me%20prend%20du%20temps&body=Les%20devis%20du%20matin%2C%20%26%20le%20reste%20%3F",
   ],
-  ["", "mailto:z@havesomecode.io?subject=Offre%20de%20lancement"],
+  [
+    "",
+    "mailto:z@havesomecode.io?subject=Une%20t%C3%A2che%20qui%20me%20prend%20du%20temps",
+  ],
 ]) {
   test(`hero answer opens a mail to Zacaria (${typed ? "typed" : "empty"})`, async ({
     page,
