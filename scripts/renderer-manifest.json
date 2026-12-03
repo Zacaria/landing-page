@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "files": {
-    "scripts/render.mjs": "bbe007e76e77dbb5db2147e4aaea2bc48bac78b9ca28dcd1b18a0f043607fcad",
+    "scripts/render.mjs": "e07d7e3b5980af5fefb6cd188a9ac871a1e65abd24876ec2407e28d45d0e38de",
     "scripts/schema.mjs": "7ee55b78945dfdab9e0a8a38c93ba5effd5277ccb3dead489eabfea04143633a",
     "client/assets/styles.css": "1758915fddf875aec99118acff2545379d9a7a53cd0228a0272b20639bf4976f",
     "client/assets/design-tokens.json": "7997e6d8b09646b6586ec54ec415a88b3f3538d9e972b6f110d5102af6faf977",
