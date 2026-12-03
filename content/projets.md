@@ -40,9 +40,9 @@ Aucun décompte de projets dans le texte public.
 - URL : https://calmly.havesomecode.io
 - Statut : en ligne
 - Image : calmly.webp
-- Quoi : Des cours, des quiz et des outils pour apprendre l'IA sans jargon quand on part de zéro. Un tuteur est aussi disponible dans ChatGPT et Claude.
+- Quoi : Des cours, des quiz et des outils pour apprendre l'IA sans jargon quand on part de zéro. Un tuteur est aussi disponible dans ChatGPT et Claude. En cours, avec Eddy Daou.
 
-<!-- pourquoi : celui du README (débutants francophones) ; ajouter ta raison perso. Dépôt d'origine sous EddyDaou : ne pas écrire « j'ai fait » sans nuance. -->
+<!-- Zacaria, 3 déc. : projet en cours, en collaboration avec Eddy Daou. Pourquoi : à écrire. -->
 
 ### Shooda
 
