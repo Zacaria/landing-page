@@ -151,11 +151,11 @@
   max-width: 18em;
 }
 .mq-section h2 em {
-  color: #d7f25c;
+  color: var(--accent);
 }
 .mq-section > p:not(.mono):not(.mq-note) {
   max-width: 40em;
-  color: #d6d1c7;
+  color: var(--foreground);
 }
 .mq-grid4 {
   display: grid;
@@ -163,7 +163,7 @@
   gap: 16px;
 }
 .mq-grid4 > div {
-  border-top: 1px solid #5a5a50;
+  border-top: 1px solid var(--border);
   padding-top: 14px;
 }
 .mq-grid4 h3,
@@ -177,7 +177,7 @@
 .mq-steps p {
   font-size: 15px;
   line-height: 1.5;
-  color: #cfc9bb;
+  color: var(--foreground);
 }
 .mq-cards {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -191,10 +191,10 @@
   font:
     13px/1.5 "Geist Mono",
     monospace;
-  color: #cfc9bb;
+  color: var(--foreground);
 }
 .mq-from b {
-  color: #d7f25c;
+  color: var(--accent);
   font-weight: 500;
 }
 .mq-more {
@@ -216,7 +216,7 @@
   font:
     500 13px/1 "Geist Mono",
     monospace;
-  border: 1px solid #5a5a50;
+  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 10px 14px;
 }
@@ -225,7 +225,7 @@
   font:
     12.5px/1.6 "Geist Mono",
     monospace;
-  color: #aaa597;
+  color: var(--muted-foreground);
   max-width: 60em;
 }
 .mq-steps {
@@ -238,7 +238,7 @@
   counter-reset: step;
 }
 .mq-steps li {
-  border-top: 1px solid #5a5a50;
+  border-top: 1px solid var(--border);
   padding-top: 14px;
   counter-increment: step;
 }
@@ -247,7 +247,7 @@
   font:
     500 11px/1.5 "Geist Mono",
     monospace;
-  color: #aaa597;
+  color: var(--muted-foreground);
 }
 .mq-prices {
   display: grid;
@@ -255,9 +255,9 @@
   gap: 16px;
 }
 .mq-price {
-  border: 1px solid #383830;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  background: #141412;
+  background: var(--muted);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -278,13 +278,13 @@
   font:
     12px/1 "Geist Mono",
     monospace;
-  color: #aaa597;
+  color: var(--muted-foreground);
 }
 .mq-launch {
   font:
     13px/1.5 "Geist Mono",
     monospace;
-  color: #d7f25c;
+  color: var(--accent);
 }
 .mq-launch b {
   font-weight: 500;
@@ -293,7 +293,7 @@
   margin-top: 8px;
   font-size: 14.5px;
   line-height: 1.45;
-  color: #cfc9bb;
+  color: var(--foreground);
 }
 .mq-banner {
   margin-top: 20px;
@@ -301,8 +301,8 @@
   gap: 8px 20px;
   flex-wrap: wrap;
   align-items: baseline;
-  background: #d7f25c;
-  color: #0c0c0b;
+  background: var(--primary);
+  color: var(--primary-foreground);
   border-radius: 12px;
   padding: 16px 20px;
 }
@@ -328,7 +328,7 @@
   margin-top: 0;
 }
 .mq-contact p {
-  color: #d6d1c7;
+  color: var(--foreground);
   margin-top: 12px;
 }
 @media (max-width: 1000px) {
