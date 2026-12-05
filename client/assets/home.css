@@ -191,10 +191,10 @@
   font:
     13px/1.5 "Geist Mono",
     monospace;
-  color: var(--foreground);
+  color: #cfc9bb;
 }
 .mq-from b {
-  color: var(--accent);
+  color: #d7f25c;
   font-weight: 500;
 }
 .mq-more {
@@ -330,6 +330,22 @@
 .mq-contact p {
   color: var(--foreground);
   margin-top: 12px;
+}
+/* Light theme: the hero and demo cards stay dark; everything on the paper background follows the theme. */
+:root[data-theme="light"] .mono:not(.card .mono, .hero .mono) {
+  color: var(--muted-foreground);
+}
+:root[data-theme="light"] .mq-contact .hero-ask {
+  border-color: var(--border);
+}
+:root[data-theme="light"] .mq-contact .hero-ask label,
+:root[data-theme="light"] .mq-contact .hero-ask textarea {
+  color: var(--foreground);
+  border-color: var(--border);
+}
+:root[data-theme="light"] .mq-contact .hero-ask button {
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 @media (max-width: 1000px) {
   .mq-cards,
