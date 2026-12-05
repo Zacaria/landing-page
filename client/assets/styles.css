@@ -688,6 +688,10 @@ main > section > h2 {
   text-transform: uppercase;
   color: #aaa597;
 }
+/* Light theme: labels on the paper background follow the theme; the hero and demo cards stay dark. */
+:root[data-theme="light"] .mono:not(.card .mono, .hero .mono) {
+  color: var(--muted-foreground);
+}
 .hero .kicker {
   display: flex;
   gap: 14px;

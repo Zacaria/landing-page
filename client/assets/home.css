@@ -332,9 +332,6 @@
   margin-top: 12px;
 }
 /* Light theme: the hero and demo cards stay dark; everything on the paper background follows the theme. */
-:root[data-theme="light"] .mono:not(.card .mono, .hero .mono) {
-  color: var(--muted-foreground);
-}
 :root[data-theme="light"] .mq-contact .hero-ask {
   border-color: var(--border);
 }
