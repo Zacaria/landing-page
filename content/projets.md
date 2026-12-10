@@ -160,6 +160,34 @@ Aucun décompte de projets dans le texte public.
 
 <!-- à confirmer : où et quand présentée ? -->
 
+### HaveSome Rust
+
+- URL : https://havesome-rust.surge.sh/#/
+- Statut : en ligne
+- Image : havesome-rust.webp
+- Quoi : Une introduction à Rust pour développeurs : ownership et emprunts, Option et Result, traits, tests et Cargo, exemples de code à l'appui. Présentée en 2023.
+
+### HaveSome React
+
+- URL : https://havesome-react.surge.sh/#/
+- Statut : en ligne
+- Image : havesome-react.webp
+- Quoi : Une présentation de React pour une soirée technique : ce qu'il change face aux autres frameworks, un rappel d'ES6, puis JSX, composants et cycle de vie. Présentée en 2017.
+
+### HaveSome Redux
+
+- URL : https://havesome-redux.surge.sh/#/
+- Statut : en ligne
+- Image : havesome-redux.webp
+- Quoi : Un talk pour comprendre le principe de Redux : on part d'un panier d'achat en React seul, puis on ajoute store, actions et reducers en live code. Présenté en 2017, slides en anglais.
+
+### HaveSome Webpack
+
+- URL : https://havesome-webpack.surge.sh/#/
+- Statut : en ligne
+- Image : havesome-webpack.webp
+- Quoi : Une présentation qui ouvre la boîte noire de Webpack : point d'entrée, graphe de dépendances, loaders, plugins et sortie, avec un exemple SCSS. Présentée en 2020.
+
 ## Jeux
 
 ### Kasumi Lac
