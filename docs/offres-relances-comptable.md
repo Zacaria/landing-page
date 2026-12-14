@@ -68,7 +68,7 @@ Format identique à `scripts/offers.mjs` (id, nom, phrase d'accroche, prix, lanc
 
 ## Pour le builder
 
-- Le numéro « 05 » devient « 06 » et « 07 » ; l'éventail du hero passe à sept fiches, et le titre « Cinq petites choses » devient « Sept petites choses ». Le test `tests/public.test.mjs` et `llms.txt` comptent les offres : à vérifier.
+- Le numéro « 05 » devient « 06 » et « 07 » ; l'éventail du hero passe à sept fiches. Intégré : le titre devient « De petites choses qui vous font gagner du temps », sans nombre, et les tests, `llms.txt`, le JSON-LD et les méta-descriptions lisent la liste de `scripts/offers.mjs`.
 - La phrase des conditions (« Pour le tri des demandes et l'agent devis, l'IA de Google (Gemini) est facturée… ») reste telle quelle : ces deux offres n'utilisent pas d'IA.
 - Aucun gain chiffré ni nombre de places nouveau : la règle de lancement est celle de `launchDeal`.
 

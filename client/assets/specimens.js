@@ -14,18 +14,11 @@
   function schedule(state, fn, delay) {
     state.timers.push(setTimeout(fn, delay));
   }
-  function tri(card, state) {
+  // Envelopes fall into the bins one by one; each bin counts what it got.
+  function sortInto(card, state, messages, step) {
     const bins = card.querySelectorAll(".bin b");
     bins.forEach((bin) => (bin.textContent = "0"));
     const visual = card.querySelector(".demo-visual");
-    const messages = [
-      ["Devis · Lefort", 0],
-      ["Devis incomplet", 1],
-      ["Facture F002", 2],
-      ["Commande · Durand", 0],
-      ["Délai ?", 1],
-      ["Devis · Moulin", 0],
-    ];
     messages.forEach(([label, index], i) => {
       schedule(
         state,
@@ -57,9 +50,45 @@
             1100,
           );
         },
-        i * 800,
+        i * step,
       );
     });
+    return messages.length * step + 1100;
+  }
+  function tri(card, state) {
+    sortInto(
+      card,
+      state,
+      [
+        ["Devis · Lefort", 0],
+        ["Devis incomplet", 1],
+        ["Facture F002", 2],
+        ["Commande · Durand", 0],
+        ["Délai ?", 1],
+        ["Devis · Moulin", 0],
+      ],
+      800,
+    );
+  }
+  // Attachments are filed by month, then the missing one is flagged.
+  function pieces(card, state) {
+    const note = card.querySelector(".pieces-note");
+    note.style.opacity = "0";
+    const files = ["Carburant", "Téléphone", "Bois"];
+    const messages = [0, 1, 2].flatMap((month) =>
+      files
+        .filter((file) => month < 2 || file !== "Téléphone")
+        .map((file) => [`${file}.pdf`, month]),
+    );
+    const done = sortInto(card, state, messages, 450);
+    schedule(
+      state,
+      () =>
+        state.animations.push(
+          animate(note, { opacity: [0, 1], y: [-6, 0] }, { duration: 0.4 }),
+        ),
+      done,
+    );
   }
   function matin(card, state) {
     const subject = card.querySelector(".subject");
@@ -160,8 +189,16 @@
       2100,
     );
   }
-  // The quote draft types its subject then reveals the PDF, like the morning mail.
-  const registry = { tri, matin, echeance, veille, devis: matin };
+  // The quote and chase-up drafts type their subject then reveal their lines, like the morning mail.
+  const registry = {
+    tri,
+    matin,
+    echeance,
+    veille,
+    devis: matin,
+    relance: matin,
+    pieces,
+  };
   function start(card) {
     stop(card);
     if (reduced.matches || document.hidden) return;

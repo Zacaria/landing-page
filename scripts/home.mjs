@@ -41,7 +41,7 @@ function priceGrid() {
     )
     .join("")}</div>`;
 }
-const tools = `<section class="mq-section mq-tools" id="outils"><p class="mono">Vos outils</p><h2>Avec Gmail et Google Sheets, <em>dans votre propre compte.</em></h2><p>Vos assistants tournent dans votre compte Google : vos mails et vos tableurs ne passent pas chez moi. Vous ne changez ni d’outil ni d’habitudes.</p><ul class="mq-chips"><li>Gmail</li><li>Google Sheets</li><li>Google Agenda</li><li>BOAMP</li></ul><p class="mq-note">Outlook et Excel sur demande : je vous dis au diagnostic ce que ça demande chez vous, avec une installation plus longue.</p></section>`;
+const tools = `<section class="mq-section mq-tools" id="outils"><p class="mono">Vos outils</p><h2>Avec Gmail et Google Sheets, <em>dans votre propre compte.</em></h2><p>Vos assistants tournent dans votre compte Google : vos mails et vos tableurs ne passent pas chez moi. Vous ne changez ni d’outil ni d’habitudes.</p><ul class="mq-chips"><li>Gmail</li><li>Google Sheets</li><li>Google Agenda</li><li>Google Drive</li><li>BOAMP</li></ul><p class="mq-note">Outlook et Excel sur demande : je vous dis au diagnostic ce que ça demande chez vous, avec une installation plus longue.</p></section>`;
 const promises = `<section class="mq-section"><p class="mono">Ce qui ne change pas</p><h2>Vous gardez la main.</h2><div class="mq-grid4">${[
   [
     "Rien ne part sans vous",
@@ -105,7 +105,7 @@ export function renderHome(snapshot, options = {}) {
   const [head, content] = variantA(snapshot);
   return document(
     "HaveSomeCode · Des assistants pour entrepreneurs, prix affichés",
-    "Des assistants pour les entrepreneurs : tri des demandes, point du matin, rappels, veille et agent devis, dans Gmail et Google Sheets. Diagnostic gratuit, prix affichés.",
+    "Des assistants pour les entrepreneurs : tri des demandes, devis, relances, rappels, veille et pièces pour le comptable, dans Gmail et Google Sheets. Diagnostic gratuit, prix affichés.",
     "/",
     content,
     snapshot,

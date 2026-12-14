@@ -3,9 +3,13 @@
   if (reduced.matches || !window.Motion) return;
   const { animate } = window.Motion;
   if (innerWidth > 600) {
-    document.querySelectorAll(".offer-sheet").forEach((sheet, index) => {
+    const sheets = document.querySelectorAll(".offer-sheet");
+    sheets.forEach((sheet, index) => {
       const final = getComputedStyle(sheet).transform;
-      const offset = (1.5 - index) * sheet.parentElement.clientWidth * 0.15;
+      const offset =
+        ((sheets.length - 1) / 2 - index) *
+        sheet.parentElement.clientWidth *
+        0.08;
       animate(
         sheet,
         { transform: [`translateX(${offset}px) rotate(0deg)`, final] },
@@ -23,8 +27,11 @@
           const inbox = document.createElement("div");
           inbox.className = "sort-inbox";
           inbox.setAttribute("aria-hidden", "true");
-          inbox.innerHTML =
-            "<b>Boîte de réception</b><span>Demande de devis</span><span>Information</span><span>Demande urgente</span><span>À compléter</span>";
+          const mails = (
+            sort.dataset.inbox ??
+            "Demande de devis|Information|Demande urgente|À compléter"
+          ).split("|");
+          inbox.innerHTML = `<b>Boîte de réception</b>${mails.map((mail) => `<span>${mail}</span>`).join("")}`;
           target.append(inbox);
           animate(inbox, { opacity: [1, 1, 0] }, { duration: 1.5 });
           setTimeout(() => inbox.remove(), 1600);

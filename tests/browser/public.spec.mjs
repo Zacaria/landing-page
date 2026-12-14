@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { offers } from "../../scripts/offers.mjs";
 import { mkdir } from "node:fs/promises";
 const captures = ".local/captures";
 test.beforeAll(async () => {
@@ -14,8 +15,8 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(page.locator(".hero-sub").first()).toHaveText(
       "Je branche un assistant sur les outils que vous avez déjà. Il trie, résume et rappelle. Rien ne part chez un client sans votre accord.",
     );
-    await expect(page.locator(".card")).toHaveCount(5);
-    await expect(page.locator("#tarifs .mq-price")).toHaveCount(5);
+    await expect(page.locator(".card")).toHaveCount(offers.length);
+    await expect(page.locator("#tarifs .mq-price")).toHaveCount(offers.length);
     await expect(
       page
         .getByRole("navigation", { name: "Navigation principale" })
@@ -34,7 +35,7 @@ for (const width of [1440, 768, 390, 320]) {
     await page.getByRole("link", { name: "[ OFFRES ]" }).click();
     await expect(
       page.locator(".offer-copy dt", { hasText: "Prix" }),
-    ).toHaveCount(5);
+    ).toHaveCount(offers.length);
   });
 }
 test("projects page is responsive and images load", async ({ page }) => {
@@ -177,8 +178,12 @@ test("JavaScript disabled: all useful destinations and auto-dark content remain 
   });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:8793/");
-  await expect(page.locator(".card")).toHaveCount(5);
-  await expect(page.locator(".bin b")).toHaveText(["3", "2", "1"]);
+  await expect(page.locator(".card")).toHaveCount(offers.length);
+  await expect(page.locator('[data-demo="tri"] .bin b')).toHaveText([
+    "3",
+    "2",
+    "1",
+  ]);
   await expect(page.locator(".toast")).toContainText("demain");
   await expect(page.locator('[data-demo="matin"] .mail')).toContainText(
     "Facture F002 · Garage des Tilleuls · 3 j",
@@ -205,7 +210,11 @@ test("specimens retain static states with reduced motion and replay", async ({
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:8793/");
   await page.locator(".restart").first().click();
-  await expect(page.locator(".bin b")).toHaveText(["3", "2", "1"]);
+  await expect(page.locator('[data-demo="tri"] .bin b')).toHaveText([
+    "3",
+    "2",
+    "1",
+  ]);
   await expect(page.locator(".toast")).toContainText("demain");
   await expect(page.locator('[data-demo="matin"] .mail')).toContainText(
     "Facture F002 · Garage des Tilleuls · 3 j",
@@ -266,8 +275,8 @@ for (const width of [1280, 390, 320])
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto("/offres");
-    await expect(page.locator("[data-offer-visual]")).toHaveCount(5);
-    await expect(page.locator(".offer-reveal")).toHaveCount(16);
+    await expect(page.locator("[data-offer-visual]")).toHaveCount(7);
+    await expect(page.locator(".offer-reveal")).toHaveCount(28);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -305,7 +314,8 @@ test("offers animate once and preserve complete no-JavaScript visuals", async ({
   });
   const staticPage = await context.newPage();
   await staticPage.goto("http://127.0.0.1:8793/offres");
-  await expect(staticPage.locator(".sort-column")).toHaveCount(4);
+  await expect(staticPage.locator(".sort-column")).toHaveCount(7);
+  await expect(staticPage.locator(".sort-missing")).toContainText("manquante");
   await expect(staticPage.locator(".offer-ad")).toHaveCount(3);
   await expect(staticPage.locator(".offer-timeline")).toContainText(
     "la veille",

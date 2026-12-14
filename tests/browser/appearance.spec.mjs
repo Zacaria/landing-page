@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { offers } from "../../scripts/offers.mjs";
 import {
   appearanceCss,
   DEFAULT_APPEARANCE,
@@ -151,7 +152,7 @@ test("owner bands recolor the current hero without changing homepage geometry or
     geometry = current;
     backgrounds.push(measured.background);
     await expect(page.locator(".announcement, .rail")).toHaveCount(0);
-    await expect(page.locator(".card")).toHaveCount(5);
+    await expect(page.locator(".card")).toHaveCount(offers.length);
     await expect(page.locator(".topline")).toBeVisible();
     await expect(page.locator(".hero h1")).toHaveText(
       "Des assistants pour les entrepreneurs : reprenez les heures perdues dans vos mails et vos tableurs.",
