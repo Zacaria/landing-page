@@ -1,0 +1,49 @@
+[
+  {
+    "id": "grille-de-prix",
+    "file": "grille-de-prix.xlsx",
+    "title": "Grille de prix",
+    "text": "Le temps, les fournitures et votre marge donnent le prix HT et TTC de chaque prestation.",
+    "columns": [
+      { "name": "Prestation", "calc": false },
+      { "name": "Unité", "calc": false },
+      { "name": "Temps (h)", "calc": false },
+      { "name": "Fournitures (€ HT)", "calc": false },
+      { "name": "Marge", "calc": false },
+      { "name": "Prix HT", "calc": true },
+      { "name": "TVA", "calc": true },
+      { "name": "Prix TTC", "calc": true }
+    ]
+  },
+  {
+    "id": "suivi-des-devis",
+    "file": "suivi-des-devis.xlsx",
+    "title": "Suivi des devis",
+    "text": "Chaque devis avec son statut. Le tableur montre ceux à relancer et votre taux d’acceptation.",
+    "columns": [
+      { "name": "N°", "calc": false },
+      { "name": "Date d’envoi", "calc": false },
+      { "name": "Client", "calc": false },
+      { "name": "Objet", "calc": false },
+      { "name": "Montant HT (€)", "calc": false },
+      { "name": "Statut", "calc": false },
+      { "name": "Relance le", "calc": true },
+      { "name": "À relancer", "calc": true }
+    ]
+  },
+  {
+    "id": "echeances",
+    "file": "echeances.xlsx",
+    "title": "Échéances",
+    "text": "TVA, assurances, contrats : chaque date avec ses jours restants. Celles qui approchent ressortent en couleur.",
+    "columns": [
+      { "name": "Échéance", "calc": false },
+      { "name": "Catégorie", "calc": false },
+      { "name": "Date", "calc": false },
+      { "name": "Responsable", "calc": false },
+      { "name": "Fait", "calc": false },
+      { "name": "Jours restants", "calc": true },
+      { "name": "État", "calc": true }
+    ]
+  }
+]

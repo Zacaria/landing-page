@@ -93,7 +93,7 @@ function variantA(snapshot) {
   ]
     .map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`)
     .join("")}</ol></section>`;
-  const prices = `<section class="mq-section" id="tarifs"><p class="mono">Prix</p><h2>Combien ça coûte&nbsp;? <em>Des prix affichés.</em></h2>${priceGrid()}<div class="mq-banner"><b>Offre de lancement</b><p>${launchDeal}</p></div><p class="mq-note">${conditions}</p></section>`;
+  const prices = `<section class="mq-section" id="tarifs"><p class="mono">Prix</p><h2>Combien ça coûte&nbsp;? <em>Des prix affichés.</em></h2>${priceGrid()}<p class="mq-note"><a href="/calculateur">Calculez ce que vous coûte une tâche répétitive →</a></p><div class="mq-banner"><b>Offre de lancement</b><p>${launchDeal}</p></div><p class="mq-note">${conditions}</p></section>`;
   return [
     hero,
     `${pains}${demos}${tools}${method}${prices}${promises}${contact("Une tâche qui me prend du temps", "Décrivez-moi une tâche qui vous pèse.")}`,

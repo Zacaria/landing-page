@@ -4,6 +4,8 @@ from pathlib import Path
 import json
 import subprocess
 import unittest
+import zipfile
+import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +38,17 @@ class PublicSiteAcceptance(unittest.TestCase):
         subprocess.run(['node', 'scripts/build.mjs'], cwd=ROOT, check=True, capture_output=True)
         cls.source = (OUTPUT / 'index.html').read_text()
         cls.page = Page(cls.source)
+
+    def test_workbooks_contain_formulas_and_expected_headers(self):
+        models = json.loads((ROOT / 'content/modeles.json').read_text())
+        ns = {'x': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+        for model in models:
+            with zipfile.ZipFile(ROOT / 'client/assets/modeles' / model['file']) as workbook:
+                sheet = ET.fromstring(workbook.read('xl/worksheets/sheet1.xml'))
+                self.assertTrue(sheet.findall('.//x:f', ns), model['file'])
+                texts = [node.text for node in sheet.findall('.//x:t', ns)]
+                for column in model['columns']:
+                    self.assertIn(column['name'], texts)
 
     def test_blog_index_and_three_articles_are_built(self):
         snapshot = json.loads((ROOT / 'content/published.json').read_text())
