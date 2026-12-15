@@ -27,6 +27,7 @@ import {
   renderCalculatorPage,
   renderTemplatesPage,
 } from "./outils.mjs";
+import { renderSitesVitrinesPage } from "./sites-vitrines.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export async function build({
   snapshotPath = path.join(root, "content/published.json"),
@@ -130,6 +131,10 @@ export async function build({
     await writeFile(path.join(stage, "calculateur.html"), calculator);
     await writeFile(path.join(stage, "modeles.html"), templates);
     await writeFile(
+      path.join(stage, "sites-vitrines.html"),
+      renderSitesVitrinesPage(snapshot),
+    );
+    await writeFile(
       path.join(stage, "projets.html"),
       renderProjetsPage(snapshot, sections),
     );
@@ -160,6 +165,7 @@ export async function build({
       "/projets",
       "/calculateur",
       "/modeles",
+      "/sites-vitrines",
       ...(articles.length ? ["/blog"] : []),
       ...snapshot.articles.map((a) => `/blog/${a.slug}`),
     ];
