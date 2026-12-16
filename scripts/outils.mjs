@@ -7,7 +7,7 @@ export const models = JSON.parse(
   readFileSync(new URL("../content/modeles.json", import.meta.url), "utf8"),
 );
 const ORIGIN = "https://www.havesomecode.io";
-// The prompts live in docs/modeles-prompt.md: each "## Prompt" section gives a button label and one fenced block.
+// The prompts live in content/modeles-prompt.md: each "## Prompt" section gives a button label and one fenced block.
 export function parsePrompts(markdown) {
   const prompts = [
     ...markdown.matchAll(
@@ -15,11 +15,14 @@ export function parsePrompts(markdown) {
     ),
   ].map(([, label, text]) => ({ label, text }));
   if (prompts.length !== 2)
-    throw new Error("docs/modeles-prompt.md must hold two prompts");
+    throw new Error("content/modeles-prompt.md must hold two prompts");
   return { one: prompts[0], all: prompts[1] };
 }
 export const prompts = parsePrompts(
-  readFileSync(new URL("../docs/modeles-prompt.md", import.meta.url), "utf8"),
+  readFileSync(
+    new URL("../content/modeles-prompt.md", import.meta.url),
+    "utf8",
+  ),
 );
 export function promptFor(model) {
   return prompts.one.text

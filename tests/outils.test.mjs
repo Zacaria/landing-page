@@ -89,8 +89,8 @@ test("build publishes both tools, their links and downloadable spreadsheets", as
   }
 });
 
-test("prompts come from docs/modeles-prompt.md", async () => {
-  const doc = await readFile("docs/modeles-prompt.md", "utf8");
+test("prompts come from content/modeles-prompt.md", async () => {
+  const doc = await readFile("content/modeles-prompt.md", "utf8");
   assert.ok(doc.includes(prompts.one.text));
   assert.ok(doc.includes(prompts.all.text));
   assert.match(prompts.one.text, /^Tu m'aides à installer un modèle/);
