@@ -465,6 +465,53 @@
   color: var(--accent);
   font-weight: bold;
 }
+.modele-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.copy-prompt {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 10px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.copy-prompt:hover,
+.copy-prompt:focus-visible {
+  background: var(--accent);
+  color: var(--primary-foreground);
+}
+.modele-prompt summary {
+  cursor: pointer;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.modele-prompt pre {
+  margin: 10px 0 0;
+  padding: 14px;
+  max-height: 320px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+}
+.modeles-all {
+  margin: 36px 0;
+  border-left: 3px solid var(--accent);
+  padding-left: 20px;
+}
+.modeles-all h2 {
+  margin-top: 0;
+}
 @media (max-width: 760px) {
   .calc-form,
   .modeles-grid {

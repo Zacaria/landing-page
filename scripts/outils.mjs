@@ -6,6 +6,29 @@ import { validateSnapshot } from "./schema.mjs";
 export const models = JSON.parse(
   readFileSync(new URL("../content/modeles.json", import.meta.url), "utf8"),
 );
+const ORIGIN = "https://www.havesomecode.io";
+// The prompts live in docs/modeles-prompt.md: each "## Prompt" section gives a button label and one fenced block.
+export function parsePrompts(markdown) {
+  const prompts = [
+    ...markdown.matchAll(
+      /^## Prompt[^\n]*\n+Libellé du bouton : « (.+?) »\n+```\n([\s\S]*?)\n```/gm,
+    ),
+  ].map(([, label, text]) => ({ label, text }));
+  if (prompts.length !== 2)
+    throw new Error("docs/modeles-prompt.md must hold two prompts");
+  return { one: prompts[0], all: prompts[1] };
+}
+export const prompts = parsePrompts(
+  readFileSync(new URL("../docs/modeles-prompt.md", import.meta.url), "utf8"),
+);
+export function promptFor(model) {
+  return prompts.one.text
+    .replace("[NOM DU MODÈLE]", model.title)
+    .replace("[URL DU FICHIER]", `${ORIGIN}/assets/modeles/${model.file}`);
+}
+function copyBlock(id, label, text) {
+  return `<div class="modele-prompt"><button type="button" class="copy-prompt" data-copy="${id}">${escape(label)}</button><details><summary>Voir le prompt</summary><pre id="${id}">${escape(text)}</pre></details></div>`;
+}
 const mail =
   '<a class="offer-button" href="mailto:z@havesomecode.io?subject=Diagnostic%20de%2030%20minutes">Parlons-en 30 minutes</a>';
 const calcLink =
@@ -37,7 +60,7 @@ export function renderCalculatorPage(snapshot) {
 }
 export function renderTemplatesPage(snapshot, sizes) {
   validateSnapshot(snapshot);
-  const content = `<section class="mq-section"><div class="modeles-grid">${models.map((model) => `<article class="modele"><h2>${escape(model.title)}</h2><p>${escape(model.text)}</p><div class="modele-columns">${model.columns.map((column) => `<span>${escape(column.name)}${column.calc ? ' <small title="calculé">ƒ</small>' : ""}</span>`).join("")}</div><a class="offer-button" href="/assets/modeles/${escape(model.file)}" download data-track="modele:${escape(model.id)}">Télécharger (.xlsx · ${Math.ceil(sizes[model.file] / 1024)} Ko)</a></article>`).join("")}</div><p class="mq-note">Dans Google Sheets : Fichier › Importer, puis choisissez le fichier.</p><p>${calcLink}</p><p>Un tableur vous prend encore du temps ?</p>${mail}</section>`;
+  const content = `<section class="mq-section"><div class="modeles-grid">${models.map((model) => `<article class="modele"><h2>${escape(model.title)}</h2><p>${escape(model.text)}</p><div class="modele-columns">${model.columns.map((column) => `<span>${escape(column.name)}${column.calc ? ' <small title="calculé">ƒ</small>' : ""}</span>`).join("")}</div><a class="offer-button" href="/assets/modeles/${escape(model.file)}" download data-track="modele:${escape(model.id)}">Télécharger (.xlsx · ${Math.ceil(sizes[model.file] / 1024)} Ko)</a>${copyBlock(`prompt-${escape(model.id)}`, prompts.one.label, promptFor(model))}</article>`).join("")}</div><p class="mq-note">Dans Google Sheets : Fichier › Importer, puis choisissez le fichier.</p><div class="modeles-all"><h2>Les trois d’un coup, avec votre agent</h2><p>Collez ce texte dans ChatGPT, Claude, Gemini ou Copilot : il vous guide pour importer les tableurs et les remplir avec vos données. Vérifiez le résultat.</p>${copyBlock("prompt-tous", prompts.all.label, prompts.all.text)}</div><p>${calcLink}</p><p>Un tableur vous prend encore du temps ?</p>${mail}</section>`;
   return document(
     "Modèles de tableurs gratuits · HaveSomeCode",
     "Trois tableurs gratuits pour Excel et Google Sheets : grille de prix, suivi des devis, échéances. Formules prêtes, sans inscription.",
@@ -53,6 +76,7 @@ export function renderTemplatesPage(snapshot, sizes) {
         "Pour Excel et Google Sheets. Les formules sont prêtes : remplacez les lignes d’exemple par les vôtres. Sans inscription.",
       ),
       stylesheet: "/assets/home.css",
+      script: "/assets/modeles.js",
     },
   );
 }

@@ -65,6 +65,6 @@ Règles :
 
 ## Notes pour le builder
 
-- Dans la source, `content/modeles.json` n'existe pas dans ce worktree. Les données viennent de la page en ligne.
+- Ce fichier est la source des boutons de `/modeles` : `scripts/outils.mjs` lit le libellé et le bloc de code de chaque section « ## Prompt » à la construction, et remplit `[NOM DU MODÈLE]` / `[URL DU FICHIER]` depuis `content/modeles.json`. Garder ce format (libellé, puis un seul bloc de code).
 - Les trois fichiers sont aujourd'hui indépendants (aucune formule ne lit un autre fichier). C'est pourquoi l'étape 6 du prompt 2 demande l'accord avant chaque lien.
 - Rien sur la réussite de l'agent n'est promis dans la page. Si une phrase d'introduction est ajoutée au-dessus des boutons, elle doit rester dans ce sens : « Collez ce texte dans votre agent. Vérifiez le résultat. »
