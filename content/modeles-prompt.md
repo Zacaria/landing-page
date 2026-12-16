@@ -44,7 +44,7 @@ Les fichiers :
 1. Télécharge les trois fichiers. Si tu ne peux pas, dis-le-moi et indique-moi comment les importer moi-même : dans Google Sheets, Fichier > Importer, puis le fichier.
 2. Importe-les dans mon Google Sheets, chacun dans un nouveau fichier. N'écrase aucun fichier existant.
 3. Ouvre chaque tableur et décris-moi ses colonnes et ses cellules de réglage.
-4. Pose-moi les questions qu'il te faut pour remplacer les lignes d'exemple par les données de mon entreprise. Pose-les une par une, en phrases courtes. Commence par ce qui sert à plusieurs tableurs : nom de l'entreprise, prestations, taux horaire, TVA. Si une information te manque, demande-la, ne l'invente pas.
+4. Pose-moi les questions qu'il te faut pour remplacer les lignes d'exemple par les données de mon entreprise. Pose-les une par une, en phrases courtes. Commence par les réglages de la grille de prix : taux horaire, marge par défaut, TVA. Passe ensuite à mes prestations, puis au délai de relance des devis et aux échéances à suivre. Si une information te manque, demande-la, ne l'invente pas.
 5. Remplace les exemples par mes données. Garde les formules telles quelles. Si une formule ne donne pas le bon résultat, dis-le-moi au lieu de la réécrire en silence.
 6. Relie les tableurs quand ils partagent une donnée. Par exemple, les prestations de la grille de prix peuvent alimenter l'objet et le montant des devis. Propose-moi chaque lien avant de le créer, et n'en crée aucun que je n'ai pas accepté.
 
