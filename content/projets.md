@@ -30,7 +30,7 @@ Ordre proposé : ce qui sert des gens d'abord, puis les outils, puis les guides 
 
 ### Calmly
 - URL : https://calmly.havesomecode.io
-- Statut : en ligne
+- Statut : en cours, avec Eddy Daou
 - Texte : Des cours, des quiz et des outils pour apprendre l'IA sans jargon quand on part de zéro. Un tuteur est aussi disponible dans ChatGPT et Claude. <!-- à confirmer : le pourquoi est celui du README (débutants francophones) ; ajouter ta raison perso -->
 - Pourquoi : Des gens autour de moi veulent s'y mettre mais le jargon les perd. Calmly part de zéro, en français, avec Eddy Daou. <!-- source : README et docs/STATE.md de remix-of-ai-simplified (« débutants francophones, sans jargon ») ; dépôt ia-facile-landing (avril 2026). Raison perso non trouvée ; confiance : basse ; à corriger par Zacaria -->
 - Visuel : capture de l'accueil ; une page de cours.
@@ -164,13 +164,17 @@ Ordre proposé : ce qui sert des gens d'abord, puis les outils, puis les guides 
 - Visuel : capture de l'atelier de sorts (/atelier-sorts/).
 
 ### Kasumi
-- URL : aucune. Jouable uniquement en natif sur le Mac de Zacaria.
-- Statut : en test, **ne pas lier** : le circuit et l'audio sont extraits d'un autre jeu et le dépôt reste privé (voir `drive/docs/STATE.md`, question « Publication »).
+- URL : https://kasumi-lac.pages.dev/ (Kasumi Lac, indiquée par Zacaria le 3 déc. 2026)
+- Statut : en test. Le jeu complet reste natif sur le Mac de Zacaria, dépôt privé.
 - Texte : Un jeu de conduite sous Godot avec 41 voitures qui ont chacune leur masse, leur puissance et leur grip. Je veux qu'on sente la différence au volant. <!-- à confirmer : pourquoi ; décider si Kasumi apparaît sur la page tant qu'il n'est pas jouable -->
 - Pourquoi : Je veux qu'on sente la différence entre deux voitures au volant : chacune de mes 41 voitures a sa masse, sa puissance et son grip. <!-- source : carte « Faire conduire différemment les 41 voitures Kasumi » (t_4a10f08c) et drive/README ; confiance : moyenne ; à corriger par Zacaria -->
 - Visuel : clip du garage et du circuit à enregistrer sur le Mac (aucun clip public existant).
 
 ---
+
+## Validation
+
+Zacaria a répondu « OK » le 19 déc. 2026 sur les 21 phrases « pourquoi » : elles sont validées telles quelles (Calmly et Kasumi Lac mis à jour selon ses consignes du 3 déc.).
 
 ## À décider avec Zacaria
 
