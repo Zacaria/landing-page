@@ -219,10 +219,12 @@ Aucun décompte de projets dans le texte public.
 
 ### Consommation
 
-- Masqué : oui
+- URL : https://github.com/Zacaria/hermes-metrics
+- Statut : en ligne
+- Image : consommation.webp
 - Quoi : Un onglet de Hermes Agent qui agrège la consommation de tokens par modèle, les travaux et leur coût estimé, et propose des pistes d'amélioration chiffrées.
 
-<!-- Masqué tant que le dépôt (/home/hermes/repos/hermes-metrics) n'a pas de lien public. Pour l'afficher : ajouter l'URL, une capture 960 × 600 dans client/assets/projets/ et retirer « Masqué ». -->
+<!-- pourquoi : à écrire par Zacaria -->
 
 ### meme-train
 
