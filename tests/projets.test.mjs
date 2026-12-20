@@ -12,7 +12,7 @@ test("the real project source parses and masked entries stay off the page", () =
       section.projects.map((project) => project.title),
     );
   assert.ok(titles(source).includes("Bagaj"));
-  assert.ok(titles(source).includes("Kasumi Lac"));
+  assert.ok(titles(source).includes("Towako"));
   const masked = `${source}\n### Brouillon\n- Statut : en test\n- Masqué : oui\n- Quoi : Pas encore.\n`;
   assert.ok(!titles(masked).includes("Brouillon"));
 });

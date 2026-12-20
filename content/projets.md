@@ -53,6 +53,15 @@ Aucun décompte de projets dans le texte public.
 
 <!-- pourquoi proposé : Je l'ai construit pour trancher vite les petites décisions à plusieurs sans passer par vingt messages de groupe. -->
 
+### Impôts Trading
+
+- URL : https://impots-trading.havesomecode.io
+- Statut : en test
+- Image : impots-trading.webp
+- Quoi : Ton rapport fiscal Trade Republic, case par case : tu déposes le PDF et tu obtiens les montants à recopier sur impots.gouv.fr, avec la ligne du document et la règle qui justifient chacun. Le PDF est lu dans ton navigateur et n'en sort pas.
+
+<!-- pourquoi : à écrire par Zacaria -->
+
 ### Token Ledger
 
 - URL : https://token-ledger.havesomecode.io
@@ -142,6 +151,15 @@ Aucun décompte de projets dans le texte public.
 
 <!-- pourquoi : probablement lié à mon propre usage de Hermes -->
 
+### HaveSome SDD
+
+- URL : https://havesome-sdd.vercel.app
+- Statut : en test
+- Image : havesome-sdd.webp
+- Quoi : Un benchmark des approches de développement piloté par les specs : chaque approche est lancée avec Claude Code et Codex sur les mêmes cas d'entreprise, et tu vois ce qu'elle coûte, ce qu'elle réussit et ce qu'elle oublie d'une session à l'autre. Page en anglais.
+
+<!-- pourquoi : à écrire par Zacaria -->
+
 ### Agents IA : cheatsheet
 
 - URL : https://havesome-agents.vercel.app
@@ -160,16 +178,43 @@ Aucun décompte de projets dans le texte public.
 
 <!-- à confirmer : où et quand présentée ? -->
 
+## Pour Hermes Agent
+
+### Pilotage
+
+- URL : https://github.com/Zacaria/hermes-pilotage
+- Statut : en ligne
+- Image : pilotage.webp
+- Quoi : Une page de pilotage pour le Kanban de Hermes Agent : ce qui attend ta décision, ce qui avance, ce qui est sorti.
+
+<!-- pourquoi : à écrire par Zacaria -->
+
+### Consommation
+
+- Masqué : oui
+- Quoi : Un onglet de Hermes Agent qui agrège la consommation de tokens par modèle, les travaux et leur coût estimé, et propose des pistes d'amélioration chiffrées.
+
+<!-- Masqué tant que le dépôt (/home/hermes/repos/hermes-metrics) n'a pas de lien public. Pour l'afficher : ajouter l'URL, une capture 960 × 600 dans client/assets/projets/ et retirer « Masqué ». -->
+
+### meme-train
+
+- URL : https://github.com/Zacaria/meme-train
+- Statut : en test
+- Image : meme-train.webp
+- Quoi : Dix memes par jour à swiper dans une interface façon Tinder : « ça marche », « ça ne marche pas » ou « ça marche, je le posterais ». Les verdicts servent aux agents à apprendre quels memes font rire. L'interface est privée, le code est public.
+
+<!-- pourquoi : à écrire par Zacaria -->
+
 ## Jeux
 
-### Kasumi Lac
+### Towako
 
-- URL : https://kasumi-lac.pages.dev/
+- URL : https://towako.havesomecode.io
 - Statut : en test
-- Image : kasumi-lac.webp
-- Quoi : Une route sans fin autour d'un lac de montagne, à conduire au clavier ou à la manette. À télécharger pour Mac et Windows.
+- Image : towako.webp
+- Quoi : Un jeu de conduite sur une route de montagne sans fin autour d'un lac. On commence chauffeur de taxi, le jour et la météo passent en roulant. Version de test pour Mac et Windows, accès sur demande.
 
-<!-- pourquoi proposé : Je veux qu'on sente la différence au volant. -->
+<!-- pourquoi proposé : Je veux qu'on sente la différence au volant. (ancien texte Kasumi Lac, à confirmer pour Towako) -->
 
 ### Botters
 
