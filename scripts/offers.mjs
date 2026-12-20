@@ -12,6 +12,7 @@ export const offers = [
     id: "point-du-matin",
     demo: "matin",
     name: "Le point du matin",
+    sheet: "Point du matin",
     text: "Chaque matin, un message court vous dit ce qui attend votre décision.",
     price: 900,
     launch: 450,
@@ -44,7 +45,36 @@ export const offers = [
     launch: 900,
     tags: ["Gmail", "Google Sheets", "IA (Gemini)", "devis PDF"],
   },
+  {
+    id: "relance-devis-impayes",
+    demo: "relance",
+    name: "Relance des devis et impayés",
+    sheet: "Relance des devis",
+    text: "Un devis sans réponse ou une facture en retard : le brouillon de relance est prêt dans Gmail, à relire.",
+    price: 600,
+    launch: 300,
+    tags: ["Gmail", "Google Sheets", "règle simple", "brouillon à relire"],
+  },
+  {
+    id: "pieces-comptable",
+    demo: "pieces",
+    name: "Pièces pour le comptable",
+    text: "Les pièces jointes de vos mails sont rangées par mois dans Drive, avec un tableau qui montre ce qui manque.",
+    price: 900,
+    launch: 450,
+    tags: [
+      "Gmail",
+      "Google Drive",
+      "Google Sheets",
+      "règle simple",
+      "brouillon à relire",
+    ],
+  },
 ];
+// Offer names as a lowercase list, for descriptions that name every offer.
+export const offerList = offers
+  .map(({ name }) => name.charAt(0).toLowerCase() + name.slice(1))
+  .join(", ");
 
 export const euro = (n) =>
   `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")}\u00a0€`;

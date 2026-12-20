@@ -22,6 +22,12 @@ import { validateSnapshot } from "./schema.mjs";
 import { renderAboutPage } from "./home.mjs";
 import { parseProjets, renderProjetsPage } from "./projets.mjs";
 import { INDEXNOW_KEY } from "./indexnow.mjs";
+import {
+  models,
+  renderCalculatorPage,
+  renderTemplatesPage,
+} from "./outils.mjs";
+import { renderSitesVitrinesPage } from "./sites-vitrines.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export async function build({
   snapshotPath = path.join(root, "content/published.json"),
@@ -42,6 +48,17 @@ export async function build({
   }
   const index = renderIndex(snapshot);
   const offers = renderOffers(snapshot);
+  const sizes = Object.fromEntries(
+    await Promise.all(
+      models.map(async (model) => [
+        model.file,
+        (await lstat(path.join(root, "client/assets/modeles", model.file)))
+          .size,
+      ]),
+    ),
+  );
+  const calculator = renderCalculatorPage(snapshot);
+  const templates = renderTemplatesPage(snapshot, sizes);
   const llms = renderLlmsTxt(snapshot, sections);
   const articles = snapshot.articles.map((a) => [
     a.slug,
@@ -111,6 +128,12 @@ export async function build({
       await cp(path.join(root, "client", page), path.join(stage, page));
     await writeFile(path.join(stage, "index.html"), index);
     await writeFile(path.join(stage, "offres.html"), offers);
+    await writeFile(path.join(stage, "calculateur.html"), calculator);
+    await writeFile(path.join(stage, "modeles.html"), templates);
+    await writeFile(
+      path.join(stage, "sites-vitrines.html"),
+      renderSitesVitrinesPage(snapshot),
+    );
     await writeFile(
       path.join(stage, "projets.html"),
       renderProjetsPage(snapshot, sections),
@@ -140,6 +163,9 @@ export async function build({
       "/offres",
       "/a-propos",
       "/projets",
+      "/calculateur",
+      "/modeles",
+      "/sites-vitrines",
       ...(articles.length ? ["/blog"] : []),
       ...snapshot.articles.map((a) => `/blog/${a.slug}`),
     ];

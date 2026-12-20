@@ -31,6 +31,10 @@ The 40 approved appearance palettes stay in source. `HSC_APPEARANCE_DATABASE_URL
 
 The site keeps the approved Club Med scale sentence, talk, CV and contacts; projects come from `content/projets.md` and appear at `/projets`, behind the French SMB-offer homepage specified in `docs/homepage-script.md` (see `DESIGN.md`). Empty article/search/topic sections and their navigation are omitted until published content exists. Prior sketches, award submissions and their scorecards describe the earlier design, not this candidate. The existing editorial-scout privacy page is intentionally byte-identical.
 
+`/calculateur` (task cost calculator, `client/assets/calculateur.js`) and `/modeles` (three free spreadsheets in `client/assets/modeles/`, columns in `content/modeles.json`) are rendered by `scripts/outils.mjs`. Regenerate the spreadsheets with `uv run --with openpyxl python scripts/modeles.py`.
+
+`/sites-vitrines` (prospect page for small businesses without a website, sent as a link: in the sitemap, not in the navigation nor on the homepage) is rendered by `scripts/sites-vitrines.mjs` from the text in `docs/sites-vitrines-copy.md`; `client/assets/sites-vitrines.js` plays its process schema with Motion.
+
 ## Release
 
 The existing public project is `havesomecode-landing` on Vercel, production domain `www.havesomecode.io`; apex remains the Gandi-managed redirect. `vercel.json` builds `dist/` and enables clean article URLs. The Verify workflow performs no publication/deployment. After each successful Vercel production deployment, the IndexNow workflow runs `node scripts/indexnow.mjs`: it checks the public key file `/<key>.txt` (key in `scripts/indexnow.mjs`, written by the build) and POSTs the live sitemap URLs to `https://api.indexnow.org/indexnow` so Bing picks them up. Run it by hand the same way.

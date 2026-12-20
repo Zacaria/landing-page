@@ -90,7 +90,7 @@ test("agent devis is present with its price and draft-only promise", () => {
     assert.match(text, /n’envoie rien/);
   }
 });
-test("launch homepage renders five offers and conditions", () => {
+test("launch homepage renders every offer and conditions", () => {
   const html = renderIndex(baseline);
   const details = renderOffers(baseline);
   const llms = renderLlmsTxt(baseline, sections);
@@ -118,7 +118,7 @@ test("launch homepage renders five offers and conditions", () => {
   assert.match(html, /href="\/#tarifs"/);
   assert.deepEqual(
     [...html.matchAll(/data-demo="([^"]+)"/g)].map((m) => m[1]),
-    ["tri", "matin", "echeance", "veille", "devis"],
+    ["tri", "matin", "echeance", "veille", "devis", "relance", "pieces"],
   );
   for (const o of offers) {
     for (const content of [html, details, llms]) {
@@ -429,7 +429,7 @@ test("frozen image copy uses exact bytes/digest and rejects corruption and symli
     );
   }));
 
-test("offers render seven sections, exact headings and contact without private notes", () => {
+test("offers render every section, exact headings and contact without private notes", () => {
   const html = renderOffers(baseline);
   for (const id of [
     "offres-top",
@@ -438,21 +438,31 @@ test("offers render seven sections, exact headings and contact without private n
     "rappel-echeances",
     "veille-appels-offres",
     "agent-devis",
+    "relance-devis-impayes",
+    "pieces-comptable",
     "conversation",
     "contact",
   ])
     assert.match(html, new RegExp(`id="${id}"`));
   assert.match(
     html,
-    /Cinq petites choses qui vous font gagner du temps/,
+    /De petites choses qui vous font gagner du temps/,
   );
-  for (const dt of ["Je vous livre", "Vous gardez", "Mise en place"])
-    assert.equal(html.split(`<dt>${dt}</dt>`).length - 1, 5);
+  assert.doesNotMatch(html, /\b(?:Cinq|Six|Sept|Huit) (?:petites|services)/);
+  for (const dt of ["Je vous livre", "Vous gardez", "Mise en place", "Prix"])
+    assert.equal(html.split(`<dt>${dt}</dt>`).length - 1, offers.length);
+  assert.deepEqual(
+    [...html.matchAll(/class="offer-sheet sheet-\d" href="#([^"]+)"/g)].map(
+      (m) => m[1],
+    ),
+    offers.map((o) => o.id),
+  );
   assert.match(
     html,
     /mailto:z@havesomecode.io\?subject=Parlons-en%2030%20minutes/,
   );
   assert.doesNotMatch(html, /Notes privées/);
+  assert.doesNotMatch(html, /envo(?:i|ie|yé)s? automatique/i);
   assert.equal(safeHref("/offres"), true);
 });
 test("build generates offers and sitemap route", () =>
@@ -479,7 +489,7 @@ function jsonLd(html) {
   ];
   return blocks.map((m) => JSON.parse(m[1]));
 }
-test("homepage describes HaveSomeCode, its founder and its five offers in JSON-LD", () => {
+test("homepage describes HaveSomeCode, its founder and every offer in JSON-LD", () => {
   const [data, ...extra] = jsonLd(renderIndex(baseline));
   assert.equal(extra.length, 0);
   assert.equal(data["@context"], "https://schema.org");
@@ -508,6 +518,8 @@ test("homepage describes HaveSomeCode, its founder and its five offers in JSON-L
       "Rappel d’échéances",
       "Veille d’appels d’offres",
       "Agent devis",
+      "Relance des devis et impayés",
+      "Pièces pour le comptable",
     ],
   );
   assert.deepEqual(
@@ -522,6 +534,8 @@ test("homepage describes HaveSomeCode, its founder and its five offers in JSON-L
       ["400", "EUR", false],
       ["900", "EUR", false],
       ["1800", "EUR", false],
+      ["600", "EUR", false],
+      ["900", "EUR", false],
     ],
   );
   const offers = renderOffers(baseline);
