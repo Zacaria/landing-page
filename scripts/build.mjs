@@ -120,6 +120,7 @@ export async function build({
     for (const page of [
       "appearance-fallback.css",
       "404.html",
+      "factory.html",
       "about.html",
       "linkedin-editorial-scout-privacy.html",
       "confidentialite.html",
@@ -160,6 +161,7 @@ export async function build({
     }
     const urls = [
       "/",
+      "/factory",
       "/offres",
       "/a-propos",
       "/projets",
