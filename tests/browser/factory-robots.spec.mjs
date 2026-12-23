@@ -96,7 +96,7 @@ for (const width of [1280, 390])
         const errors = await open(page, state);
         await expect(page.locator(".house-bot").first()).toBeVisible();
         await expect.poll(() => counts(page)).toEqual(LATEST_COUNTS);
-        await expect(page.locator(".status")).toHaveText(/^En direct · 14:31$/);
+        await expect(page.locator(".status")).toHaveText("En direct · 14:31");
         await expect(page.locator(".house-bot.moving")).toHaveCount(0);
 
         state.snapshots = [BEFORE, LATEST, NEXT];
@@ -187,8 +187,8 @@ for (const width of [1280, 390])
         named: scene.querySelectorAll(
           "[title],[aria-label],a,button,img,image,[tabindex]",
         ).length,
-        words: [...scene.querySelectorAll(".house-label")].map(
-          (el) => el.textContent,
+        words: [...scene.querySelectorAll(".house-label")].map((el) =>
+          el.textContent.replace(/\s+/g, " "),
         ),
         cut: [...scene.querySelectorAll(".house-label")].filter(
           (el) => el.scrollWidth > el.clientWidth,

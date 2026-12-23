@@ -9,6 +9,7 @@ import {
   useState,
 } from "preact/compat";
 import { Rooms, css } from "scene";
+import { DOT } from "./scene-host.mjs";
 
 const STATE = "https://interest.havesomecode.io/factory/state";
 const POLL_MS = 30_000;
@@ -17,7 +18,7 @@ const MIN_DESKS = 4;
 const ROOMS = ["work", "ready", "scheduled", "mine", "blocked"];
 
 const STYLE = `
-:host{--ink:#edf1f8;--muted:#a3aec2;--bg:#0b1019;--line:#222c3e;--line-strong:#4a5873;--amber:#ff9d5c;--ok:#3ddc97;--ui-green:#3ddc97;--ui-blue:#5b9dff;--ui-purple:#b38cff;--ui-yellow:#f2c84b;--mono:"Overpass Mono",ui-monospace,monospace;--r-chip:4px;--r-control:14px;display:block;color:var(--ink);font-kerning:none}
+:host{--ink:#edf1f8;--muted:#a3aec2;--bg:#0b1019;--line:#222c3e;--line-strong:#4a5873;--amber:#ff9d5c;--ok:#3ddc97;--ui-green:#3ddc97;--ui-blue:#5b9dff;--ui-purple:#b38cff;--ui-yellow:#f2c84b;--mono:"Overpass Mono",ui-monospace,monospace;--r-chip:4px;--r-control:14px;display:block;color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 ${css}
 .house{margin:0;border:1px solid var(--line)}
@@ -146,7 +147,7 @@ function statusOf(feed, frame, replay, now) {
     const minutes = Math.round(age / 60);
     return [
       "",
-      `${minutes < 1 ? "À l’instant" : `Il y a ${minutes} min`} · ${clock(t)}`,
+      `${minutes < 1 ? "À l’instant" : `Il y a ${minutes} min`}${DOT}${clock(t)}`,
     ];
   }
   if (age > STALE_S)
@@ -156,7 +157,7 @@ function statusOf(feed, frame, replay, now) {
     ];
   return [
     "live",
-    `${cards.length ? "En direct" : "Aucune tâche en ce moment"} · ${clock(t)}`,
+    `${cards.length ? "En direct" : "Aucune tâche en ce moment"}${DOT}${clock(t)}`,
   ];
 }
 

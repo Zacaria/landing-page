@@ -23,6 +23,9 @@ export function h(tag, props, ...children) {
   return createElement(tag === "button" ? "span" : tag, kept, ...children);
 }
 
+// The page's font draws « · » without any width: a second space keeps it apart from what follows.
+export const DOT = " ·\u00a0 ";
+
 const LABELS = {
   houseLabelReady: "Prêtes",
   houseLabelScheduled: "Planifiées",
@@ -35,7 +38,7 @@ export const t = (key, { count } = {}) =>
   key === "houseLabelExit"
     ? "Sortie"
     : LABELS[key]
-      ? `${LABELS[key]} · ${count}`
+      ? `${LABELS[key]}${DOT}${count}`
       : "";
 export const text = (value) => String(value ?? "");
 export const when = () => "";
