@@ -20,7 +20,12 @@ import {
 } from "./render.mjs";
 import { validateSnapshot } from "./schema.mjs";
 import { renderAboutPage } from "./home.mjs";
-import { parseProjets, renderProjetsPage, factoryProjets } from "./projets.mjs";
+import {
+  parseProjets,
+  pageProjets,
+  renderProjetsPage,
+  factoryProjets,
+} from "./projets.mjs";
 import { INDEXNOW_KEY } from "./indexnow.mjs";
 import {
   models,
@@ -34,6 +39,7 @@ export async function build({
   projetsPath = path.join(root, "content/projets.md"),
   output = path.join(root, "dist"),
   assetRoot = root,
+  logoRoot = path.join(root, "client/assets/factory-logos"),
 } = {}) {
   // Validate and render everything before touching last-known-good output.
   const raw = await readFile(snapshotPath, "utf8");
@@ -42,9 +48,16 @@ export async function build({
   const snapshot = validateSnapshot(JSON.parse(raw));
   const sections = parseProjets(await readFile(projetsPath, "utf8"));
   for (const project of sections.flatMap((section) => section.projects)) {
-    const image = path.join(root, "client/assets/projets", project.image);
-    if (!(await lstat(image)).isFile())
-      throw new Error(`Missing project image: ${project.image}`);
+    if (project.image) {
+      const image = path.join(root, "client/assets/projets", project.image);
+      if (!(await lstat(image)).isFile())
+        throw new Error(`Missing project image: ${project.image}`);
+    }
+    if (project.logo) {
+      const info = await lstat(path.join(logoRoot, project.logo));
+      if (!info.isFile() || info.size > 24 * 1024)
+        throw new Error(`Missing or oversized logo: ${project.logo}`);
+    }
   }
   const index = renderIndex(snapshot);
   const offers = renderOffers(snapshot);
@@ -59,7 +72,7 @@ export async function build({
   );
   const calculator = renderCalculatorPage(snapshot);
   const templates = renderTemplatesPage(snapshot, sizes);
-  const llms = renderLlmsTxt(snapshot, sections);
+  const llms = renderLlmsTxt(snapshot, pageProjets(sections));
   const articles = snapshot.articles.map((a) => [
     a.slug,
     renderArticle(a, snapshot),
@@ -137,7 +150,7 @@ export async function build({
     );
     await writeFile(
       path.join(stage, "projets.html"),
-      renderProjetsPage(snapshot, sections),
+      renderProjetsPage(snapshot, pageProjets(sections)),
     );
     await writeFile(path.join(stage, "llms.txt"), llms);
     await writeFile(

@@ -2,17 +2,67 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, writeFile, mkdtemp, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
+import { tmpdir } from "node:os";
 import { build } from "../scripts/build.mjs";
-import { parseProjets, factoryProjets } from "../scripts/projets.mjs";
+import {
+  parseProjets,
+  pageProjets,
+  factoryProjets,
+} from "../scripts/projets.mjs";
 
 const source = await readFile("content/projets.md", "utf8");
+test("factory metadata includes both links, a local logo and off-page projects", () => {
+  const sections = parseProjets(
+    `## A\n### Visible\n- URL : https://example.com\n- Statut : en ligne\n- Image : test.webp\n- Quoi : Un site.\n- Kanban : visible\n- Logo : visible.webp\n- GitHub : Owner/repo\n### Hors page\n- URL : https://github.com/Owner/other\n- Kanban : off-page\n- Page : non\n`,
+  );
+  assert.deepEqual(factoryProjets(sections), [
+    {
+      id: "visible",
+      name: "Visible",
+      site: "https://example.com",
+      github: "https://github.com/Owner/repo",
+      logo: "/assets/factory-logos/visible.webp",
+    },
+    {
+      id: "off-page",
+      name: "Hors page",
+      github: "https://github.com/Owner/other",
+    },
+  ]);
+  assert.equal(sections[0].projects[1].page, false);
+  assert.deepEqual(
+    pageProjets(sections)[0].projects.map((p) => p.title),
+    ["Visible"],
+  );
+  for (const bad of ["../bad.webp", "a.png", "A.webp", "https://bad.webp"]) {
+    assert.throws(
+      () =>
+        parseProjets(
+          `## A\n### Bad\n- URL : https://example.com\n- Kanban : bad\n- Page : non\n- Logo : ${bad}`,
+        ),
+      /Invalid logo: Bad/,
+    );
+  }
+  assert.throws(
+    () =>
+      parseProjets(
+        `## A\n### Bad\n- URL : https://example.com\n- Kanban : bad\n- Page : oui`,
+      ),
+    /Invalid Page/,
+  );
+});
 test("factory metadata is validated and exposes only published projects", () => {
   const md = `## Section\n### Site\n- URL : https://example.com\n- Statut : en ligne\n- Image : test.webp\n- Quoi : Un site.\n- Kanban : site\n### Repo\n- URL : https://example.org\n- Statut : en test\n- Image : test.webp\n- Quoi : Un repo.\n- Kanban : repo\n- GitHub : Owner/repo\n### Masqué\n- Masqué : oui\n- Kanban : secret\n`;
   const sections = parseProjets(md);
   assert.equal(sections[0].projects[1].github, "Owner/repo");
   assert.deepEqual(factoryProjets(sections), [
-    { id: "site", name: "Site", url: "https://example.com" },
-    { id: "repo", name: "Repo", url: "https://github.com/Owner/repo" },
+    { id: "site", name: "Site", site: "https://example.com" },
+    {
+      id: "repo",
+      name: "Repo",
+      site: "https://example.org",
+      github: "https://github.com/Owner/repo",
+    },
   ]);
   for (const bad of ["Upper", "a b", "a/b", "a".repeat(65), "-bad", ""])
     assert.throws(() =>
@@ -32,9 +82,49 @@ test("factory metadata is validated and exposes only published projects", () => 
     parseProjets(md.replace("Kanban : secret", "Kanban : site")),
   );
 });
+test("off-page and masked entries and logo failures preserve output", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "projets-"));
+  try {
+    const output = path.join(dir, "dist"),
+      projetsPath = path.join(dir, "projets.md");
+    const logoRoot = path.join(dir, "logos");
+    await mkdir(logoRoot);
+    const md = `## Hors page\n### Secret public\n- URL : https://example.com\n- Kanban : secret-public\n- Page : non\n- Logo : logo.webp\n### Caché\n- Masqué : oui\n- Logo : hidden.webp\n`;
+    await writeFile(projetsPath, md);
+    await mkdir(output);
+    await writeFile(path.join(output, "sentinel"), "preserved");
+    await assert.rejects(build({ output, projetsPath, logoRoot }));
+    assert.equal(
+      await readFile(path.join(output, "sentinel"), "utf8"),
+      "preserved",
+    );
+    await writeFile(
+      path.join(logoRoot, "logo.webp"),
+      Buffer.alloc(24 * 1024 + 1),
+    );
+    await assert.rejects(build({ output, projetsPath, logoRoot }));
+    assert.equal(
+      await readFile(path.join(output, "sentinel"), "utf8"),
+      "preserved",
+    );
+    await writeFile(path.join(logoRoot, "logo.webp"), Buffer.alloc(1));
+    await build({ output, projetsPath, logoRoot });
+    const factory = await readFile(
+      path.join(output, "factory-projets.json"),
+      "utf8",
+    );
+    assert.match(factory, /Secret public/);
+    assert.doesNotMatch(factory, /Caché|hidden\.webp/);
+    for (const file of ["projets.html", "llms.txt"]) {
+      const text = await readFile(path.join(output, file), "utf8");
+      assert.doesNotMatch(text, /Secret public|Caché|Hors page|hidden\.webp/);
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
 test("build writes the public factory list", async () => {
-  await mkdir(".local", { recursive: true });
-  const dir = await mkdtemp(path.resolve(".local/factory-projets-"));
+  const dir = await mkdtemp(path.join(tmpdir(), "factory-projets-"));
   try {
     await build({ output: path.join(dir, "dist") });
     assert.deepEqual(
@@ -58,8 +148,7 @@ test("the real project source parses and masked entries stay off the page", () =
   assert.ok(!titles(masked).includes("Brouillon"));
 });
 test("missing project images fail without replacing existing output", async () => {
-  await mkdir(".local", { recursive: true });
-  const dir = await mkdtemp(path.resolve(".local/projets-"));
+  const dir = await mkdtemp(path.join(tmpdir(), "projets-"));
   try {
     const sourcePath = path.join(dir, "projets.md");
     const output = path.join(dir, "dist");
@@ -67,7 +156,7 @@ test("missing project images fail without replacing existing output", async () =
     const before = await readFile(path.join(output, "index.html"), "utf8");
     await writeFile(
       sourcePath,
-      source.replace("bagaj.webp", "missing-projet.webp"),
+      source.replace("- Image : bagaj.webp", "- Image : missing-projet.webp"),
     );
     await assert.rejects(build({ output, projetsPath: sourcePath }));
     assert.equal(

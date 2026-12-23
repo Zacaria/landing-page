@@ -241,12 +241,12 @@ test("public and private bubbles recover after list failure", async ({
             {
               id: "github-project",
               name: "Public Git",
-              url: "https://github.com/example/repo",
+              github: "https://github.com/example/repo",
             },
             {
               id: "site-project",
               name: "Public Site",
-              url: "https://example.com/",
+              site: "https://example.com/",
             },
           ],
         }),
@@ -261,6 +261,139 @@ test("public and private bubbles recover after list failure", async ({
   await expect(page.locator(".about a")).toHaveText("Voir sur GitHub");
 });
 
+test("waits for the project list before displaying a new public snapshot", async ({
+  page,
+}) => {
+  const snapshot = snap(T, { ready: [1] });
+  snapshot.cards[0].public = "known-project";
+  let release;
+  const pending = new Promise((resolve) => {
+    release = resolve;
+  });
+  let requested;
+  const started = new Promise((resolve) => {
+    requested = resolve;
+  });
+  await page.route("**/factory-projets.json", async (route) => {
+    requested();
+    await pending;
+    await route.fulfill({
+      json: [
+        {
+          id: "known-project",
+          name: "Known Project",
+          site: "https://example.com",
+        },
+      ],
+    });
+  });
+  await open(page, { snapshots: [snapshot] });
+  await started;
+  await expect(page.locator(".house-bot")).toHaveCount(0);
+  release();
+  await expect(page.locator(".house-bot")).toHaveAttribute(
+    "aria-label",
+    /Known Project/,
+  );
+  await expect(page.locator(".house-bot image")).toHaveCount(0);
+});
+
+test("invalid project list is private and is retried", async ({ page }) => {
+  const snapshot = snap(T, { ready: [1] });
+  snapshot.cards[0].public = "known-project";
+  let invalid = true;
+  await page.route("**/factory-projets.json", (route) =>
+    route.fulfill({
+      json: [
+        {
+          id: "known-project",
+          name: "Known Project",
+          site: "https://example.com",
+          logo: invalid
+            ? "https://example.com/logo.webp"
+            : "/assets/factory-logos/bagaj.webp",
+        },
+      ],
+    }),
+  );
+  await open(page, { snapshots: [snapshot] });
+  const bot = page.locator(".house-bot");
+  await expect(bot).toHaveAttribute("aria-label", /Projet privé/);
+  await expect(bot.locator("image")).toHaveAttribute("href", /^data:/);
+  invalid = false;
+  await page.clock.fastForward(30_000);
+  await expect(bot).toHaveAttribute("aria-label", /Known Project/);
+  await expect(bot.locator("image")).toHaveAttribute(
+    "href",
+    "/assets/factory-logos/bagaj.webp",
+  );
+});
+
+for (const width of [1280, 390]) {
+  test(`chests show logo, initials and private locks at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const snapshot = snap(T, { ready: [1, 2, 3, 4] });
+    snapshot.cards[0].public = "with-logo";
+    snapshot.cards[1].public = "with-initials";
+    snapshot.cards[2].public = "unknown-secret-slug";
+    snapshot.cards[2].project = snapshot.cards[0].project;
+    delete snapshot.cards[3].project;
+    await page.route("**/factory-projets.json", (route) =>
+      route.fulfill({
+        json: [
+          {
+            id: "with-logo",
+            name: "Logo Project",
+            site: "https://example.com",
+            github: "https://github.com/test/repo",
+            logo: "/assets/factory-logos/bagaj.webp",
+          },
+          {
+            id: "with-initials",
+            name: "Initial Project",
+            site: "https://example.org",
+          },
+        ],
+      }),
+    );
+    await open(page, { snapshots: [snapshot] });
+    const bot = (n) => page.locator(`.house-bot[data-key$="${id(n)}"]`);
+    await expect(bot(1).locator("image")).toHaveAttribute(
+      "href",
+      "/assets/factory-logos/bagaj.webp",
+    );
+    await expect(bot(2).locator(".bot-letters")).toHaveText("IP");
+    for (const n of [3, 4]) {
+      await expect(bot(n).locator(".bot-letters")).toHaveCount(0);
+      await expect(bot(n).locator("image")).toHaveCount(1);
+      await expect(bot(n).locator("image")).toHaveAttribute(
+        "href",
+        /^data:image\/svg\+xml/,
+      );
+    }
+    expect(
+      await page
+        .locator("#factory-robots")
+        .evaluate((el) => el.shadowRoot.innerHTML),
+    ).not.toContain("unknown-secret-slug");
+    await bot(1).hover();
+    await expect(page.locator(".about a")).toHaveText([
+      "Voir le site",
+      "Voir sur GitHub",
+    ]);
+    await expect(page.locator(".about a").nth(0)).toHaveAttribute(
+      "href",
+      "https://example.com",
+    );
+    await expect(page.locator(".about a").nth(1)).toHaveAttribute(
+      "href",
+      "https://github.com/test/repo",
+    );
+  });
+}
+
 for (const width of [1280, 390]) {
   test.describe(`project bubbles at ${width}px`, () => {
     test.use({ viewport: { width, height: 800 }, hasTouch: width === 390 });
@@ -274,12 +407,12 @@ for (const width of [1280, 390]) {
             {
               id: "github-project",
               name: "Public Git",
-              url: "https://github.com/example/repo",
+              github: "https://github.com/example/repo",
             },
             {
               id: "site-project",
               name: "Public Site",
-              url: "https://example.com/",
+              site: "https://example.com/",
             },
           ],
         }),

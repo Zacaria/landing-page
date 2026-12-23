@@ -11,7 +11,9 @@ npm run factory:robots         # rebuild the pinned release
 npm run factory:robots:latest  # verify and pin the latest release
 ```
 
-`scripts/factory-robots/module.json` pins the version and SHA-256 of the public `Zacaria/havesome-factories` release. The builder verifies the downloaded module before bundling it with `scripts/factory-robots/player.mjs`; the player reads the state and, when needed, the same-origin list at `/factory-projets.json`. Each robot opens a bubble on hover, focus or touch: a public project name and link, or a padlock and « Projet privé ». The list is built from unmasked entries in `content/projets.md` with a Kanban slug. The player supplies French labels and mounts in `#factory-robots`, which the generator of `client/factory.html` adds.
+`scripts/factory-robots/module.json` pins the version and SHA-256 of the public `Zacaria/havesome-factories` release. The builder verifies the downloaded module before bundling it with `scripts/factory-robots/player.mjs`; the player reads the state and, when needed, the same-origin list at `/factory-projets.json`. Each item has `{ id, name, site?, github?, logo? }`. The bubble shows the public name and up to two links, « Voir le site » and « Voir sur GitHub », or « Projet privé » with a padlock.
+
+A public robot's chest shows its logo, or its initials when there is no logo; initials are drawn only on robots at least 24 px tall. Private robots show a padlock. The list comes from unmasked entries with a Kanban slug in `content/projets.md`: optional `Logo` names a WebP in `client/assets/factory-logos/` (at most 24 KB), used only on `/factory`; `Page : non` keeps an entry in the list but off `/projets` and `llms.txt`. The player supplies French labels and mounts in `#factory-robots`, which the generator of `client/factory.html` adds.
 
 The player asks for `queue` by name and never reads the module's list of scenes: a new release cannot bring another one. The browser tests check it on every new version.
 
