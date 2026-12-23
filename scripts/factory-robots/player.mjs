@@ -1,5 +1,4 @@
-// The live player around the scene: reads the public state, draws the latest snapshot, follows the next ones,
-// and plays the last hour on request. Bundled by ../factory-robots.mjs.
+// Live Queue player, bundled by ../factory-robots.mjs.
 import * as React from "preact/compat";
 import { HavesomeFactories } from "havesome-factories";
 const {
@@ -13,13 +12,6 @@ const {
 const Factory = HavesomeFactories.withReact(React);
 // The page's font draws « · » without any width: a second space keeps it apart from what follows.
 const DOT = " ·\u00a0 ";
-const factories = HavesomeFactories.factories;
-const defaultView =
-  factories.find((f) => f.id === "queue")?.id ?? factories[0].id;
-const viewFromURL = () => {
-  const id = new URL(location.href).searchParams.get("vue");
-  return factories.some((f) => f.id === id) ? id : defaultView;
-};
 const labels = {
   ready: `Prêtes${DOT}{count}`,
   scheduled: `Planifiées${DOT}{count}`,
@@ -37,10 +29,6 @@ const labels = {
   later: "{count} de plus, planifiées plus tard",
   closes: "ce poste ferme ensuite",
   private: "Privé",
-  projects: "Projets",
-  allProjects: "Montrer tous les projets",
-  failed: "Cette vue n’a pas pu charger ses images. La file la remplace.",
-  retry: "Réessayer",
 };
 
 const STATE = "https://interest.havesomecode.io/factory/state";
@@ -54,19 +42,10 @@ const STYLE = `
 *{box-sizing:border-box;min-width:0}
 ${HavesomeFactories.css}
 .house{margin:0;border:1px solid var(--factory-line);border-radius:14px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:54px;margin:0 0 12px}
-.tabs{display:inline-flex;padding:4px;border:1px solid #2e3a50;border-radius:14px;background:#0b1019}
-.tabs button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:transparent;color:var(--factory-muted);font:inherit;font-weight:700;cursor:pointer}
-.tabs button[aria-selected=true]{background:#141c2b;color:#edf1f8;box-shadow:inset 0 0 0 1.5px #edf1f8}
-.tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bar{display:flex;align-items:center;min-height:54px;margin:0 0 12px}
 .status{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 .status i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--factory-muted)}
 .status.live i{background:var(--factory-ok)}.status.stale i{background:var(--factory-accent)}
-.again{margin-left:auto;min-height:44px;min-width:224px;padding:0 18px;border:1px solid var(--factory-line-strong);border-radius:999px;background:var(--factory-bg);color:var(--factory-ink);font:inherit;font-weight:700;cursor:pointer}
-.again:hover{border-color:var(--factory-ink)}.again:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.progress{height:4px;margin:10px 0 0;border-radius:2px;background:var(--factory-line);overflow:hidden;visibility:hidden}
-.progress.on{visibility:visible}.progress i{display:block;height:100%;background:var(--factory-ok);transform-origin:left;transition:transform .3s linear}
-@media(max-width:639px){.bar{align-items:flex-start;flex-direction:column}.again{margin-left:0}}
 `;
 
 const sameDay = (a, b) => a.toDateString() === b.toDateString();
@@ -90,7 +69,7 @@ function snapshotsOf(reply) {
 }
 
 function useFeed() {
-  const [feed, setFeed] = useState({ status: "loading", snapshots: [] });
+  const [feed, setFeed] = useState({ status: "loading", snapshot: null });
   useEffect(() => {
     let timer = 0;
     let busy = false;
@@ -105,16 +84,17 @@ function useFeed() {
         });
         const next = response.ok ? snapshotsOf(await response.json()) : null;
         if (!next) throw new Error("unreadable state");
-        // Another edge may still hold an older copy: never step back in time.
+        const snapshot = next.at(-1) ?? null;
+        // Nothing new, or an older copy from another edge: the scene is left alone.
         setFeed((old) =>
-          next.length && old.snapshots.at(-1)?.t > next.at(-1).t
+          snapshot && old.snapshot?.t >= snapshot.t
             ? old
-            : { status: "ok", snapshots: next },
+            : { status: "ok", snapshot },
         );
       } catch {
         // What is on screen stays, and ages into « dernières nouvelles à … ».
         setFeed((old) =>
-          old.snapshots.length ? old : { status: "down", snapshots: [] },
+          old.snapshot ? old : { status: "down", snapshot: null },
         );
       }
       busy = false;
@@ -130,15 +110,7 @@ function useFeed() {
   return feed;
 }
 
-const moved = (a, b) => {
-  const before = new Map(a.cards.map((c) => [c.id, c.room]));
-  return (
-    a.cards.length !== b.cards.length ||
-    b.cards.some((c) => before.get(c.id) !== c.room)
-  );
-};
-
-// One colour per project, the same in every view: two projects share one only once all are taken.
+// One colour per project: two projects share one only once all are taken.
 const COLOURS = [
   "#e8565c",
   "#3fb4ec",
@@ -192,20 +164,13 @@ function summary({ cards }) {
   return `${n.work} au travail, ${n.ready} prête${s(n.ready)}, ${n.scheduled} planifiée${s(n.scheduled)}, ${n.mine} en attente, ${n.blocked} bloquée${s(n.blocked)}`;
 }
 
-function statusOf(feed, frame, replay, now) {
+function statusOf(feed, snapshot, now) {
   if (feed.status === "loading") return ["", "Chargement…"];
   if (feed.status === "down")
     return ["", "L’atelier ne répond pas. Nouvel essai dans 30 s."];
-  if (!frame) return ["", "Pas encore de nouvelles de l’atelier."];
-  const { t, cards } = frame.snapshot;
+  if (!snapshot) return ["", "Pas encore de nouvelles de l’atelier."];
+  const { t, cards } = snapshot;
   const age = now / 1000 - t;
-  if (replay) {
-    const minutes = Math.round(age / 60);
-    return [
-      "",
-      `${minutes < 1 ? "À l’instant" : `Il y a ${minutes} min`}${DOT}${clock(t)}`,
-    ];
-  }
   if (age > STALE_S)
     return [
       "stale",
@@ -219,174 +184,41 @@ function statusOf(feed, frame, replay, now) {
 
 function Player() {
   const feed = useFeed();
-  const latest = feed.snapshots.at(-1);
-  // `frame`: the snapshot on screen. A new `run` puts everybody in place instead of animating.
-  const [frame, setFrame] = useState(null);
-  const [replay, setReplay] = useState(null);
+  const { snapshot } = feed;
   const [now, setNow] = useState(Date.now);
   const desks = useRef(MIN_DESKS);
-  const [view, setView] = useState(viewFromURL);
-  useEffect(() => {
-    const pop = () => setView(viewFromURL());
-    window.addEventListener("popstate", pop);
-    return () => window.removeEventListener("popstate", pop);
-  }, []);
-  const select = (id, focus = false) => {
-    if (id !== view) {
-      const url = new URL(location.href);
-      if (id === defaultView) url.searchParams.delete("vue");
-      else url.searchParams.set("vue", id);
-      history.pushState(null, "", url);
-      setView(id);
-    }
-    if (focus)
-      document
-        .getElementById("factory-robots")
-        .shadowRoot.getElementById(`tab-${id}`)
-        .focus();
-  };
-  const keydown = (event) => {
-    let index = factories.findIndex((f) => f.id === view);
-    if (event.key === "ArrowRight") index = (index + 1) % factories.length;
-    else if (event.key === "ArrowLeft")
-      index = (index + factories.length - 1) % factories.length;
-    else if (event.key === "Home") index = 0;
-    else if (event.key === "End") index = factories.length - 1;
-    else return;
-    event.preventDefault();
-    select(factories[index].id, true);
-  };
-
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 15_000);
     return () => clearInterval(timer);
   }, []);
-
-  // Live: straight to the latest snapshot, with everything delivered since the one on screen.
-  useEffect(() => {
-    if (replay) return;
-    setNow(Date.now());
-    setFrame((old) => {
-      if (!latest) return null;
-      if (!old) return { run: 0, snapshot: latest };
-      if (old.snapshot.t >= latest.t) return old;
-      const done = feed.snapshots
-        .filter((s) => s.t > old.snapshot.t)
-        .flatMap((s) => s.done);
-      return { run: old.run, snapshot: { ...latest, done } };
-    });
-  }, [feed, replay]);
-
-  // Replay: one snapshot after the other, quickly past those where nobody moves.
-  useEffect(() => {
-    if (!replay) return;
-    const { list, at } = replay;
-    const last = at === list.length - 1;
-    const busy = at === 0 || moved(list[at - 1], list[at]);
-    const timer = setTimeout(
-      () => {
-        if (last) return setReplay(null);
-        setFrame((old) => ({ run: old.run, snapshot: list[at + 1] }));
-        setReplay({ list, at: at + 1 });
-      },
-      last ? 3000 : busy ? 1400 : 200,
-    );
-    return () => clearTimeout(timer);
-  }, [replay]);
-
-  const jump = (snapshot) =>
-    setFrame((old) => ({ run: old.run + 1, snapshot }));
-  const toggle = () => {
-    if (replay) {
-      setReplay(null);
-      jump(latest);
-    } else {
-      const list = feed.snapshots;
-      jump(list[0]);
-      setReplay({ list, at: 0 });
-    }
-  };
-
-  // The number of desks only grows, so that the house keeps its shape while robots move.
-  for (const s of [...feed.snapshots, ...(frame ? [frame.snapshot] : [])])
+  if (snapshot)
     desks.current = Math.max(
       desks.current,
-      s.cards.filter((c) => c.room === "work").length,
+      snapshot.cards.filter((c) => c.room === "work").length,
     );
   const scene = useMemo(
     () =>
       h(Factory, {
-        key: `${view}-${frame ? frame.run : "empty"}`,
-        factory: view,
-        state: sceneData(frame?.snapshot, desks.current),
+        key: snapshot ? "queue" : "empty",
+        factory: "queue",
+        state: sceneData(snapshot, desks.current),
         labels,
       }),
-    [view, frame, desks.current],
+    [snapshot, desks.current],
   );
-  const [tone, label] = statusOf(feed, frame, replay, now);
-
+  const [tone, label] = statusOf(feed, snapshot, now);
   return h(
     "div",
     { className: "view" },
     h(
       "div",
       { className: "bar" },
-      h(
-        "div",
-        {
-          className: "tabs",
-          role: "tablist",
-          "aria-label": "Choisir la vue",
-          onKeyDown: keydown,
-        },
-        factories.map((f) =>
-          h(
-            "button",
-            {
-              type: "button",
-              role: "tab",
-              id: `tab-${f.id}`,
-              "aria-selected": view === f.id,
-              "aria-controls": "factory-panel",
-              tabIndex: view === f.id ? 0 : -1,
-              onClick: () => select(f.id),
-            },
-            f.name,
-          ),
-        ),
-      ),
       h("p", { className: `status ${tone}` }, h("i"), label),
-      (replay || feed.snapshots.length > 1) &&
-        h(
-          "button",
-          { type: "button", className: "again", onClick: toggle },
-          replay ? "Revenir au direct" : "Revoir la dernière heure",
-        ),
     ),
     h(
       "div",
-      {
-        role: "tabpanel",
-        id: "factory-panel",
-        "aria-labelledby": `tab-${view}`,
-      },
-      h(
-        "div",
-        {
-          role: "group",
-          "aria-label": frame ? summary(frame.snapshot) : "Atelier",
-        },
-        scene,
-      ),
-    ),
-    h(
-      "div",
-      { className: `progress${replay ? " on" : ""}`, "aria-hidden": true },
-      h("i", {
-        style: {
-          transform: `scaleX(${replay ? replay.at / (replay.list.length - 1) : 0})`,
-        },
-      }),
+      { role: "group", "aria-label": snapshot ? summary(snapshot) : "Atelier" },
+      scene,
     ),
   );
 }

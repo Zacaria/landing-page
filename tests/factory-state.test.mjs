@@ -95,15 +95,6 @@ test("optional fields round-trip with mixed cards and slot boundaries", async ()
     v: 1,
     snapshots: [
       {
-        t: T - 1,
-        cards: [
-          { id: ID, room: "work", model: "opus", project: "0123abcd", aura: 3 },
-          { id: "fedcba9876543210", room: "mine" },
-        ],
-        done: [ID],
-        slots: 0,
-      },
-      {
         t: T,
         cards: [
           { id: ID, room: "ready", model: "haiku", aura: 0 },
@@ -116,9 +107,12 @@ test("optional fields round-trip with mixed cards and slot boundaries", async ()
       },
     ],
   };
-  assert.equal((await handle(post(input), env, NOW)).status, 200);
-  assert.deepEqual(JSON.parse(env.FACTORY.value), input);
-  assert.deepEqual(await (await get(env)).json(), input);
+  for (const slots of [0, 64]) {
+    input.snapshots[0].slots = slots;
+    assert.equal((await handle(post(input), env, NOW)).status, 200);
+    assert.deepEqual(JSON.parse(env.FACTORY.value), input);
+    assert.deepEqual(await (await get(env)).json(), input);
+  }
 });
 
 test("invalid states never overwrite the prior value", async (t) => {
@@ -217,17 +211,9 @@ test("invalid states never overwrite the prior value", async (t) => {
       v: 1,
       snapshots: [{ t: T + 121, cards: [], done: [] }],
     },
-    "nonincreasing timestamps": {
+    "two snapshots": {
       v: 1,
-      snapshots: [state().snapshots[0], state().snapshots[0]],
-    },
-    "too many snapshots": {
-      v: 1,
-      snapshots: Array.from({ length: 121 }, (_, i) => ({
-        t: T - 121 + i,
-        cards: [],
-        done: [],
-      })),
+      snapshots: [{ ...state().snapshots[0], t: T - 1 }, state().snapshots[0]],
     },
     "too many cards": {
       v: 1,
@@ -269,19 +255,12 @@ test("invalid states never overwrite the prior value", async (t) => {
   });
 });
 
-test("old snapshots are dropped at the one-hour boundary; empty clears", async () => {
+test("old snapshots are retained and empty clears", async () => {
   const env = makeEnv();
-  const snapshots = [T - 3601, T - 3600, T + 120].map((t) => ({
-    t,
-    cards: [],
-    done: [],
-  }));
-  const response = await handle(post({ v: 1, snapshots }), env, NOW);
-  assert.deepEqual(await response.json(), { ok: true, snapshots: 2 });
-  assert.deepEqual(await (await get(env)).json(), {
-    v: 1,
-    snapshots: snapshots.slice(1),
-  });
+  const input = { v: 1, snapshots: [{ t: T - 3601, cards: [], done: [] }] };
+  const response = await handle(post(input), env, NOW);
+  assert.deepEqual(await response.json(), { ok: true, snapshots: 1 });
+  assert.deepEqual(await (await get(env)).json(), input);
   const cleared = await handle(post({ v: 1, snapshots: [] }), env, NOW);
   assert.deepEqual(await cleared.json(), { ok: true, snapshots: 0 });
   assert.deepEqual(await (await get(env)).json(), { v: 1, snapshots: [] });

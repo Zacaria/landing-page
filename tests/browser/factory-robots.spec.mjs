@@ -98,7 +98,7 @@ for (const width of [1280, 390])
       test("opens on the latest snapshot, then follows the next one", async ({
         page,
       }) => {
-        const state = { snapshots: [BEFORE, LATEST] };
+        const state = { snapshots: [LATEST, BEFORE] };
         const errors = await open(page, state);
         await expect(page.locator(".house-bot").first()).toBeVisible();
         await expect.poll(() => counts(page)).toEqual(LATEST_COUNTS);
@@ -124,40 +124,6 @@ for (const width of [1280, 390])
       });
     });
 
-test("offers accessible factory tabs", async ({ page }) => {
-  await open(page, { snapshots: [LATEST] });
-  await expect(
-    page.getByRole("tablist", { name: "Choisir la vue" }),
-  ).toBeVisible();
-  await expect(page.getByRole("tab", { name: "Queue" })).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
-});
-
-test("plays the last hour on request only, then comes back", async ({
-  page,
-}) => {
-  await open(page, { snapshots: [BEFORE, LATEST] });
-  const button = page.getByRole("button");
-  await expect(button).toHaveText("Revoir la dernière heure");
-  await button.click();
-  await expect(button).toHaveText("Revenir au direct");
-  await expect(page.locator(".status")).toHaveText("Il y a 5 min · 14:27");
-  await expect.poll(async () => (await counts(page)).ready).toBe(3);
-  await page.clock.runFor(1500);
-  await expect(page.locator(".status")).toHaveText("Il y a 1 min · 14:31");
-  await expect.poll(() => counts(page)).toEqual(LATEST_COUNTS);
-  await page.clock.runFor(3100);
-  await expect(button).toHaveText("Revoir la dernière heure");
-  await expect(page.locator(".status")).toHaveText("En direct · 14:31");
-
-  await button.click();
-  await button.click();
-  await expect(page.locator(".status")).toHaveText("En direct · 14:31");
-  await expect.poll(() => counts(page)).toEqual(LATEST_COUNTS);
-});
-
 test("says when there is nothing to show or nothing new", async ({ page }) => {
   const state = { snapshots: [], fail: true };
   await open(page, state);
@@ -180,7 +146,7 @@ test("says when there is nothing to show or nothing new", async ({ page }) => {
 });
 
 for (const width of [1280, 390])
-  test(`all factories show the same public counts at ${width} px`, async ({
+  test(`Queue shows public counts and protects privacy at ${width} px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -197,77 +163,47 @@ for (const width of [1280, 390])
     const requests = [];
     page.on("request", (request) => requests.push(request.url()));
     const errors = await open(page, { snapshots: [BEFORE, full] });
-    const tabs = page.getByRole("tab");
-    await expect(tabs.first()).toBeVisible();
+    const panel = page.getByRole("group");
     await expect(
-      page.getByRole("button", { name: "Revoir la dernière heure" }),
+      page.getByRole("group", {
+        name: "6 au travail, 9 prêtes, 3 planifiées, 4 en attente, 17 bloquées",
+      }),
     ).toBeVisible();
-    const number = await tabs.count();
-    expect(number).toBeGreaterThan(1);
-    const height = await page
-      .locator(".bar")
-      .evaluate((el) => el.getBoundingClientRect().height);
-    for (let i = 0; i < number; i++) {
-      await tabs.nth(i).click();
-      expect(
-        await page
-          .locator(".bar")
-          .evaluate((el) => el.getBoundingClientRect().height),
-      ).toBe(height);
-      if (i === 0) {
-        await page
-          .getByRole("button", { name: "Revoir la dernière heure" })
-          .click();
-        expect(
-          await page
-            .locator(".bar")
-            .evaluate((el) => el.getBoundingClientRect().height),
-        ).toBe(height);
-        await page.getByRole("button", { name: "Revenir au direct" }).click();
-      }
-      const panel = page.getByRole("tabpanel");
-      await expect(
-        page.getByRole("group", {
-          name: "6 au travail, 9 prêtes, 3 planifiées, 4 en attente, 17 bloquées",
-        }),
-      ).toBeVisible();
-      for (const text of [
-        "Prêtes · 9",
-        "Planifiées · 3",
-        "Au travail · 6",
-        "En attente · 4",
-        "Bloquées · 17",
-      ])
-        await expect(panel).toContainText(text);
-      const contents = await panel.evaluate((el) => ({
-        text:
-          el.innerText +
-          [...el.querySelectorAll("[title],[aria-label]")]
-            .map(
-              (e) =>
-                `${e.getAttribute("title")} ${e.getAttribute("aria-label")}`,
-            )
-            .join(" "),
-        links: el.querySelectorAll("a").length,
-        overflow:
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth,
-      }));
-      expect(contents.links).toBe(0);
-      expect(contents.overflow).toBe(0);
-      expect(contents.text).not.toMatch(
-        /\b(Ready|Scheduled|At work|Waiting|Exit|Enlarge|Retry)\b/i,
-      );
-      for (const card of full.cards) {
-        expect(contents.text).not.toContain(card.id);
-        expect(contents.text).not.toContain(card.project);
-      }
-      if (SHOTS) {
-        mkdirSync(SHOTS, { recursive: true });
-        await page.screenshot({
-          path: `${SHOTS}/${await tabs.nth(i).innerText()}-${width}.png`,
-        });
-      }
+    for (const text of [
+      "Prêtes · 9",
+      "Planifiées · 3",
+      "Au travail · 6",
+      "En attente · 4",
+      "Bloquées · 17",
+    ])
+      await expect(panel).toContainText(text);
+    const contents = await panel.evaluate((el) => ({
+      text:
+        el.innerText +
+        [...el.querySelectorAll("[title],[aria-label]")]
+          .map(
+            (e) => `${e.getAttribute("title")} ${e.getAttribute("aria-label")}`,
+          )
+          .join(" "),
+      links: el.querySelectorAll("a").length,
+      overflow:
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    }));
+    expect(contents.links).toBe(0);
+    expect(contents.overflow).toBe(0);
+    expect(contents.text).not.toMatch(
+      /\b(Ready|Scheduled|At work|Waiting|Exit|Enlarge|Retry)\b/i,
+    );
+    for (const card of full.cards) {
+      expect(contents.text).not.toContain(card.id);
+      expect(contents.text).not.toContain(card.project);
+    }
+    if (SHOTS) {
+      mkdirSync(SHOTS, { recursive: true });
+      await page.screenshot({
+        path: `${SHOTS}/Queue-${width}.png`,
+      });
     }
     expect(errors).toEqual([]);
     expect(
@@ -278,80 +214,70 @@ for (const width of [1280, 390])
     ).toEqual([]);
   });
 
-test("a project keeps one colour in every view", async ({ page }) => {
-  await open(page, { snapshots: [LATEST] });
-  const key = `[data-key$="${id(3)}"]`;
-  const fill = (selector) =>
-    page
-      .locator(selector)
-      .first()
-      .evaluate((el) => getComputedStyle(el).fill);
-  const queue = await fill(`.house-bot${key} .b-body rect`);
-  await page.getByRole("tab", { name: "Forge" }).click();
-  expect(await fill(`.forge-logo${key} path`)).toBe(queue);
-  expect(
-    await page
-      .locator(`.forge-logo${key}`)
-      .evaluate((el) => getComputedStyle(el).borderTopColor),
-  ).toBe(queue);
-});
+for (const query of ["?vue=forge", "?vue=unknown"]) {
+  test(`${query} displays only Queue without rewriting the URL`, async ({
+    page,
+  }) => {
+    const errors = await open(page, { snapshots: [LATEST] }, query);
+    await expect(page.locator(".house")).toHaveCount(1);
+    await expect(page.locator(".house-bot").first()).toBeVisible();
+    expect(new URL(page.url()).search).toBe(query);
+    expect(errors).toEqual([]);
+  });
+}
 
-test("selector supports URL, keyboard, history and replay", async ({
+test("real bundle renders exactly one Queue and no other scene or controls", async ({
   page,
 }) => {
-  await open(page, { snapshots: [BEFORE, LATEST] }, "?other=yes#part");
-  const tabs = page.getByRole("tab");
-  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
-  await tabs.first().focus();
-  await page.keyboard.press("ArrowLeft");
-  await expect(tabs.last()).toBeFocused();
-  await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
-  const last = (await tabs.last().getAttribute("id")).replace("tab-", "");
-  expect(page.url()).toContain(`other=yes&vue=${last}#part`);
-  await page.keyboard.press("Home");
-  await expect(tabs.first()).toBeFocused();
-  await page.keyboard.press("End");
-  await expect(tabs.last()).toBeFocused();
-  await page.keyboard.press("ArrowRight");
-  await expect(tabs.first()).toBeFocused();
-  await page.goBack();
-  await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
-  await page.getByRole("button", { name: "Revoir la dernière heure" }).click();
-  await tabs.first().click();
-  await expect(
-    page.getByRole("button", { name: "Revenir au direct" }),
-  ).toBeVisible();
-  await expect(page.locator(".status")).toHaveText("Il y a 5 min · 14:27");
-});
-
-test("direct and unknown views, and empty factory", async ({ page }) => {
-  await open(page, { snapshots: [] }, "?vue=forge");
-  await expect(page.getByRole("tab", { name: "Forge" })).toHaveAttribute(
-    "aria-selected",
-    "true",
+  const errors = await open(page, { snapshots: [BEFORE, LATEST] });
+  await expect(page.locator(".house")).toHaveCount(1);
+  await expect(page.locator(".house-bot").first()).toBeVisible();
+  for (const selector of [
+    "canvas",
+    "[class*=forge]",
+    "[role=tab]",
+    "[role=tablist]",
+    "select",
+    "button",
+  ])
+    await expect(page.locator(selector)).toHaveCount(0);
+  await expect(page.locator(".view")).not.toContainText(
+    /Forge|Revoir|Revenir au direct/,
   );
-  await expect(page.getByRole("group", { name: "Atelier" })).toBeVisible();
-  await page.getByRole("tab", { name: "Queue" }).click();
-  await expect(page.getByRole("group", { name: "Atelier" })).toBeVisible();
-  expect(new URL(page.url()).searchParams.has("vue")).toBe(false);
+  expect(errors).toEqual([]);
 });
 
-test("unknown view defaults to Queue", async ({ page }) => {
-  await open(page, { snapshots: [] }, "?vue=unknown");
-  await expect(page.getByRole("tab", { name: "Queue" })).toHaveAttribute(
-    "aria-selected",
-    "true",
+test("player chooses queue even when a module lists it last", async ({
+  page,
+}) => {
+  const { bundle } = await import("../../scripts/factory-robots.mjs");
+  const source = `export const HavesomeFactories = {
+    factories: [{id:"forge"}, {id:"something-new"}, {id:"queue"}], css: "",
+    withReact: React => ({factory}) => React.createElement("div", {className:"fake-scene"}, factory)
+  };`;
+  const script = await bundle(source);
+  await page.route("**/assets/factory-robots.js", (route) =>
+    route.fulfill({ contentType: "application/javascript", body: script }),
   );
+  const errors = await open(page, { snapshots: [LATEST] });
+  await expect(page.locator(".fake-scene")).toHaveCount(1);
+  await expect(page.locator(".fake-scene")).toHaveText("queue");
+  await page.goto(`${PAGE}?vue=forge`);
+  await expect(page.locator(".fake-scene")).toHaveCount(1);
+  await expect(page.locator(".fake-scene")).toHaveText("queue");
+  expect(errors).toEqual([]);
 });
 
-test.describe("touch selector", () => {
-  test.use({ hasTouch: true, viewport: { width: 390, height: 800 } });
-  test("tap selects a view", async ({ page }) => {
-    await open(page, { snapshots: [LATEST] });
-    await page.getByRole("tab", { name: "Forge" }).tap();
-    await expect(page.getByRole("tab", { name: "Forge" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-  });
+test("an older edge response and failed read do not replace the current scene", async ({
+  page,
+}) => {
+  const state = { snapshots: [LATEST] };
+  await open(page, state);
+  await expect.poll(() => counts(page)).toEqual(LATEST_COUNTS);
+  state.snapshots = [BEFORE];
+  await page.clock.fastForward(30_000);
+  await expect.poll(() => counts(page)).toEqual(LATEST_COUNTS);
+  state.fail = true;
+  await page.clock.fastForward(30_000);
+  await expect.poll(() => counts(page)).toEqual(LATEST_COUNTS);
 });

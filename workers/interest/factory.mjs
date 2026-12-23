@@ -24,18 +24,16 @@ function rebuild(input, now) {
     !exactKeys(input, ["v", "snapshots"]) ||
     input.v !== 1 ||
     !Array.isArray(input.snapshots) ||
-    input.snapshots.length > 120
+    input.snapshots.length > 1
   )
     throw new Error("invalid");
   const snapshots = [];
-  let previous = -Infinity;
   for (const snapshot of input.snapshots) {
     if (
       !exactKeys(snapshot, ["t", "cards", "done"], ["slots"]) ||
       (Object.hasOwn(snapshot, "slots") &&
         !integerInRange(snapshot.slots, 64)) ||
       !Number.isSafeInteger(snapshot.t) ||
-      snapshot.t <= previous ||
       snapshot.t > now + 120 ||
       !Array.isArray(snapshot.cards) ||
       snapshot.cards.length > 2000 ||
@@ -43,7 +41,6 @@ function rebuild(input, now) {
       snapshot.done.length > 2000
     )
       throw new Error("invalid");
-    previous = snapshot.t;
     const ids = new Set();
     const cards = snapshot.cards.map((card) => {
       if (
@@ -68,11 +65,9 @@ function rebuild(input, now) {
       if (!validId(id)) throw new Error("invalid");
       return id;
     });
-    if (snapshot.t >= now - 3600) {
-      const rebuilt = { t: snapshot.t, cards, done };
-      if (Object.hasOwn(snapshot, "slots")) rebuilt.slots = snapshot.slots;
-      snapshots.push(rebuilt);
-    }
+    const rebuilt = { t: snapshot.t, cards, done };
+    if (Object.hasOwn(snapshot, "slots")) rebuilt.slots = snapshot.slots;
+    snapshots.push(rebuilt);
   }
   return { v: 1, snapshots };
 }
