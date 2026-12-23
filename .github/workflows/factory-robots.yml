@@ -1,7 +1,6 @@
-name: Refresh factory robots
+name: Update havesome-factories
 
-# The robots of /factory are drawn by the public Pilotage plugin. When their
-# drawing changes there, rebuild it here and publish it only if every check passes.
+# Check the latest published release and publish only after every check passes.
 on:
   schedule:
     - cron: '23 */6 * * *'
@@ -23,10 +22,10 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npm run factory:robots
+      - run: npm run factory:robots:latest
       - id: diff
         run: |
-          if git diff --quiet -- client/assets/factory-robots.js
+          if git diff --quiet -- scripts/factory-robots/module.json client/assets/factory-robots.js
           then echo "changed=false" >> "$GITHUB_OUTPUT"
           else echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -35,6 +34,7 @@ jobs:
           npm test
           make build
           npm run lint
+          npm run format:check
           npx playwright test tests/browser/factory-robots.spec.mjs
         env:
           HSC_BROWSER_EXECUTABLE: /usr/bin/google-chrome
@@ -42,5 +42,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: refresh factory robots from hermes-pilotage' -- client/assets/factory-robots.js
+          version=$(node -p "require('./scripts/factory-robots/module.json').version")
+          git add -- scripts/factory-robots/module.json client/assets/factory-robots.js
+          git commit -m "chore: update havesome-factories to $version" -- scripts/factory-robots/module.json client/assets/factory-robots.js
           git push origin HEAD:master

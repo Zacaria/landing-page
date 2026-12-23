@@ -1,15 +1,47 @@
 // The live player around the scene: reads the public state, draws the latest snapshot, follows the next ones,
 // and plays the last hour on request. Bundled by ../factory-robots.mjs.
-import {
-  createElement as h,
+import * as React from "preact/compat";
+import { HavesomeFactories } from "havesome-factories";
+const {
+  createElement: h,
   render,
   useEffect,
   useMemo,
   useRef,
   useState,
-} from "preact/compat";
-import { Rooms, css } from "scene";
-import { DOT } from "./scene-host.mjs";
+} = React;
+const Factory = HavesomeFactories.withReact(React);
+// The page's font draws « · » without any width: a second space keeps it apart from what follows.
+const DOT = " ·\u00a0 ";
+const factories = HavesomeFactories.factories;
+const defaultView =
+  factories.find((f) => f.id === "queue")?.id ?? factories[0].id;
+const viewFromURL = () => {
+  const id = new URL(location.href).searchParams.get("vue");
+  return factories.some((f) => f.id === id) ? id : defaultView;
+};
+const labels = {
+  ready: `Prêtes${DOT}{count}`,
+  scheduled: `Planifiées${DOT}{count}`,
+  work: `Au travail${DOT}{count}`,
+  workOf: `Au travail${DOT}{count}/{slots}`,
+  mine: `En attente${DOT}{count}`,
+  blocked: `Bloquées${DOT}{count}`,
+  exit: "Sortie",
+  statusReady: "prête",
+  statusScheduled: "planifiée",
+  statusWork: "au travail",
+  statusMine: "en attente",
+  statusBlocked: "bloquée",
+  more: "{count} de plus",
+  later: "{count} de plus, planifiées plus tard",
+  closes: "ce poste ferme ensuite",
+  private: "Privé",
+  projects: "Projets",
+  allProjects: "Montrer tous les projets",
+  failed: "Cette vue n’a pas pu charger ses images. La file la remplace.",
+  retry: "Réessayer",
+};
 
 const STATE = "https://interest.havesomecode.io/factory/state";
 const POLL_MS = 30_000;
@@ -18,21 +50,23 @@ const MIN_DESKS = 4;
 const ROOMS = ["work", "ready", "scheduled", "mine", "blocked"];
 
 const STYLE = `
-:host{--ink:#edf1f8;--muted:#a3aec2;--bg:#0b1019;--line:#222c3e;--line-strong:#4a5873;--amber:#ff9d5c;--ok:#3ddc97;--ui-green:#3ddc97;--ui-blue:#5b9dff;--ui-purple:#b38cff;--ui-yellow:#f2c84b;--mono:"Overpass Mono",ui-monospace,monospace;--r-chip:4px;--r-control:14px;display:block;color:var(--ink)}
+:host{--factory-ink:#edf1f8;--factory-muted:#a3aec2;--factory-bg:#0b1019;--factory-line:#222c3e;--factory-line-strong:#4a5873;--factory-accent:#ff9d5c;--factory-ok:#3ddc97;--factory-green:#3ddc97;--factory-blue:#5b9dff;--factory-purple:#b38cff;--factory-yellow:#f2c84b;--factory-mono:"Overpass Mono",ui-monospace,monospace;--factory-font:"Overpass",ui-sans-serif,system-ui,sans-serif;--factory-radius-chip:4px;--factory-radius-control:14px;color-scheme:dark;display:block;color:var(--factory-ink)}
 *{box-sizing:border-box;min-width:0}
-${css}
-.house{margin:0;border:1px solid var(--line)}
-.house *{cursor:default;font-style:normal}.house .house-more{display:grid;place-items:center}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;min-height:44px;margin:0 0 12px}
+${HavesomeFactories.css}
+.house{margin:0;border:1px solid var(--factory-line);border-radius:14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:54px;margin:0 0 12px}
+.tabs{display:inline-flex;padding:4px;border:1px solid #2e3a50;border-radius:14px;background:#0b1019}
+.tabs button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:transparent;color:var(--factory-muted);font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:#141c2b;color:#edf1f8;box-shadow:inset 0 0 0 1.5px #edf1f8}
+.tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .status{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;font-variant-numeric:tabular-nums}
-.status i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--muted)}
-.status.live i{background:var(--ok)}.status.stale i{background:var(--amber)}
-.again{min-height:44px;padding:0 18px;border:1px solid var(--line-strong);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.again:hover{border-color:var(--ink)}.again:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.progress{height:4px;margin:10px 0 0;border-radius:2px;background:var(--line);overflow:hidden;visibility:hidden}
-.progress.on{visibility:visible}.progress i{display:block;height:100%;background:var(--ok);transform-origin:left;transition:transform .3s linear}
-.wait{height:238px;border:1px solid var(--line);border-radius:var(--r-control);background:color-mix(in srgb,var(--ink) 4%,var(--bg))}
-.view{container-type:inline-size}@container (max-width:639px){.wait{height:360px}}
+.status i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--factory-muted)}
+.status.live i{background:var(--factory-ok)}.status.stale i{background:var(--factory-accent)}
+.again{margin-left:auto;min-height:44px;min-width:224px;padding:0 18px;border:1px solid var(--factory-line-strong);border-radius:999px;background:var(--factory-bg);color:var(--factory-ink);font:inherit;font-weight:700;cursor:pointer}
+.again:hover{border-color:var(--factory-ink)}.again:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.progress{height:4px;margin:10px 0 0;border-radius:2px;background:var(--factory-line);overflow:hidden;visibility:hidden}
+.progress.on{visibility:visible}.progress i{display:block;height:100%;background:var(--factory-ok);transform-origin:left;transition:transform .3s linear}
+@media(max-width:639px){.bar{align-items:flex-start;flex-direction:column}.again{margin-left:0}}
 `;
 
 const sameDay = (a, b) => a.toDateString() === b.toDateString();
@@ -104,28 +138,50 @@ const moved = (a, b) => {
   );
 };
 
-const item = (id, room) => ({
-  board: "",
-  task_id: id,
-  project_slug: id,
-  project: "",
-  title: "",
-  activity: room === "work" ? "write" : undefined,
-});
+// One colour per project, the same in every view: two projects share one only once all are taken.
+const COLOURS = [
+  "#e8565c",
+  "#3fb4ec",
+  "#8fd92a",
+  "#ec7fc0",
+  "#f0902c",
+  "#b48cff",
+  "#3fe0c0",
+  "#c2905a",
+  "#f2f2f8",
+  "#7c8cff",
+  "#f2c84b",
+  "#2fa36b",
+];
+const colours = new Map();
+function colourOf(project) {
+  if (!colours.has(project)) {
+    const start = parseInt(project, 16) % COLOURS.length;
+    const order = [...COLOURS.slice(start), ...COLOURS.slice(0, start)];
+    const taken = new Set(colours.values());
+    colours.set(project, order.find((c) => !taken.has(c)) ?? order[0]);
+  }
+  return colours.get(project);
+}
 
-function sceneData({ cards, done }, desks) {
-  const of = (room) =>
-    cards.filter((c) => c.room === room).map((c) => item(c.id, room));
+function sceneData(snapshot, desks) {
+  if (!snapshot) return { slots: MIN_DESKS, cards: [] };
   return {
-    house: {
-      work: of("work"),
-      ready: of("ready"),
-      mine: of("mine"),
-      blocked: of("blocked"),
-      scheduled: { next: of("scheduled"), more: 0 },
-      done: done.map((id) => item(id)),
-    },
-    desks: { max: desks, open: desks, drawn: desks, blocked: false },
+    projects: Object.fromEntries(
+      snapshot.cards
+        .filter((card) => card.project)
+        .map(({ project }) => [project, { colour: colourOf(project) }]),
+    ),
+    slots: snapshot.slots ?? desks,
+    cards: snapshot.cards.map((card) => ({
+      id: card.id,
+      room: card.room,
+      ...(card.model !== undefined && { model: card.model }),
+      ...(card.project !== undefined && { project: card.project }),
+      ...(card.aura !== undefined && { aura: card.aura }),
+      ...(card.room === "work" && { activity: "write" }),
+    })),
+    done: snapshot.done,
   };
 }
 
@@ -169,6 +225,37 @@ function Player() {
   const [replay, setReplay] = useState(null);
   const [now, setNow] = useState(Date.now);
   const desks = useRef(MIN_DESKS);
+  const [view, setView] = useState(viewFromURL);
+  useEffect(() => {
+    const pop = () => setView(viewFromURL());
+    window.addEventListener("popstate", pop);
+    return () => window.removeEventListener("popstate", pop);
+  }, []);
+  const select = (id, focus = false) => {
+    if (id !== view) {
+      const url = new URL(location.href);
+      if (id === defaultView) url.searchParams.delete("vue");
+      else url.searchParams.set("vue", id);
+      history.pushState(null, "", url);
+      setView(id);
+    }
+    if (focus)
+      document
+        .getElementById("factory-robots")
+        .shadowRoot.getElementById(`tab-${id}`)
+        .focus();
+  };
+  const keydown = (event) => {
+    let index = factories.findIndex((f) => f.id === view);
+    if (event.key === "ArrowRight") index = (index + 1) % factories.length;
+    else if (event.key === "ArrowLeft")
+      index = (index + factories.length - 1) % factories.length;
+    else if (event.key === "Home") index = 0;
+    else if (event.key === "End") index = factories.length - 1;
+    else return;
+    event.preventDefault();
+    select(factories[index].id, true);
+  };
 
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 15_000);
@@ -228,12 +315,13 @@ function Player() {
     );
   const scene = useMemo(
     () =>
-      frame &&
-      h(Rooms, {
-        key: frame.run,
-        data: sceneData(frame.snapshot, desks.current),
+      h(Factory, {
+        key: `${view}-${frame ? frame.run : "empty"}`,
+        factory: view,
+        state: sceneData(frame?.snapshot, desks.current),
+        labels,
       }),
-    [frame, desks.current],
+    [view, frame, desks.current],
   );
   const [tone, label] = statusOf(feed, frame, replay, now);
 
@@ -243,6 +331,30 @@ function Player() {
     h(
       "div",
       { className: "bar" },
+      h(
+        "div",
+        {
+          className: "tabs",
+          role: "tablist",
+          "aria-label": "Choisir la vue",
+          onKeyDown: keydown,
+        },
+        factories.map((f) =>
+          h(
+            "button",
+            {
+              type: "button",
+              role: "tab",
+              id: `tab-${f.id}`,
+              "aria-selected": view === f.id,
+              "aria-controls": "factory-panel",
+              tabIndex: view === f.id ? 0 : -1,
+              onClick: () => select(f.id),
+            },
+            f.name,
+          ),
+        ),
+      ),
       h("p", { className: `status ${tone}` }, h("i"), label),
       (replay || feed.snapshots.length > 1) &&
         h(
@@ -251,9 +363,22 @@ function Player() {
           replay ? "Revenir au direct" : "Revoir la dernière heure",
         ),
     ),
-    frame
-      ? h("div", { role: "img", "aria-label": summary(frame.snapshot) }, scene)
-      : h("div", { className: "wait" }),
+    h(
+      "div",
+      {
+        role: "tabpanel",
+        id: "factory-panel",
+        "aria-labelledby": `tab-${view}`,
+      },
+      h(
+        "div",
+        {
+          role: "group",
+          "aria-label": frame ? summary(frame.snapshot) : "Atelier",
+        },
+        scene,
+      ),
+    ),
     h(
       "div",
       { className: `progress${replay ? " on" : ""}`, "aria-hidden": true },

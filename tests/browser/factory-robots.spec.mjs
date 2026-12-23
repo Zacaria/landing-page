@@ -11,7 +11,13 @@ const id = (n) => (n * 2654435761).toString(16).padStart(16, "0").slice(-16);
 // { work: [1, 2], … } → the contract's cards.
 const cards = (rooms) =>
   Object.entries(rooms).flatMap(([room, ids]) =>
-    ids.map((n) => ({ id: id(n), room })),
+    ids.map((n) => ({
+      id: id(n),
+      room,
+      model: "opus",
+      project: (n * 17).toString(16).padStart(8, "0"),
+      aura: 2,
+    })),
   );
 const snap = (t, rooms, done = []) => ({
   t,
@@ -38,11 +44,11 @@ const NEXT = snap(
 test.use({ timezoneId: "Europe/Paris" });
 
 // The page around the scene is generated elsewhere: only its mount point matters here.
-async function open(page, state) {
+async function open(page, state, query = "") {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.clock.install({ time: NOW });
-  await page.route(`**${PAGE}`, (route) =>
+  await page.route(`**${PAGE}*`, (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>robots</title><style>body{margin:0;padding:18px;background:#06090f;color:#edf1f8;font:15px/1.5 system-ui}</style><div id="factory-robots"></div><script src="/assets/factory-robots.js"></script></html>`,
@@ -56,7 +62,7 @@ async function open(page, state) {
           json: { v: 1, snapshots: state.snapshots },
         }),
   );
-  await page.goto(PAGE);
+  await page.goto(`${PAGE}${query}`);
   return errors;
 }
 
@@ -118,6 +124,17 @@ for (const width of [1280, 390])
       });
     });
 
+test("offers accessible factory tabs", async ({ page }) => {
+  await open(page, { snapshots: [LATEST] });
+  await expect(
+    page.getByRole("tablist", { name: "Choisir la vue" }),
+  ).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Queue" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+});
+
 test("plays the last hour on request only, then comes back", async ({
   page,
 }) => {
@@ -163,64 +180,178 @@ test("says when there is nothing to show or nothing new", async ({ page }) => {
 });
 
 for (const width of [1280, 390])
-  test(`a full house shows nothing private and fits ${width} px`, async ({
+  test(`all factories show the same public counts at ${width} px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    await open(page, {
-      snapshots: [
-        BEFORE,
-        snap(T, {
-          work: range(10, 6),
-          ready: range(20, 9),
-          scheduled: range(40, 3),
-          mine: range(50, 4),
-          blocked: range(60, 17),
+    const full = {
+      ...snap(T, {
+        work: range(10, 6),
+        ready: range(20, 9),
+        scheduled: range(40, 3),
+        mine: range(50, 4),
+        blocked: range(60, 17),
+      }),
+      slots: 8,
+    };
+    const requests = [];
+    page.on("request", (request) => requests.push(request.url()));
+    const errors = await open(page, { snapshots: [BEFORE, full] });
+    const tabs = page.getByRole("tab");
+    await expect(tabs.first()).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Revoir la dernière heure" }),
+    ).toBeVisible();
+    const number = await tabs.count();
+    expect(number).toBeGreaterThan(1);
+    const height = await page
+      .locator(".bar")
+      .evaluate((el) => el.getBoundingClientRect().height);
+    for (let i = 0; i < number; i++) {
+      await tabs.nth(i).click();
+      expect(
+        await page
+          .locator(".bar")
+          .evaluate((el) => el.getBoundingClientRect().height),
+      ).toBe(height);
+      if (i === 0) {
+        await page
+          .getByRole("button", { name: "Revoir la dernière heure" })
+          .click();
+        expect(
+          await page
+            .locator(".bar")
+            .evaluate((el) => el.getBoundingClientRect().height),
+        ).toBe(height);
+        await page.getByRole("button", { name: "Revenir au direct" }).click();
+      }
+      const panel = page.getByRole("tabpanel");
+      await expect(
+        page.getByRole("group", {
+          name: "6 au travail, 9 prêtes, 3 planifiées, 4 en attente, 17 bloquées",
         }),
-      ],
-    });
-    await expect(page.locator(".house-bot").first()).toBeVisible();
-    const found = await page.evaluate(() => {
-      const root = document.getElementById("factory-robots").shadowRoot;
-      const scene = root.querySelector("[role=img]");
-      return {
-        named: scene.querySelectorAll(
-          "[title],[aria-label],a,button,img,image,[tabindex]",
-        ).length,
-        words: [...scene.querySelectorAll(".house-label")].map((el) =>
-          el.textContent.replace(/\s+/g, " "),
-        ),
-        cut: [...scene.querySelectorAll(".house-label")].filter(
-          (el) => el.scrollWidth > el.clientWidth,
-        ).length,
-        letters: [...scene.querySelectorAll("svg text")]
-          .map((el) => el.textContent)
-          .join(""),
-        overflow:
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth,
-      };
-    });
-    expect(found).toEqual({
-      named: 0,
-      words: [
+      ).toBeVisible();
+      for (const text of [
         "Prêtes · 9",
         "Planifiées · 3",
         "Au travail · 6",
         "En attente · 4",
         "Bloquées · 17",
-        "Sortie",
-      ],
-      cut: 0,
-      letters: "",
-      overflow: 0,
-    });
-    await expect(page.locator("[role=img]")).toHaveAttribute(
-      "aria-label",
-      "6 au travail, 9 prêtes, 3 planifiées, 4 en attente, 17 bloquées",
-    );
-    if (SHOTS) {
-      mkdirSync(SHOTS, { recursive: true });
-      await page.screenshot({ path: `${SHOTS}/full-${width}.png` });
+      ])
+        await expect(panel).toContainText(text);
+      const contents = await panel.evaluate((el) => ({
+        text:
+          el.innerText +
+          [...el.querySelectorAll("[title],[aria-label]")]
+            .map(
+              (e) =>
+                `${e.getAttribute("title")} ${e.getAttribute("aria-label")}`,
+            )
+            .join(" "),
+        links: el.querySelectorAll("a").length,
+        overflow:
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      }));
+      expect(contents.links).toBe(0);
+      expect(contents.overflow).toBe(0);
+      expect(contents.text).not.toMatch(
+        /\b(Ready|Scheduled|At work|Waiting|Exit|Enlarge|Retry)\b/i,
+      );
+      for (const card of full.cards) {
+        expect(contents.text).not.toContain(card.id);
+        expect(contents.text).not.toContain(card.project);
+      }
+      if (SHOTS) {
+        mkdirSync(SHOTS, { recursive: true });
+        await page.screenshot({
+          path: `${SHOTS}/${await tabs.nth(i).innerText()}-${width}.png`,
+        });
+      }
     }
+    expect(errors).toEqual([]);
+    expect(
+      requests.filter(
+        (url) =>
+          !url.startsWith(new URL(page.url()).origin) && !url.startsWith(STATE),
+      ),
+    ).toEqual([]);
   });
+
+test("a project keeps one colour in every view", async ({ page }) => {
+  await open(page, { snapshots: [LATEST] });
+  const key = `[data-key$="${id(3)}"]`;
+  const fill = (selector) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((el) => getComputedStyle(el).fill);
+  const queue = await fill(`.house-bot${key} .b-body rect`);
+  await page.getByRole("tab", { name: "Forge" }).click();
+  expect(await fill(`.forge-logo${key} path`)).toBe(queue);
+  expect(
+    await page
+      .locator(`.forge-logo${key}`)
+      .evaluate((el) => getComputedStyle(el).borderTopColor),
+  ).toBe(queue);
+});
+
+test("selector supports URL, keyboard, history and replay", async ({
+  page,
+}) => {
+  await open(page, { snapshots: [BEFORE, LATEST] }, "?other=yes#part");
+  const tabs = page.getByRole("tab");
+  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  await tabs.first().focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(tabs.last()).toBeFocused();
+  await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
+  const last = (await tabs.last().getAttribute("id")).replace("tab-", "");
+  expect(page.url()).toContain(`other=yes&vue=${last}#part`);
+  await page.keyboard.press("Home");
+  await expect(tabs.first()).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(tabs.last()).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.first()).toBeFocused();
+  await page.goBack();
+  await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("button", { name: "Revoir la dernière heure" }).click();
+  await tabs.first().click();
+  await expect(
+    page.getByRole("button", { name: "Revenir au direct" }),
+  ).toBeVisible();
+  await expect(page.locator(".status")).toHaveText("Il y a 5 min · 14:27");
+});
+
+test("direct and unknown views, and empty factory", async ({ page }) => {
+  await open(page, { snapshots: [] }, "?vue=forge");
+  await expect(page.getByRole("tab", { name: "Forge" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(page.getByRole("group", { name: "Atelier" })).toBeVisible();
+  await page.getByRole("tab", { name: "Queue" }).click();
+  await expect(page.getByRole("group", { name: "Atelier" })).toBeVisible();
+  expect(new URL(page.url()).searchParams.has("vue")).toBe(false);
+});
+
+test("unknown view defaults to Queue", async ({ page }) => {
+  await open(page, { snapshots: [] }, "?vue=unknown");
+  await expect(page.getByRole("tab", { name: "Queue" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+});
+
+test.describe("touch selector", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 800 } });
+  test("tap selects a view", async ({ page }) => {
+    await open(page, { snapshots: [LATEST] });
+    await page.getByRole("tab", { name: "Forge" }).tap();
+    await expect(page.getByRole("tab", { name: "Forge" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+  });
+});
