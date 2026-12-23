@@ -4,6 +4,7 @@
   "compatibility_date": "2026-11-08",
   "workers_dev": false,
   "routes": [{ "pattern": "interest.havesomecode.io", "custom_domain": true }],
+  "kv_namespaces": [{ "binding": "FACTORY", "id": "8034eff0f31848ff92084cf2e096e2b3" }],
   "d1_databases": [
     {
       "binding": "DB",

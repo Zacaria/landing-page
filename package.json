@@ -10,13 +10,19 @@
     "build": "node scripts/build.mjs",
     "test": "node scripts/verify-renderer.mjs && node --test tests/*.test.mjs && python3 tests/test_site.py -v",
     "test:browser": "npm run build && playwright test",
-    "lint": "html-validate 'dist/**/*.html' && node --check client/assets/calculateur.js && node --check client/assets/modeles.js && node --check client/assets/offres.js && node --check client/assets/specimens.js && node --check client/assets/site.js && node --check client/assets/theme-init.js && node --check scripts/render.mjs && node --check scripts/schema.mjs && node --check scripts/build.mjs && node --check scripts/appearance.mjs && node --check api/appearance.mjs && node --check workers/interest/index.mjs && node --check workers/interest/stats.mjs && node --check workers/interest/clicks.mjs && node --check scripts/interest-stats.mjs",
-    "format:check": "prettier --check api/*.mjs workers/interest/*.mjs appearance/catalogue.json vercel.json scripts/*.mjs tests/*.mjs tests/browser/*.mjs scripts/renderer-manifest.json playwright.config.mjs client/assets/calculateur.js client/assets/modeles.js client/assets/offres.js client/assets/specimens.js client/assets/site.js client/assets/theme-init.js client/assets/styles.css client/assets/home.css client/assets/design-tokens.json content/published.json package.json",
+    "lint": "html-validate 'dist/**/*.html' && node --check client/assets/calculateur.js && node --check client/assets/modeles.js && node --check client/assets/offres.js && node --check client/assets/specimens.js && node --check client/assets/site.js && node --check client/assets/theme-init.js && node --check scripts/render.mjs && node --check scripts/schema.mjs && node --check scripts/build.mjs && node --check scripts/appearance.mjs && node --check api/appearance.mjs && node --check workers/interest/index.mjs && node --check workers/interest/stats.mjs && node --check workers/interest/clicks.mjs && node --check workers/interest/factory.mjs && node --check scripts/interest-stats.mjs && node --check scripts/factory-robots.mjs && node --check client/assets/factory-robots.js",
+    "format:check": "prettier --check api/*.mjs workers/interest/*.mjs appearance/catalogue.json vercel.json scripts/*.mjs scripts/factory-robots/*.mjs tests/*.mjs tests/browser/*.mjs scripts/renderer-manifest.json playwright.config.mjs client/assets/calculateur.js client/assets/modeles.js client/assets/offres.js client/assets/specimens.js client/assets/site.js client/assets/theme-init.js client/assets/styles.css client/assets/home.css client/assets/design-tokens.json content/published.json package.json",
+    "factory:robots": "node scripts/factory-robots.mjs",
     "interest:stats": "node scripts/interest-stats.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.64.0",
+    "acorn": "8.19.2",
+    "esbuild": "0.28.2",
+    "eslint-scope": "9.1.3",
     "html-validate": "11.16.2",
+    "postcss": "8.5.35",
+    "preact": "11.3.0",
     "prettier": "3.9.10"
   }
 }

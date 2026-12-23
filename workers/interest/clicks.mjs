@@ -168,15 +168,18 @@ export async function weeklyReport(env, now) {
   return text;
 }
 
-export function authorized(request, env) {
-  const expected = env.REPORT_KEY ?? "";
-  const given = (request.headers.get("authorization") ?? "").replace(
-    /^Bearer /,
-    "",
-  );
+export function bearerMatches(request, expected) {
+  const header = request.headers.get("authorization") ?? "";
+  if (typeof expected !== "string" || !header.startsWith("Bearer "))
+    return false;
+  const given = header.slice(7);
   if (expected.length < 32 || given.length !== expected.length) return false;
   let diff = 0;
   for (let i = 0; i < expected.length; i++)
     diff |= expected.charCodeAt(i) ^ given.charCodeAt(i);
   return diff === 0;
+}
+
+export function authorized(request, env) {
+  return bearerMatches(request, env.REPORT_KEY);
 }

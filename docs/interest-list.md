@@ -1,5 +1,7 @@
 # Interest list (conseil IA)
 
+The same Worker also serves the factory state: see `factory-robots.md`.
+
 The same Worker also counts link clicks on the site: see `clicks.md`.
 
 The homepage no longer contains an interest form. The separate deployed Cloudflare Worker `hsc-interest` remains at https://interest.havesomecode.io to serve existing confirmation and unsubscribe links. Source: `workers/interest/`. Not part of the Vercel build (`.vercelignore`).

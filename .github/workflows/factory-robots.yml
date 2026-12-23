@@ -1,0 +1,46 @@
+name: Refresh factory robots
+
+# The robots of /factory are drawn by the public Pilotage plugin. When their
+# drawing changes there, rebuild it here and publish it only if every check passes.
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: factory-robots
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm run factory:robots
+      - id: diff
+        run: |
+          if git diff --quiet -- client/assets/factory-robots.js
+          then echo "changed=false" >> "$GITHUB_OUTPUT"
+          else echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm test
+          make build
+          npm run lint
+          npx playwright test tests/browser/factory-robots.spec.mjs
+        env:
+          HSC_BROWSER_EXECUTABLE: /usr/bin/google-chrome
+      - if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh factory robots from hermes-pilotage' -- client/assets/factory-robots.js
+          git push origin HEAD:master

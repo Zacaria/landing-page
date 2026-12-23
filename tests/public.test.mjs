@@ -445,10 +445,7 @@ test("offers render every section, exact headings and contact without private no
     "contact",
   ])
     assert.match(html, new RegExp(`id="${id}"`));
-  assert.match(
-    html,
-    /De petites choses qui vous font gagner du temps/,
-  );
+  assert.match(html, /De petites choses qui vous font gagner du temps/);
   assert.doesNotMatch(html, /\b(?:Cinq|Six|Sept|Huit) (?:petites|services)/);
   for (const dt of ["Je vous livre", "Vous gardez", "Mise en place", "Prix"])
     assert.equal(html.split(`<dt>${dt}</dt>`).length - 1, offers.length);

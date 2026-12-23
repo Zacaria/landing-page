@@ -2,6 +2,7 @@
 // Cloudflare Worker + D1. See ../../docs/interest-list.md.
 // Also counts link clicks on the site (POST /click, GET /report): ./clicks.mjs.
 import { authorized, recordClick, weeklyReport } from "./clicks.mjs";
+import { getFactoryState, postFactoryState } from "./factory.mjs";
 
 export const LIST = "havesomecode-conseil-ia";
 export const CONSENT_VERSION = "v2-2026-12-03";
@@ -396,6 +397,10 @@ export async function purge(env, now = Date.now()) {
 
 export async function handle(request, env, now = Date.now()) {
   const url = new URL(request.url);
+  if (url.pathname === "/factory/state" && request.method === "GET")
+    return getFactoryState(env);
+  if (url.pathname === "/factory/state" && request.method === "POST")
+    return postFactoryState(request, env, now);
   if (url.pathname === "/click" && request.method === "POST")
     return ALLOWED_ORIGINS.includes(request.headers.get("Origin"))
       ? recordClick(request, env, now, corsHeaders(request))
