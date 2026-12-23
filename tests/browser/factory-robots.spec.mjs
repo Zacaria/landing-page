@@ -226,6 +226,125 @@ for (const query of ["?vue=forge", "?vue=unknown"]) {
   });
 }
 
+test("public and private bubbles recover after list failure", async ({
+  page,
+}) => {
+  const snapshot = snap(T, { ready: [1, 2, 3] });
+  snapshot.cards[0].public = "github-project";
+  snapshot.cards[1].public = "site-project";
+  let fail = true;
+  await page.route("**/factory-projets.json", (route) =>
+    fail
+      ? route.fulfill({ status: 500 })
+      : route.fulfill({
+          json: [
+            {
+              id: "github-project",
+              name: "Public Git",
+              url: "https://github.com/example/repo",
+            },
+            {
+              id: "site-project",
+              name: "Public Site",
+              url: "https://example.com/",
+            },
+          ],
+        }),
+  );
+  await open(page, { snapshots: [snapshot] });
+  const first = page.locator(`.house-bot[data-key$="${id(1)}"]`);
+  await first.hover();
+  await expect(page.locator(".about")).toContainText("Projet privé");
+  fail = false;
+  await page.clock.fastForward(30_000);
+  await expect(page.locator(".about")).toContainText("Public Git");
+  await expect(page.locator(".about a")).toHaveText("Voir sur GitHub");
+});
+
+for (const width of [1280, 390]) {
+  test.describe(`project bubbles at ${width}px`, () => {
+    test.use({ viewport: { width, height: 800 }, hasTouch: width === 390 });
+    test("public links, private padlock and input access", async ({ page }) => {
+      const snapshot = snap(T, { ready: [1, 2, 3] });
+      snapshot.cards[0].public = "github-project";
+      snapshot.cards[1].public = "site-project";
+      await page.route("**/factory-projets.json", (route) =>
+        route.fulfill({
+          json: [
+            {
+              id: "github-project",
+              name: "Public Git",
+              url: "https://github.com/example/repo",
+            },
+            {
+              id: "site-project",
+              name: "Public Site",
+              url: "https://example.com/",
+            },
+          ],
+        }),
+      );
+      await open(page, { snapshots: [snapshot] });
+      const bot = (n) => page.locator(`.house-bot[data-key$="${id(n)}"]`);
+      await expect(bot(1)).toHaveAttribute("aria-label", /Public Git/);
+      for (const [n, name, url, link] of [
+        [1, "Public Git", "https://github.com/example/repo", "Voir sur GitHub"],
+        [2, "Public Site", "https://example.com/", "Voir le site"],
+        [3, "Projet privé", null, null],
+      ]) {
+        if (width === 390) await bot(n).tap();
+        else await bot(n).hover();
+        const bubble = page.locator(".about");
+        await expect(bubble).toBeVisible();
+        await expect(bubble).toContainText(name);
+        if (url) {
+          const a = bubble.locator("a");
+          await expect(a).toHaveAttribute("href", url);
+          await expect(a).toHaveAttribute("target", "_blank");
+          await expect(a).toHaveText(link);
+          if (width === 1280) {
+            await a.hover();
+            await expect(bubble).toBeVisible();
+          }
+        } else {
+          await expect(bubble.locator("a")).toHaveCount(0);
+          await expect(bubble.locator("svg")).toBeVisible();
+        }
+        const box = await bubble.boundingBox();
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+        expect(
+          await page.evaluate(
+            () =>
+              document.documentElement.scrollWidth -
+              document.documentElement.clientWidth,
+          ),
+        ).toBe(0);
+      }
+      if (width === 1280) {
+        await page.mouse.move(0, 0);
+        await page.keyboard.press("Tab");
+        await expect(page.locator(".house-bot:focus")).toHaveCount(1);
+        await expect(page.locator(".about")).toBeVisible();
+      }
+      const text = await page
+        .locator(".view")
+        .evaluate(
+          (el) =>
+            el.innerText +
+            [...el.querySelectorAll("[aria-label]")]
+              .map((e) => e.getAttribute("aria-label"))
+              .join(" "),
+        );
+      for (const card of snapshot.cards)
+        for (const value of [card.id, card.project, card.public].filter(
+          Boolean,
+        ))
+          expect(text).not.toContain(value);
+    });
+  });
+}
+
 test("real bundle renders exactly one Queue and no other scene or controls", async ({
   page,
 }) => {
@@ -238,7 +357,7 @@ test("real bundle renders exactly one Queue and no other scene or controls", asy
     "[role=tab]",
     "[role=tablist]",
     "select",
-    "button",
+    "button:not(.house-bot)",
   ])
     await expect(page.locator(selector)).toHaveCount(0);
   await expect(page.locator(".view")).not.toContainText(

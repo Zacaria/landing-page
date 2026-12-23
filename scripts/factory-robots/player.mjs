@@ -28,7 +28,7 @@ const labels = {
   more: "{count} de plus",
   later: "{count} de plus, planifiées plus tard",
   closes: "ce poste ferme ensuite",
-  private: "Privé",
+  private: "Projet privé",
 };
 
 const STATE = "https://interest.havesomecode.io/factory/state";
@@ -70,9 +70,12 @@ function snapshotsOf(reply) {
 
 function useFeed() {
   const [feed, setFeed] = useState({ status: "loading", snapshot: null });
+  const [projects, setProjects] = useState(() => new Map());
   useEffect(() => {
     let timer = 0;
     let busy = false;
+    let current = null;
+    let known = new Map();
     const poll = async () => {
       if (busy || document.hidden) return;
       busy = true;
@@ -85,12 +88,40 @@ function useFeed() {
         const next = response.ok ? snapshotsOf(await response.json()) : null;
         if (!next) throw new Error("unreadable state");
         const snapshot = next.at(-1) ?? null;
-        // Nothing new, or an older copy from another edge: the scene is left alone.
-        setFeed((old) =>
-          snapshot && old.snapshot?.t >= snapshot.t
-            ? old
-            : { status: "ok", snapshot },
-        );
+        if (!snapshot || !current || snapshot.t > current.t) {
+          current = snapshot;
+          setFeed({ status: "ok", snapshot });
+        }
+        if (
+          current?.cards.some((card) => card.public && !known.has(card.public))
+        ) {
+          try {
+            const response = await fetch("/factory-projets.json", {
+              cache: "no-store",
+              signal: AbortSignal.timeout(10_000),
+            });
+            if (!response.ok) throw new Error("unreadable list");
+            const list = await response.json();
+            if (
+              !Array.isArray(list) ||
+              !list.every(
+                (item) =>
+                  item &&
+                  typeof item.id === "string" &&
+                  typeof item.name === "string" &&
+                  typeof item.url === "string" &&
+                  new URL(item.url).protocol === "https:",
+              )
+            )
+              throw new Error("invalid list");
+            known = new Map(
+              list.map(({ id, name, url }) => [id, { name, url }]),
+            );
+            setProjects(known);
+          } catch {
+            /* Retry on the next poll. */
+          }
+        }
       } catch {
         // What is on screen stays, and ages into « dernières nouvelles à … ».
         setFeed((old) =>
@@ -107,7 +138,7 @@ function useFeed() {
       document.removeEventListener("visibilitychange", poll);
     };
   }, []);
-  return feed;
+  return { ...feed, projects };
 }
 
 // One colour per project: two projects share one only once all are taken.
@@ -136,7 +167,7 @@ function colourOf(project) {
   return colours.get(project);
 }
 
-function sceneData(snapshot, desks) {
+function sceneData(snapshot, desks, projects) {
   if (!snapshot) return { slots: MIN_DESKS, cards: [] };
   return {
     projects: Object.fromEntries(
@@ -148,6 +179,15 @@ function sceneData(snapshot, desks) {
     cards: snapshot.cards.map((card) => ({
       id: card.id,
       room: card.room,
+      about: projects.has(card.public)
+        ? {
+            ...projects.get(card.public),
+            link:
+              new URL(projects.get(card.public).url).host === "github.com"
+                ? "Voir sur GitHub"
+                : "Voir le site",
+          }
+        : { private: true },
       ...(card.model !== undefined && { model: card.model }),
       ...(card.project !== undefined && { project: card.project }),
       ...(card.aura !== undefined && { aura: card.aura }),
@@ -201,10 +241,10 @@ function Player() {
       h(Factory, {
         key: snapshot ? "queue" : "empty",
         factory: "queue",
-        state: sceneData(snapshot, desks.current),
+        state: sceneData(snapshot, desks.current, feed.projects),
         labels,
       }),
-    [snapshot, desks.current],
+    [snapshot, desks.current, feed.projects],
   );
   const [tone, label] = statusOf(feed, snapshot, now);
   return h(

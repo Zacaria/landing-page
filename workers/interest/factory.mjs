@@ -44,7 +44,15 @@ function rebuild(input, now) {
     const ids = new Set();
     const cards = snapshot.cards.map((card) => {
       if (
-        !exactKeys(card, ["id", "room"], ["model", "project", "aura"]) ||
+        !exactKeys(
+          card,
+          ["id", "room"],
+          ["model", "project", "aura", "public"],
+        ) ||
+        (Object.hasOwn(card, "public") &&
+          (typeof card.public !== "string" ||
+            card.public.length > 64 ||
+            !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(card.public))) ||
         !validId(card.id) ||
         !ROOMS.has(card.room) ||
         (Object.hasOwn(card, "model") && !MODELS.has(card.model)) ||
@@ -59,6 +67,7 @@ function rebuild(input, now) {
       if (Object.hasOwn(card, "model")) rebuilt.model = card.model;
       if (Object.hasOwn(card, "project")) rebuilt.project = card.project;
       if (Object.hasOwn(card, "aura")) rebuilt.aura = card.aura;
+      if (Object.hasOwn(card, "public")) rebuilt.public = card.public;
       return rebuilt;
     });
     const done = snapshot.done.map((id) => {

@@ -20,7 +20,7 @@ import {
 } from "./render.mjs";
 import { validateSnapshot } from "./schema.mjs";
 import { renderAboutPage } from "./home.mjs";
-import { parseProjets, renderProjetsPage } from "./projets.mjs";
+import { parseProjets, renderProjetsPage, factoryProjets } from "./projets.mjs";
 import { INDEXNOW_KEY } from "./indexnow.mjs";
 import {
   models,
@@ -140,6 +140,10 @@ export async function build({
       renderProjetsPage(snapshot, sections),
     );
     await writeFile(path.join(stage, "llms.txt"), llms);
+    await writeFile(
+      path.join(stage, "factory-projets.json"),
+      JSON.stringify(factoryProjets(sections)),
+    );
     await writeFile(
       path.join(stage, "a-propos.html"),
       renderAboutPage(snapshot),

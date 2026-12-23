@@ -10,6 +10,8 @@ Format, lu par `scripts/projets.mjs` (le build échoue si une entrée est mal fo
 - `- Image :` fichier dans `client/assets/projets/`, capture réelle de la page en ligne (960 × 600, WebP).
 - `- Quoi :` une ou deux phrases sur ce que c'est. Affiché.
 - `- Pourquoi :` facultatif, la raison de Zacaria avec ses mots. Affiché après le « quoi ».
+- `- Kanban :` facultatif, slug du projet Kanban Hermes : relie l'entrée aux robots de /factory (minuscules, chiffres et tirets, 64 caractères maximum, unique).
+- `- GitHub :` facultatif, `owner/repo` seulement si le dépôt est lisible sans connexion et contient vraiment ce projet, pas seulement sa page de présentation ; sinon la bulle pointe vers l'URL.
 - `- Masqué : oui` retire l'entrée de la page sans la supprimer d'ici.
 - Les commentaires `<!-- … -->` ne sont jamais affichés : ils gardent les « pourquoi » proposés par le copywriter en attendant que Zacaria les valide ou les réécrive.
 
@@ -19,6 +21,8 @@ Aucun décompte de projets dans le texte public.
 
 ### Bagaj
 
+- Kanban : backpack-agent-as-a-service
+- GitHub : Zacaria/bagaj
 - URL : https://bagaj.io
 - Statut : en ligne
 - Image : bagaj.webp
@@ -28,6 +32,7 @@ Aucun décompte de projets dans le texte public.
 
 ### Bébé Bonjour
 
+- Kanban : b-b-bonjour-autonomous-generation
 - URL : https://www.bebebonjour.com
 - Statut : en ligne
 - Image : bebe-bonjour.webp
@@ -37,6 +42,7 @@ Aucun décompte de projets dans le texte public.
 
 ### Calmly
 
+- Kanban : calmly
 - URL : https://calmly.havesomecode.io
 - Statut : en ligne
 - Image : calmly.webp
@@ -46,6 +52,7 @@ Aucun décompte de projets dans le texte public.
 
 ### Les histoires
 
+- Kanban : qassas-al-anbiya
 - URL : https://les-histoires.havesomecode.io
 - Statut : en ligne
 - Image : les-histoires.webp
@@ -54,6 +61,7 @@ Aucun décompte de projets dans le texte public.
 
 ### Shooda
 
+- Kanban : shooda
 - URL : https://shooda.havesomecode.io
 - Statut : en test
 - Image : shooda.webp
@@ -63,6 +71,7 @@ Aucun décompte de projets dans le texte public.
 
 ### Impôts Trading
 
+- Kanban : impots-trading
 - URL : https://impots-trading.havesomecode.io
 - Statut : en test
 - Image : impots-trading.webp
@@ -72,6 +81,8 @@ Aucun décompte de projets dans le texte public.
 
 ### Token Ledger
 
+- Kanban : token-ledger
+- GitHub : Zacaria/token-ledger
 - URL : https://token-ledger.havesomecode.io
 - Statut : en ligne
 - Image : token-ledger.webp
@@ -81,6 +92,8 @@ Aucun décompte de projets dans le texte public.
 
 ### Open Model Router
 
+- Kanban : open-model-router
+- GitHub : Zacaria/openmodelrouter
 - URL : https://open-model-router.vercel.app/
 - Statut : en test
 - Image : open-model-router.webp
@@ -99,6 +112,8 @@ Aucun décompte de projets dans le texte public.
 
 ### Runtime Impact Graph
 
+- Kanban : runtime-impact-graph
+- GitHub : Havesomecode/runtime-impact-graph
 - URL : https://havesomecode.github.io/runtime-impact-graph/
 - Statut : en ligne
 - Image : runtime-impact-graph.webp
@@ -106,6 +121,8 @@ Aucun décompte de projets dans le texte public.
 
 ### Float
 
+- Kanban : float
+- GitHub : Zacaria/float
 - URL : https://zacaria.github.io/float/
 - Statut : en ligne
 - Image : float.webp
@@ -152,6 +169,8 @@ Aucun décompte de projets dans le texte public.
 
 ### HaveSome Memory
 
+- Kanban : havesome-memory
+- GitHub : Zacaria/havesome-memory
 - URL : https://zacaria.github.io/havesome-memory/
 - Statut : en ligne
 - Image : havesome-memory.webp
@@ -161,6 +180,8 @@ Aucun décompte de projets dans le texte public.
 
 ### HaveSome SDD
 
+- Kanban : havesome-sdd
+- GitHub : Zacaria/havesome-sdd
 - URL : https://havesome-sdd.vercel.app
 - Statut : en test
 - Image : havesome-sdd.webp
@@ -218,6 +239,7 @@ Aucun décompte de projets dans le texte public.
 
 ### Pilotage
 
+- Kanban : pilotage
 - URL : https://github.com/Zacaria/hermes-pilotage
 - Statut : en ligne
 - Image : pilotage.webp
@@ -227,6 +249,7 @@ Aucun décompte de projets dans le texte public.
 
 ### Consommation
 
+- Kanban : hermes-metrics
 - URL : https://github.com/Zacaria/hermes-metrics
 - Statut : en ligne
 - Image : consommation.webp
@@ -234,8 +257,19 @@ Aucun décompte de projets dans le texte public.
 
 <!-- pourquoi : à écrire par Zacaria -->
 
+### HaveSome Factories
+
+- Kanban : havesome-factories
+- URL : https://github.com/Zacaria/havesome-factories
+- Statut : en test
+- Image : havesome-factories.webp
+- Quoi : Des scènes animées qui montrent des agents au travail : tu fournis l'état des tâches, la scène le dessine et l'anime.
+
+<!-- pourquoi : à écrire par Zacaria -->
+
 ### meme-train
 
+- Kanban : meme-train
 - URL : https://github.com/Zacaria/meme-train
 - Statut : en test
 - Image : meme-train.webp
@@ -247,6 +281,7 @@ Aucun décompte de projets dans le texte public.
 
 ### Towako
 
+- Kanban : driving-playground
 - URL : https://towako.havesomecode.io
 - Statut : en test
 - Image : towako.webp
@@ -256,6 +291,8 @@ Aucun décompte de projets dans le texte public.
 
 ### Botters
 
+- Kanban : botters
+- GitHub : Zacaria/botters
 - URL : https://play.botters.havesomecode.io
 - Statut : en test
 - Image : botters.webp
@@ -263,6 +300,7 @@ Aucun décompte de projets dans le texte public.
 
 ### Aremon
 
+- Kanban : aremon
 - URL : https://aremon.havesomecode.io/play/
 - Statut : en test
 - Image : aremon.webp
@@ -270,6 +308,7 @@ Aucun décompte de projets dans le texte public.
 
 ### Retro Arena
 
+- Kanban : retro-arena
 - URL : https://retro-arena.vercel.app/
 - Statut : en test
 - Image : retro-arena.webp
@@ -277,6 +316,7 @@ Aucun décompte de projets dans le texte public.
 
 ### WakFocus
 
+- Kanban : wakfocus
 - URL : https://github.com/Zacaria/wakfokus
 - Statut : en test
 - Image : wakfocus.webp

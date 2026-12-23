@@ -3,6 +3,7 @@ import { validateSnapshot } from "./schema.mjs";
 
 export function parseProjets(markdown) {
   const sections = [];
+  const kanbans = new Set();
   let section, entry;
   const finish = () => {
     if (!entry) return;
@@ -14,7 +15,25 @@ export function parseProjets(markdown) {
       Image: image,
       Quoi: quoi,
       Pourquoi: pourquoi,
+      Kanban: kanban,
+      GitHub: github,
     } = entry.fields;
+    if (kanban !== undefined) {
+      if (
+        kanban.length > 64 ||
+        !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(kanban) ||
+        kanbans.has(kanban)
+      )
+        throw new Error(`Invalid or duplicate Kanban: ${entry.title}`);
+      kanbans.add(kanban);
+    }
+    if (
+      github !== undefined &&
+      !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?\/[A-Za-z0-9_.-]+$/.test(
+        github,
+      )
+    )
+      throw new Error(`Invalid GitHub: ${entry.title}`);
     if (url) {
       let parsed;
       try {
@@ -56,6 +75,8 @@ export function parseProjets(markdown) {
       image,
       quoi,
       ...(pourquoi ? { pourquoi } : {}),
+      ...(kanban !== undefined ? { kanban } : {}),
+      ...(github !== undefined ? { github } : {}),
     });
     entry = null;
   };
@@ -76,9 +97,16 @@ export function parseProjets(markdown) {
       if (
         !entry ||
         !match ||
-        !["URL", "Statut", "Image", "Quoi", "Pourquoi", "Masqué"].includes(
-          match[1],
-        ) ||
+        ![
+          "URL",
+          "Statut",
+          "Image",
+          "Quoi",
+          "Pourquoi",
+          "Masqué",
+          "Kanban",
+          "GitHub",
+        ].includes(match[1]) ||
         Object.hasOwn(entry.fields, match[1]) ||
         !match[2].trim()
       )
@@ -88,6 +116,18 @@ export function parseProjets(markdown) {
   }
   finish();
   return sections;
+}
+
+export function factoryProjets(sections) {
+  return sections.flatMap((section) =>
+    section.projects
+      .filter((p) => p.kanban)
+      .map((p) => ({
+        id: p.kanban,
+        name: p.title,
+        url: p.github ? `https://github.com/${p.github}` : p.url,
+      })),
+  );
 }
 
 export function renderProjetsPage(snapshot, sections) {

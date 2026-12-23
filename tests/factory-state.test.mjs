@@ -97,7 +97,13 @@ test("optional fields round-trip with mixed cards and slot boundaries", async ()
       {
         t: T,
         cards: [
-          { id: ID, room: "ready", model: "haiku", aura: 0 },
+          {
+            id: ID,
+            room: "ready",
+            model: "haiku",
+            aura: 0,
+            public: "public-project",
+          },
           { id: "fedcba9876543210", room: "work", model: "sonnet", aura: 1 },
           { id: "1111111111111111", room: "work", model: "gpt", aura: 2 },
           { id: "2222222222222222", room: "blocked", model: "other" },
@@ -140,6 +146,9 @@ test("invalid states never overwrite the prior value", async (t) => {
     },
     ...Object.fromEntries(
       [
+        ...["Upper", "has space", "a/b", "", "a".repeat(65), null, 2].map(
+          (value) => ["public", value],
+        ),
         ["model", "claude-opus-5-6"],
         ["model", null],
         ["model", 1],
