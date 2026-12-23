@@ -197,13 +197,14 @@ test("blog index lists every article newest first and is the target of nav and b
   assert.match(renderIndex(baseline), /<a href="\/blog">\[ BLOG \]<\/a>/);
   assert.doesNotMatch(renderIndex(baseline), /\[ RECHERCHE \]/);
 });
-test("public pages load the Cloudflare Web Analytics beacon; previews stay out", () => {
+test("public pages load the Cloudflare Web Analytics beacon; previews stay out", async () => {
   const pinned = pinSnapshot(fixture());
   const article = pinned.articles[0];
   for (const html of [
     renderIndex(pinned),
     renderBlogIndex(pinned),
     renderArticle(article, pinned),
+    await readFile("client/factory.html", "utf8"),
   ]) {
     assert.ok(
       html.includes(
