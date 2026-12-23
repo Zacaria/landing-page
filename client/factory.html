@@ -385,8 +385,7 @@ var ICONS = window.ICON_NAMES || [];
 var flowColor = function (f) { return "var(--" + f + ")"; };
 var HEX = { code: "#5b9dff", crons: "#f2b84b", comm: "#ff7ab6", infra: "#3ddc97", agents: "#b38cff", friction: "#ff7262" };
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (reduce) animate = null;
-var slow = 1;
+var slow = reduce ? 1.6 : 1; // Réduire les animations : on garde le mouvement, plus lent.
 
 function $(id) { return document.getElementById(id); }
 function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -444,8 +443,8 @@ function dither() {
   c.parentNode.addEventListener("pointermove", function (e) { var r = c.getBoundingClientRect(); px.x = (e.clientX - r.left) / 4; px.y = (e.clientY - r.top) / 4; px.t = performance.now(); });
   new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(c);
   function frame(now) {
-    if (!reduce) requestAnimationFrame(frame);
-    if (!reduce && (!visible || document.hidden || now - last < 50)) return; last = now;
+    requestAnimationFrame(frame);
+    if (!visible || document.hidden || now - last < 50) return; last = now;
     var t = (now - t0) / 1000 / slow, d = img.data, lines = 5, k = 0;
     var pull = Math.max(0, 1 - (now - px.t) / 2500);
     for (var y = 0; y < H; y++) {
@@ -492,7 +491,6 @@ function board() {
   function add(i, y) { var r = document.createElement("div"); r.className = "row"; r.innerHTML = rowHTML(E[i % E.length]); r.style.top = y + "px"; rows.appendChild(r); shown.push(r); return r; }
   boardIdx = 0;
   for (var i = 0; i < 4; i++) add(boardIdx++, i * RH);
-  if (reduce) return;
   boardTimer = setInterval(function () {
     if (document.hidden) return;
     var n = add(boardIdx++, 4 * RH);
@@ -663,7 +661,7 @@ function refresh() {
   $("hint").innerHTML = st.sel ? icon("route") + " <span>Correspondances de <b>" + esc(split(dataFor(st.view).N.find(function (n) { return n.id === st.sel; })).name) + "</b> en surbrillance. Échap pour revenir au plan.</span>"
     : st.flow !== "all" ? icon(FLOW_ICON[st.flow]) + " <span>Ligne <b>" + esc(labelOf(st.flow)) + "</b> : " + D.E.filter(active).length + " liaisons. Cliquer un bloc pour son détail.</span>"
     : icon("route") + " <span>Chaque couleur est une ligne de flux, chaque bloc une station. <b>Cliquer un bloc</b> pour son détail.</span>";
-  list(); drawer(); runTrains(); board();
+  drawer(); runTrains(); list(); board(); // list() après runTrains() : ce dernier arrête toutes les lumières.
 }
 function select(id, push) {
   st.sel = st.sel === id ? null : id; writeHash(push); refresh();
