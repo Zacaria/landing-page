@@ -44,6 +44,14 @@ Aucun décompte de projets dans le texte public.
 
 <!-- Zacaria, 3 déc. : projet en cours, en collaboration avec Eddy Daou. Pourquoi : à écrire. -->
 
+### Les histoires
+
+- URL : https://les-histoires.havesomecode.io
+- Statut : en ligne
+- Image : les-histoires.webp
+- Quoi : Les histoires des prophètes de l'islam, à lire en chapitres courts et illustrés, avec une frise pour les situer entre eux. Gratuit et sans compte.
+- Pourquoi : Parfois je me pose une question sur les prophètes et j'aurais aimé avoir une timeline, les faits marquants et de la doc sur le sujet.
+
 ### Shooda
 
 - URL : https://shooda.havesomecode.io
@@ -266,3 +274,10 @@ Aucun décompte de projets dans le texte public.
 - Statut : en test
 - Image : retro-arena.webp
 - Quoi : Un prototype de jeu dans le navigateur, avec un atelier pour dessiner les sorts.
+
+### WakFocus
+
+- URL : https://github.com/Zacaria/wakfokus
+- Statut : en test
+- Image : wakfocus.webp
+- Quoi : Un compagnon de bureau pour jouer à Wakfu avec plusieurs comptes, sur macOS et Windows : il t'indique quel personnage doit jouer, ramène sa fenêtre devant et affiche les dégâts et les soins du combat en direct.
