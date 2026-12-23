@@ -95,7 +95,7 @@ for (const width of [1280, 390])
         const state = { snapshots: [BEFORE, LATEST] };
         const errors = await open(page, state);
         await expect(page.locator(".house-bot").first()).toBeVisible();
-        expect(await counts(page)).toEqual(LATEST_COUNTS);
+        await expect.poll(() => counts(page)).toEqual(LATEST_COUNTS);
         await expect(page.locator(".status")).toHaveText(/^En direct · 14:31$/);
         await expect(page.locator(".house-bot.moving")).toHaveCount(0);
 
@@ -108,7 +108,9 @@ for (const width of [1280, 390])
           await page.waitForTimeout(150);
         }
         expect(seen.size).toBeGreaterThan(4);
-        expect(await counts(page)).toEqual({ ...LATEST_COUNTS, ready: 1 });
+        await expect
+          .poll(() => counts(page))
+          .toEqual({ ...LATEST_COUNTS, ready: 1 });
         await page.waitForTimeout(2500);
         await page.clock.fastForward(5000);
         await expect(page.locator(".house-leaver")).toHaveCount(0);
@@ -125,10 +127,10 @@ test("plays the last hour on request only, then comes back", async ({
   await button.click();
   await expect(button).toHaveText("Revenir au direct");
   await expect(page.locator(".status")).toHaveText("Il y a 5 min · 14:27");
-  expect((await counts(page)).ready).toBe(3);
+  await expect.poll(async () => (await counts(page)).ready).toBe(3);
   await page.clock.runFor(1500);
   await expect(page.locator(".status")).toHaveText("Il y a 1 min · 14:31");
-  expect(await counts(page)).toEqual(LATEST_COUNTS);
+  await expect.poll(() => counts(page)).toEqual(LATEST_COUNTS);
   await page.clock.runFor(3100);
   await expect(button).toHaveText("Revoir la dernière heure");
   await expect(page.locator(".status")).toHaveText("En direct · 14:31");
@@ -136,7 +138,7 @@ test("plays the last hour on request only, then comes back", async ({
   await button.click();
   await button.click();
   await expect(page.locator(".status")).toHaveText("En direct · 14:31");
-  expect(await counts(page)).toEqual(LATEST_COUNTS);
+  await expect.poll(() => counts(page)).toEqual(LATEST_COUNTS);
 });
 
 test("says when there is nothing to show or nothing new", async ({ page }) => {
@@ -205,7 +207,7 @@ for (const width of [1280, 390])
         "Prêtes · 9",
         "Planifiées · 3",
         "Au travail · 6",
-        "Pour Zacaria · 4",
+        "En attente · 4",
         "Bloquées · 17",
         "Sortie",
       ],
@@ -215,7 +217,7 @@ for (const width of [1280, 390])
     });
     await expect(page.locator("[role=img]")).toHaveAttribute(
       "aria-label",
-      "6 au travail, 9 prêtes, 3 planifiées, 4 pour Zacaria, 17 bloquées",
+      "6 au travail, 9 prêtes, 3 planifiées, 4 en attente, 17 bloquées",
     );
     if (SHOTS) {
       mkdirSync(SHOTS, { recursive: true });

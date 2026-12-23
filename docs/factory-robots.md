@@ -12,7 +12,7 @@ node scripts/factory-robots.mjs path/to/desktop/plugin.js  # from a local copy
 ```
 
 - `scripts/factory-robots.mjs` parses `desktop/plugin.js` of the public `Zacaria/hermes-pilotage` without running it, takes the `Rooms` component with everything it needs, and the styles of its classes. It fails if the scene starts to use the network, storage, navigation or HTML injection, or a style variable the page does not define.
-- `scripts/factory-robots/scene-host.mjs` replaces the plugin's helpers: French room names, and no title, click, link, logo or initials. A robot's colour and build come from its random ID.
+- `scripts/factory-robots/scene-host.mjs` replaces the plugin's helpers: French room names (the `mine` room reads « En attente », nothing more), and no title, click, link, logo or initials. A robot's colour and build come from its random ID.
 - `scripts/factory-robots/player.mjs` is the page side: reading, status text, replay. It mounts in `#factory-robots`, which the generator of `client/factory.html` adds.
 
 `.github/workflows/factory-robots.yml` rebuilds the file every six hours and on demand. If it changed, it runs the tests, the build and `tests/browser/factory-robots.spec.mjs`, then pushes that single file to `master`. A failed check publishes nothing.

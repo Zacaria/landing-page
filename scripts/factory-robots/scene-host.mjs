@@ -28,7 +28,7 @@ const LABELS = {
   houseLabelScheduled: "Planifiées",
   houseLabelWork: "Au travail",
   houseLabelWorkOpen: "Au travail",
-  houseLabelMine: "Pour Zacaria",
+  houseLabelMine: "En attente",
   houseLabelBlocked: "Bloquées",
 };
 export const t = (key, { count } = {}) =>

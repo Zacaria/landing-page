@@ -17,7 +17,7 @@ const MIN_DESKS = 4;
 const ROOMS = ["work", "ready", "scheduled", "mine", "blocked"];
 
 const STYLE = `
-:host{--ink:#edf1f8;--muted:#a3aec2;--bg:#0b1019;--line:#222c3e;--line-strong:#4a5873;--amber:#ff9d5c;--ok:#3ddc97;--ui-green:#3ddc97;--ui-blue:#5b9dff;--ui-purple:#b38cff;--ui-yellow:#f2c84b;--mono:"Overpass Mono",ui-monospace,monospace;--r-chip:4px;--r-control:14px;display:block;color:var(--ink)}
+:host{--ink:#edf1f8;--muted:#a3aec2;--bg:#0b1019;--line:#222c3e;--line-strong:#4a5873;--amber:#ff9d5c;--ok:#3ddc97;--ui-green:#3ddc97;--ui-blue:#5b9dff;--ui-purple:#b38cff;--ui-yellow:#f2c84b;--mono:"Overpass Mono",ui-monospace,monospace;--r-chip:4px;--r-control:14px;display:block;color:var(--ink);font-kerning:none}
 *{box-sizing:border-box;min-width:0}
 ${css}
 .house{margin:0;border:1px solid var(--line)}
@@ -132,7 +132,7 @@ function summary({ cards }) {
   const n = Object.fromEntries(ROOMS.map((room) => [room, 0]));
   for (const card of cards) n[card.room]++;
   const s = (count) => (count > 1 ? "s" : "");
-  return `${n.work} au travail, ${n.ready} prête${s(n.ready)}, ${n.scheduled} planifiée${s(n.scheduled)}, ${n.mine} pour Zacaria, ${n.blocked} bloquée${s(n.blocked)}`;
+  return `${n.work} au travail, ${n.ready} prête${s(n.ready)}, ${n.scheduled} planifiée${s(n.scheduled)}, ${n.mine} en attente, ${n.blocked} bloquée${s(n.blocked)}`;
 }
 
 function statusOf(feed, frame, replay, now) {
