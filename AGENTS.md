@@ -36,3 +36,8 @@ Record project-specific corrections in this project's `## Lessons` section, not 
 - When changing `client/assets/site.js`, refresh its sha256 in `scripts/renderer-manifest.json`, or `npm test` fails on renderer drift. Click counting (beacon, Worker `/click` and `/report`, weekly Discord cron) is described in `docs/clicks.md`.
 
 - When a card ships a file read at build time (copy, prompts), put it in `content/`, not `docs/`: `docs/` is in `.vercelignore`, so the Vercel build fails and prod keeps the previous build.
+
+- Pushing `master` auto-deploys production (~1 min): skip `make deploy-prod`, check `npx vercel ls havesomecode-landing`. Any other branch gets a preview (alias via `vercel inspect`).
+- After editing `content/published.json`: run `pinSnapshot` and refresh the hashes in `scripts/renderer-manifest.json`, else `npm test` fails on pin drift.
+- Cards for www.havesomecode.io belong in this repo (Vercel `havesomecode-landing`), not the CV/blog monorepo.
+- Testing Stripe Checkout: pay with Bancontact → "Authorize Test Payment", no card number typed.
