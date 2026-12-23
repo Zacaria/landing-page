@@ -3,12 +3,18 @@ import { bearerMatches } from "./clicks.mjs";
 const MAX_BODY = 2 * 1024 * 1024;
 const ID = /^[0-9a-f]{16}$/;
 const ROOMS = new Set(["ready", "scheduled", "work", "mine", "blocked"]);
-const exactKeys = (value, keys) =>
+const MODELS = new Set(["haiku", "sonnet", "opus", "gpt", "other"]);
+const PROJECT = /^[0-9a-f]{8}$/;
+const exactKeys = (value, keys, optional = []) =>
   value !== null &&
   typeof value === "object" &&
   !Array.isArray(value) &&
-  Object.keys(value).length === keys.length &&
+  Object.keys(value).every(
+    (key) => keys.includes(key) || optional.includes(key),
+  ) &&
   keys.every((key) => Object.hasOwn(value, key));
+const integerInRange = (value, max) =>
+  Number.isInteger(value) && value >= 0 && value <= max;
 const validId = (id) => typeof id === "string" && ID.test(id);
 const invalid = () =>
   Response.json({ ok: false, error: "invalid_state" }, { status: 400 });
@@ -25,7 +31,9 @@ function rebuild(input, now) {
   let previous = -Infinity;
   for (const snapshot of input.snapshots) {
     if (
-      !exactKeys(snapshot, ["t", "cards", "done"]) ||
+      !exactKeys(snapshot, ["t", "cards", "done"], ["slots"]) ||
+      (Object.hasOwn(snapshot, "slots") &&
+        !integerInRange(snapshot.slots, 64)) ||
       !Number.isSafeInteger(snapshot.t) ||
       snapshot.t <= previous ||
       snapshot.t > now + 120 ||
@@ -39,21 +47,32 @@ function rebuild(input, now) {
     const ids = new Set();
     const cards = snapshot.cards.map((card) => {
       if (
-        !exactKeys(card, ["id", "room"]) ||
+        !exactKeys(card, ["id", "room"], ["model", "project", "aura"]) ||
         !validId(card.id) ||
         !ROOMS.has(card.room) ||
+        (Object.hasOwn(card, "model") && !MODELS.has(card.model)) ||
+        (Object.hasOwn(card, "project") &&
+          (typeof card.project !== "string" || !PROJECT.test(card.project))) ||
+        (Object.hasOwn(card, "aura") && !integerInRange(card.aura, 3)) ||
         ids.has(card.id)
       )
         throw new Error("invalid");
       ids.add(card.id);
-      return { id: card.id, room: card.room };
+      const rebuilt = { id: card.id, room: card.room };
+      if (Object.hasOwn(card, "model")) rebuilt.model = card.model;
+      if (Object.hasOwn(card, "project")) rebuilt.project = card.project;
+      if (Object.hasOwn(card, "aura")) rebuilt.aura = card.aura;
+      return rebuilt;
     });
     const done = snapshot.done.map((id) => {
       if (!validId(id)) throw new Error("invalid");
       return id;
     });
-    if (snapshot.t >= now - 3600)
-      snapshots.push({ t: snapshot.t, cards, done });
+    if (snapshot.t >= now - 3600) {
+      const rebuilt = { t: snapshot.t, cards, done };
+      if (Object.hasOwn(snapshot, "slots")) rebuilt.slots = snapshot.slots;
+      snapshots.push(rebuilt);
+    }
   }
   return { v: 1, snapshots };
 }

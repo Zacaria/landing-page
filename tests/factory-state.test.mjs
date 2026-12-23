@@ -89,6 +89,38 @@ test("POST stores rebuilt state with TTL and public GET returns it unchanged", a
   ]);
 });
 
+test("optional fields round-trip with mixed cards and slot boundaries", async () => {
+  const env = makeEnv();
+  const input = {
+    v: 1,
+    snapshots: [
+      {
+        t: T - 1,
+        cards: [
+          { id: ID, room: "work", model: "opus", project: "0123abcd", aura: 3 },
+          { id: "fedcba9876543210", room: "mine" },
+        ],
+        done: [ID],
+        slots: 0,
+      },
+      {
+        t: T,
+        cards: [
+          { id: ID, room: "ready", model: "haiku", aura: 0 },
+          { id: "fedcba9876543210", room: "work", model: "sonnet", aura: 1 },
+          { id: "1111111111111111", room: "work", model: "gpt", aura: 2 },
+          { id: "2222222222222222", room: "blocked", model: "other" },
+        ],
+        done: [],
+        slots: 64,
+      },
+    ],
+  };
+  assert.equal((await handle(post(input), env, NOW)).status, 200);
+  assert.deepEqual(JSON.parse(env.FACTORY.value), input);
+  assert.deepEqual(await (await get(env)).json(), input);
+});
+
 test("invalid states never overwrite the prior value", async (t) => {
   const env = makeEnv();
   await handle(post(state()), env, NOW);
@@ -112,6 +144,36 @@ test("invalid states never overwrite the prior value", async (t) => {
         { t: T, cards: [{ id: ID, room: "work", title: "private" }], done: [] },
       ],
     },
+    ...Object.fromEntries(
+      [
+        ["model", "claude-opus-5-6"],
+        ["model", null],
+        ["model", 1],
+        ["project", "012345678"],
+        ["project", "ABCDEF12"],
+        ["project", "project-name"],
+        ["project", null],
+        ["aura", 4],
+        ["aura", 1.5],
+        ["aura", "1"],
+        ["aura", null],
+      ].map(([key, value]) => [
+        `invalid ${key}: ${JSON.stringify(value)}`,
+        {
+          v: 1,
+          snapshots: [
+            { t: T, cards: [{ id: ID, room: "work", [key]: value }], done: [] },
+          ],
+        },
+      ]),
+    ),
+    ...Object.fromEntries(
+      [-1, 65, 1.5, "12", null].map((slots) => [
+        `invalid slots: ${JSON.stringify(slots)}`,
+        { v: 1, snapshots: [{ t: T, cards: [], done: [], slots }] },
+      ]),
+    ),
+    "card __proto__ extra": `{"v":1,"snapshots":[{"t":${T},"cards":[{"id":"${ID}","room":"work","__proto__":{}}],"done":[]}]}`,
     "card missing": {
       v: 1,
       snapshots: [{ t: T, cards: [{ id: ID }], done: [] }],
