@@ -371,8 +371,8 @@ test("player chooses queue even when a module lists it last", async ({
 }) => {
   const { bundle } = await import("../../scripts/factory-robots.mjs");
   const source = `export const HavesomeFactories = {
-    factories: [{id:"forge"}, {id:"something-new"}, {id:"queue"}], css: "",
-    withReact: React => ({factory}) => React.createElement("div", {className:"fake-scene"}, factory)
+    factories: [{id:"forge"}, {id:"something-new"}, {id:"queue"}], css: "obsolete-css-sentinel",
+    withReact: React => ({factory, state}) => React.createElement("div", {className:"fake-scene", "data-state":JSON.stringify(state)}, factory)
   };`;
   const script = await bundle(source);
   await page.route("**/assets/factory-robots.js", (route) =>
@@ -381,6 +381,26 @@ test("player chooses queue even when a module lists it last", async ({
   const errors = await open(page, { snapshots: [LATEST] });
   await expect(page.locator(".fake-scene")).toHaveCount(1);
   await expect(page.locator(".fake-scene")).toHaveText("queue");
+  await expect
+    .poll(
+      async () =>
+        JSON.parse(await page.locator(".fake-scene").getAttribute("data-state"))
+          .cards.length,
+    )
+    .toBe(LATEST.cards.length);
+  const scene = JSON.parse(
+    await page.locator(".fake-scene").getAttribute("data-state"),
+  );
+  expect(scene.cards[0]).toMatchObject({
+    model: "opus",
+    project: LATEST.cards[0].project,
+  });
+  expect(scene.cards[0]).not.toHaveProperty("aura");
+  expect(
+    await page
+      .locator("#factory-robots")
+      .evaluate((el) => el.shadowRoot.querySelector("style").textContent),
+  ).not.toContain("obsolete-css-sentinel");
   await page.goto(`${PAGE}?vue=forge`);
   await expect(page.locator(".fake-scene")).toHaveCount(1);
   await expect(page.locator(".fake-scene")).toHaveText("queue");

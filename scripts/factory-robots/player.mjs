@@ -40,7 +40,6 @@ const ROOMS = ["work", "ready", "scheduled", "mine", "blocked"];
 const STYLE = `
 :host{--factory-ink:#edf1f8;--factory-muted:#a3aec2;--factory-bg:#0b1019;--factory-line:#222c3e;--factory-line-strong:#4a5873;--factory-accent:#ff9d5c;--factory-ok:#3ddc97;--factory-green:#3ddc97;--factory-blue:#5b9dff;--factory-purple:#b38cff;--factory-yellow:#f2c84b;--factory-mono:"Overpass Mono",ui-monospace,monospace;--factory-font:"Overpass",ui-sans-serif,system-ui,sans-serif;--factory-radius-chip:4px;--factory-radius-control:14px;color-scheme:dark;display:block;color:var(--factory-ink)}
 *{box-sizing:border-box;min-width:0}
-${HavesomeFactories.css}
 .house{margin:0;border:1px solid var(--factory-line);border-radius:14px}
 .bar{display:flex;align-items:center;min-height:54px;margin:0 0 12px}
 .status{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;font-variant-numeric:tabular-nums}
@@ -181,16 +180,24 @@ function sceneData(snapshot, desks, projects) {
       room: card.room,
       about: projects.has(card.public)
         ? {
-            ...projects.get(card.public),
-            link:
-              new URL(projects.get(card.public).url).host === "github.com"
-                ? "Voir sur GitHub"
-                : "Voir le site",
+            name: projects.get(card.public).name,
+            links: [
+              {
+                url: projects.get(card.public).url,
+                kind:
+                  new URL(projects.get(card.public).url).host === "github.com"
+                    ? "github"
+                    : "site",
+                label:
+                  new URL(projects.get(card.public).url).host === "github.com"
+                    ? "Voir sur GitHub"
+                    : "Voir le site",
+              },
+            ],
           }
         : { private: true },
       ...(card.model !== undefined && { model: card.model }),
       ...(card.project !== undefined && { project: card.project }),
-      ...(card.aura !== undefined && { aura: card.aura }),
       ...(card.room === "work" && { activity: "write" }),
     })),
     done: snapshot.done,

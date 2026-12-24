@@ -65,7 +65,10 @@ export async function bundle(source, version) {
             namespace: "factories",
           }));
           api.onLoad({ filter: /.*/, namespace: "factories" }, () => ({
-            contents: source,
+            contents: source.replace(
+              /data:image\/webp;base64,[A-Za-z0-9+/=]+/g,
+              "",
+            ),
             loader: "js",
           }));
         },
