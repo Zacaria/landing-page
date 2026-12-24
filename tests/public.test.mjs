@@ -29,12 +29,14 @@ import {
 } from "../scripts/render.mjs";
 import { fixture } from "./fixtures.mjs";
 import { renderAboutPage } from "../scripts/home.mjs";
-import { parseProjets } from "../scripts/projets.mjs";
+import { pageProjets, parseProjets } from "../scripts/projets.mjs";
 import { offers, euro } from "../scripts/offers.mjs";
 const root = path.resolve(".local");
 await mkdir(root, { recursive: true });
 const baseline = JSON.parse(await readFile("content/published.json"));
-const sections = parseProjets(await readFile("content/projets.md", "utf8"));
+const sections = pageProjets(
+  parseProjets(await readFile("content/projets.md", "utf8")),
+);
 // The site without articles: notes, search, topics and the Blog link disappear.
 const empty = pinSnapshot({ ...baseline, articles: [] });
 function reject(mutator) {

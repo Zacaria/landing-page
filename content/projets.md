@@ -11,8 +11,10 @@ Format, lu par `scripts/projets.mjs` (le build échoue si une entrée est mal fo
 - `- Quoi :` une ou deux phrases sur ce que c'est. Affiché.
 - `- Pourquoi :` facultatif, la raison de Zacaria avec ses mots. Affiché après le « quoi ».
 - `- Kanban :` facultatif, slug du projet Kanban Hermes : relie l'entrée aux robots de /factory (minuscules, chiffres et tirets, 64 caractères maximum, unique).
-- `- GitHub :` facultatif, `owner/repo` seulement si le dépôt est lisible sans connexion et contient vraiment ce projet, pas seulement sa page de présentation ; sinon la bulle pointe vers l'URL.
-- `- Masqué : oui` retire l'entrée de la page sans la supprimer d'ici.
+- `- GitHub :` facultatif, `owner/repo` seulement si le dépôt est lisible sans connexion et contient vraiment ce projet, pas seulement sa page de présentation ; la bulle montre « Voir le site » et « Voir sur GitHub » quand les deux liens existent.
+- `- Logo :` facultatif, nom de fichier WebP dans `client/assets/factory-logos/`, 24 Ko maximum, utilisé sur /factory uniquement.
+- `- Page : non` retire l'entrée de /projets et llms.txt, mais la conserve sur /factory ; seuls URL et Kanban sont obligatoires.
+- `- Masqué : oui` ne publie l'entrée nulle part sans la supprimer d'ici.
 - Les commentaires `<!-- … -->` ne sont jamais affichés : ils gardent les « pourquoi » proposés par le copywriter en attendant que Zacaria les valide ou les réécrive.
 
 Aucun décompte de projets dans le texte public.
@@ -22,6 +24,7 @@ Aucun décompte de projets dans le texte public.
 ### Bagaj
 
 - Kanban : backpack-agent-as-a-service
+- Logo : bagaj.webp
 - GitHub : Zacaria/bagaj
 - URL : https://bagaj.io
 - Statut : en ligne
@@ -33,6 +36,7 @@ Aucun décompte de projets dans le texte public.
 ### Bébé Bonjour
 
 - Kanban : b-b-bonjour-autonomous-generation
+- Logo : bebe-bonjour.webp
 - URL : https://www.bebebonjour.com
 - Statut : en ligne
 - Image : bebe-bonjour.webp
@@ -43,6 +47,7 @@ Aucun décompte de projets dans le texte public.
 ### Calmly
 
 - Kanban : calmly
+- Logo : calmly.webp
 - URL : https://calmly.havesomecode.io
 - Statut : en ligne
 - Image : calmly.webp
@@ -53,6 +58,7 @@ Aucun décompte de projets dans le texte public.
 ### Les histoires
 
 - Kanban : qassas-al-anbiya
+- Logo : les-histoires.webp
 - URL : https://les-histoires.havesomecode.io
 - Statut : en ligne
 - Image : les-histoires.webp
@@ -62,6 +68,7 @@ Aucun décompte de projets dans le texte public.
 ### Shooda
 
 - Kanban : shooda
+- Logo : shooda.webp
 - URL : https://shooda.havesomecode.io
 - Statut : en test
 - Image : shooda.webp
@@ -72,6 +79,7 @@ Aucun décompte de projets dans le texte public.
 ### Impôts Trading
 
 - Kanban : impots-trading
+- Logo : impots-trading.webp
 - URL : https://impots-trading.havesomecode.io
 - Statut : en test
 - Image : impots-trading.webp
@@ -82,6 +90,7 @@ Aucun décompte de projets dans le texte public.
 ### Token Ledger
 
 - Kanban : token-ledger
+- Logo : token-ledger.webp
 - GitHub : Zacaria/token-ledger
 - URL : https://token-ledger.havesomecode.io
 - Statut : en ligne
@@ -93,6 +102,7 @@ Aucun décompte de projets dans le texte public.
 ### Open Model Router
 
 - Kanban : open-model-router
+- Logo : open-model-router.webp
 - GitHub : Zacaria/openmodelrouter
 - URL : https://open-model-router.vercel.app/
 - Statut : en test
@@ -113,6 +123,7 @@ Aucun décompte de projets dans le texte public.
 ### Runtime Impact Graph
 
 - Kanban : runtime-impact-graph
+- Logo : runtime-impact-graph.webp
 - GitHub : Havesomecode/runtime-impact-graph
 - URL : https://havesomecode.github.io/runtime-impact-graph/
 - Statut : en ligne
@@ -122,6 +133,7 @@ Aucun décompte de projets dans le texte public.
 ### Float
 
 - Kanban : float
+- Logo : float.webp
 - GitHub : Zacaria/float
 - URL : https://zacaria.github.io/float/
 - Statut : en ligne
@@ -170,6 +182,7 @@ Aucun décompte de projets dans le texte public.
 ### HaveSome Memory
 
 - Kanban : havesome-memory
+- Logo : havesome-memory.webp
 - GitHub : Zacaria/havesome-memory
 - URL : https://zacaria.github.io/havesome-memory/
 - Statut : en ligne
@@ -181,6 +194,7 @@ Aucun décompte de projets dans le texte public.
 ### HaveSome SDD
 
 - Kanban : havesome-sdd
+- Logo : havesome-sdd.webp
 - GitHub : Zacaria/havesome-sdd
 - URL : https://havesome-sdd.vercel.app
 - Statut : en test
@@ -240,6 +254,7 @@ Aucun décompte de projets dans le texte public.
 ### Pilotage
 
 - Kanban : pilotage
+- Logo : pilotage.webp
 - URL : https://github.com/Zacaria/hermes-pilotage
 - Statut : en ligne
 - Image : pilotage.webp
@@ -250,6 +265,7 @@ Aucun décompte de projets dans le texte public.
 ### Consommation
 
 - Kanban : hermes-metrics
+- Logo : consommation.webp
 - URL : https://github.com/Zacaria/hermes-metrics
 - Statut : en ligne
 - Image : consommation.webp
@@ -260,6 +276,7 @@ Aucun décompte de projets dans le texte public.
 ### HaveSome Factories
 
 - Kanban : havesome-factories
+- Logo : havesome-factories.webp
 - URL : https://github.com/Zacaria/havesome-factories
 - Statut : en test
 - Image : havesome-factories.webp
@@ -270,6 +287,7 @@ Aucun décompte de projets dans le texte public.
 ### meme-train
 
 - Kanban : meme-train
+- Logo : meme-train.webp
 - URL : https://github.com/Zacaria/meme-train
 - Statut : en test
 - Image : meme-train.webp
@@ -282,6 +300,7 @@ Aucun décompte de projets dans le texte public.
 ### Towako
 
 - Kanban : driving-playground
+- Logo : towako.webp
 - URL : https://towako.havesomecode.io
 - Statut : en test
 - Image : towako.webp
@@ -292,6 +311,7 @@ Aucun décompte de projets dans le texte public.
 ### Botters
 
 - Kanban : botters
+- Logo : botters.webp
 - GitHub : Zacaria/botters
 - URL : https://play.botters.havesomecode.io
 - Statut : en test
@@ -301,6 +321,7 @@ Aucun décompte de projets dans le texte public.
 ### Aremon
 
 - Kanban : aremon
+- Logo : aremon.webp
 - URL : https://aremon.havesomecode.io/play/
 - Statut : en test
 - Image : aremon.webp
@@ -309,6 +330,7 @@ Aucun décompte de projets dans le texte public.
 ### Retro Arena
 
 - Kanban : retro-arena
+- Logo : retro-arena.webp
 - URL : https://retro-arena.vercel.app/
 - Statut : en test
 - Image : retro-arena.webp
@@ -317,7 +339,16 @@ Aucun décompte de projets dans le texte public.
 ### WakFocus
 
 - Kanban : wakfocus
+- Logo : wakfocus.webp
 - URL : https://github.com/Zacaria/wakfokus
 - Statut : en test
 - Image : wakfocus.webp
 - Quoi : Un compagnon de bureau pour jouer à Wakfu avec plusieurs comptes, sur macOS et Windows : il t'indique quel personnage doit jouer, ramène sa fenêtre devant et affiche les dégâts et les soins du combat en direct.
+
+## Site
+
+### HaveSomeCode
+
+- Kanban : personal-branding-rework
+- URL : https://www.havesomecode.io
+- Page : non

@@ -36,6 +36,7 @@ const POLL_MS = 30_000;
 const STALE_S = 600;
 const MIN_DESKS = 4;
 const ROOMS = ["work", "ready", "scheduled", "mine", "blocked"];
+const LOCK = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 1 20 22"><path d="M6 10V7a6 6 0 0 1 12 0v3h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zm3 0h6V7a3 3 0 0 0-6 0z" fill="#edf1f8"/></svg>')}`;
 
 const STYLE = `
 :host{--factory-ink:#edf1f8;--factory-muted:#a3aec2;--factory-bg:#0b1019;--factory-line:#222c3e;--factory-line-strong:#4a5873;--factory-accent:#ff9d5c;--factory-ok:#3ddc97;--factory-green:#3ddc97;--factory-blue:#5b9dff;--factory-purple:#b38cff;--factory-yellow:#f2c84b;--factory-mono:"Overpass Mono",ui-monospace,monospace;--factory-font:"Overpass",ui-sans-serif,system-ui,sans-serif;--factory-radius-chip:4px;--factory-radius-control:14px;color-scheme:dark;display:block;color:var(--factory-ink)}
@@ -68,8 +69,11 @@ function snapshotsOf(reply) {
 }
 
 function useFeed() {
-  const [feed, setFeed] = useState({ status: "loading", snapshot: null });
-  const [projects, setProjects] = useState(() => new Map());
+  const [feed, setFeed] = useState(() => ({
+    status: "loading",
+    snapshot: null,
+    projects: new Map(),
+  }));
   useEffect(() => {
     let timer = 0;
     let busy = false;
@@ -87,12 +91,12 @@ function useFeed() {
         const next = response.ok ? snapshotsOf(await response.json()) : null;
         if (!next) throw new Error("unreadable state");
         const snapshot = next.at(-1) ?? null;
-        if (!snapshot || !current || snapshot.t > current.t) {
-          current = snapshot;
-          setFeed({ status: "ok", snapshot });
-        }
+        const candidate =
+          !snapshot || !current || snapshot.t > current.t ? snapshot : current;
         if (
-          current?.cards.some((card) => card.public && !known.has(card.public))
+          candidate?.cards.some(
+            (card) => card.public && !known.has(card.public),
+          )
         ) {
           try {
             const response = await fetch("/factory-projets.json", {
@@ -108,23 +112,31 @@ function useFeed() {
                   item &&
                   typeof item.id === "string" &&
                   typeof item.name === "string" &&
-                  typeof item.url === "string" &&
-                  new URL(item.url).protocol === "https:",
+                  ["site", "github"].every(
+                    (field) =>
+                      item[field] === undefined ||
+                      (typeof item[field] === "string" &&
+                        new URL(item[field]).protocol === "https:"),
+                  ) &&
+                  (item.logo === undefined ||
+                    (typeof item.logo === "string" &&
+                      /^\/assets\/factory-logos\/[a-z0-9-]+\.webp$/.test(
+                        item.logo,
+                      ))),
               )
             )
               throw new Error("invalid list");
-            known = new Map(
-              list.map(({ id, name, url }) => [id, { name, url }]),
-            );
-            setProjects(known);
+            known = new Map(list.map(({ id, ...project }) => [id, project]));
           } catch {
             /* Retry on the next poll. */
           }
         }
+        current = candidate;
+        setFeed({ status: "ok", snapshot: current, projects: known });
       } catch {
         // What is on screen stays, and ages into « dernières nouvelles à … ».
         setFeed((old) =>
-          old.snapshot ? old : { status: "down", snapshot: null },
+          old.snapshot ? old : { ...old, status: "down", snapshot: null },
         );
       }
       busy = false;
@@ -137,7 +149,7 @@ function useFeed() {
       document.removeEventListener("visibilitychange", poll);
     };
   }, []);
-  return { ...feed, projects };
+  return feed;
 }
 
 // One colour per project: two projects share one only once all are taken.
@@ -168,38 +180,52 @@ function colourOf(project) {
 
 function sceneData(snapshot, desks, projects) {
   if (!snapshot) return { slots: MIN_DESKS, cards: [] };
-  return {
-    projects: Object.fromEntries(
-      snapshot.cards
-        .filter((card) => card.project)
-        .map(({ project }) => [project, { colour: colourOf(project) }]),
-    ),
-    slots: snapshot.slots ?? desks,
-    cards: snapshot.cards.map((card) => ({
+  const sceneProjects = {};
+  const cards = snapshot.cards.map((card) => {
+    const project = projects.get(card.public);
+    const key = project
+      ? (card.project ?? card.public)
+      : `private-${card.project ?? card.id}`;
+    const colour =
+      card.project !== undefined ? { colour: colourOf(card.project) } : {};
+    sceneProjects[key] = project
+      ? {
+          name: project.name,
+          ...(project.logo && { logo: project.logo }),
+          ...colour,
+        }
+      : { logo: LOCK, ...colour };
+    return {
       id: card.id,
       room: card.room,
-      about: projects.has(card.public)
+      project: key,
+      about: project
         ? {
-            name: projects.get(card.public).name,
+            name: project.name,
             links: [
-              {
-                url: projects.get(card.public).url,
-                kind:
-                  new URL(projects.get(card.public).url).host === "github.com"
-                    ? "github"
-                    : "site",
-                label:
-                  new URL(projects.get(card.public).url).host === "github.com"
-                    ? "Voir sur GitHub"
-                    : "Voir le site",
-              },
+              ...(project.site
+                ? [{ kind: "site", url: project.site, label: "Voir le site" }]
+                : []),
+              ...(project.github
+                ? [
+                    {
+                      kind: "github",
+                      url: project.github,
+                      label: "Voir sur GitHub",
+                    },
+                  ]
+                : []),
             ],
           }
         : { private: true },
       ...(card.model !== undefined && { model: card.model }),
-      ...(card.project !== undefined && { project: card.project }),
       ...(card.room === "work" && { activity: "write" }),
-    })),
+    };
+  });
+  return {
+    projects: sceneProjects,
+    slots: snapshot.slots ?? desks,
+    cards,
     done: snapshot.done,
   };
 }

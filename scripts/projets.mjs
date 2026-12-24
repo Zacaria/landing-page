@@ -17,7 +17,13 @@ export function parseProjets(markdown) {
       Pourquoi: pourquoi,
       Kanban: kanban,
       GitHub: github,
+      Logo: logo,
+      Page: page,
     } = entry.fields;
+    if (page !== undefined && page !== "non")
+      throw new Error(`Invalid Page: ${entry.title}`);
+    if (logo !== undefined && !/^[a-z0-9-]+\.webp$/.test(logo))
+      throw new Error(`Invalid logo: ${entry.title}`);
     if (kanban !== undefined) {
       if (
         kanban.length > 64 ||
@@ -57,7 +63,7 @@ export function parseProjets(markdown) {
       entry = null;
       return;
     }
-    if (!url || !status || !image || !quoi)
+    if (!url || (page === "non" ? !kanban : !status || !image || !quoi))
       throw new Error(`Missing field: ${entry.title}`);
     const slug = entry.title
       .normalize("NFD")
@@ -77,6 +83,8 @@ export function parseProjets(markdown) {
       ...(pourquoi ? { pourquoi } : {}),
       ...(kanban !== undefined ? { kanban } : {}),
       ...(github !== undefined ? { github } : {}),
+      ...(logo !== undefined ? { logo } : {}),
+      ...(page === "non" ? { page: false } : {}),
     });
     entry = null;
   };
@@ -106,6 +114,8 @@ export function parseProjets(markdown) {
           "Masqué",
           "Kanban",
           "GitHub",
+          "Logo",
+          "Page",
         ].includes(match[1]) ||
         Object.hasOwn(entry.fields, match[1]) ||
         !match[2].trim()
@@ -118,15 +128,31 @@ export function parseProjets(markdown) {
   return sections;
 }
 
+export function pageProjets(sections) {
+  return sections
+    .map((section) => ({
+      ...section,
+      projects: section.projects.filter((p) => p.page !== false),
+    }))
+    .filter((section) => section.projects.length);
+}
+
 export function factoryProjets(sections) {
   return sections.flatMap((section) =>
     section.projects
       .filter((p) => p.kanban)
-      .map((p) => ({
-        id: p.kanban,
-        name: p.title,
-        url: p.github ? `https://github.com/${p.github}` : p.url,
-      })),
+      .map((p) => {
+        const isGithub = new URL(p.url).hostname === "github.com";
+        return {
+          id: p.kanban,
+          name: p.title,
+          ...(!isGithub && { site: p.url }),
+          ...(p.github || isGithub
+            ? { github: p.github ? `https://github.com/${p.github}` : p.url }
+            : {}),
+          ...(p.logo && { logo: `/assets/factory-logos/${p.logo}` }),
+        };
+      }),
   );
 }
 
