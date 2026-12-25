@@ -1,6 +1,6 @@
 # HaveSomeCode landing page
 
-Static personal site. Production source is `client/`; `dist/` is generated. `DESIGN.md` defines the Editorial Authority system; design tokens and self-hosted fonts live in `client/assets/`. `tests/` contains site checks, `sketches/` earlier directions, and `submission/` award material. The Gatsby starter is separate from the production site.
+Static personal site. Production source is `client/`; `dist/` is generated. `DESIGN.md` defines the Editorial Authority system; design tokens and self-hosted fonts live in `client/assets/`. `tests/` contains site checks, `sketches/` earlier directions, and `submission/` award material.
 
 ## Development and checks
 
