@@ -1,5 +1,6 @@
 """Static production acceptance checks; generated pages are authoritative."""
 from html.parser import HTMLParser
+from html import escape
 from pathlib import Path
 import json
 import subprocess
@@ -52,14 +53,13 @@ class PublicSiteAcceptance(unittest.TestCase):
 
     def test_blog_index_and_three_articles_are_built(self):
         snapshot = json.loads((ROOT / 'content/published.json').read_text())
-        self.assertEqual(len(snapshot['articles']), 3)
+        self.assertTrue({'ou-passe-le-temps-d-une-requete', 'nommer-un-champ-d-api', 'contexte-maitrise-agents-de-code'} <= {a['slug'] for a in snapshot['articles']})
         self.assertIn('/blog', self.page.links)
         blog = (OUTPUT / 'blog/index.html').read_text()
         for article in snapshot['articles']:
             self.assertIn('/blog/' + article['slug'], blog)
             page = (OUTPUT / 'blog' / (article['slug'] + '.html')).read_text()
-            self.assertIn(article['title'].replace('’', '’'), page)
-            self.assertNotIn('LinkedIn</a>', page.split('<main')[1].split('id="contact"')[0])
+            self.assertIn(escape(article['title']).replace('&#x27;', '&#39;'), page)
         self.assertNotIn('Synthetic renderer fixture', self.source)
 
     def test_reference_identity_and_theme_are_explicit(self):

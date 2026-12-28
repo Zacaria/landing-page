@@ -1,6 +1,6 @@
 # HaveSomeCode public site
 
-Static personal publication for Zacaria Chtatar. The owner edits constrained content in Notion; the separately protected service promotes explicitly approved immutable snapshots. Article content renders only from `content/published.json`, without Notion credentials or runtime content access. A separate server-only Neon reader supplies the owner's site/CV appearance settings; it cannot publish content.
+Static personal publication for Zacaria Chtatar. Notion is the writing place; Hermes Comm (`Zacaria/hermes-comm`) previews articles and, after the owner's click, publishes through `scripts/article.mjs`. Article content renders only from `content/published.json`, without Notion credentials or runtime content access. `havesomecode-admin` no longer publishes content; it keeps the `/appearance` workshop. A separate server-only Neon reader supplies the owner's site/CV appearance settings.
 
 ## Develop and verify
 
@@ -27,7 +27,7 @@ Browser tests use `/usr/bin/brave-browser`; set `HSC_BROWSER_EXECUTABLE` for an 
 
 Read `docs/public-renderer.md` for exact DTO/digest rules, safe media/link policies, exports and preview integration. `DESIGN.md` is the Uncommon Web-inspired Instrument Serif / Geist / Geist Mono design, with explicit Light/Dark/Auto controls. The self-hosted Geist font's SIL OFL is in `licenses/`.
 
-The 40 approved appearance palettes stay in source. `HSC_APPEARANCE_DATABASE_URL` is a server-only restricted SELECT credential, never a browser variable. Default appearance is Teknium, soft hero band, Instrument Serif / Geist / Mono; private previews never read the public dynamic endpoint. Real first-paint and cache measurements determine whether Neon is retained or the admin becomes preview-only.
+The 40 approved appearance palettes stay in source. `HSC_APPEARANCE_DATABASE_URL` is a server-only restricted SELECT credential, never a browser variable. Default appearance is Teknium, soft hero band, Instrument Serif / Geist / Mono. Article previews inline the live appearance when available. Real first-paint and cache measurements determine whether Neon is retained.
 
 The site keeps the approved Club Med scale sentence, talk, CV and contacts; projects come from `content/projets.md` and appear at `/projets`, behind the French SMB-offer homepage specified in `docs/homepage-script.md` (see `DESIGN.md`). Empty article/search/topic sections and their navigation are omitted until published content exists. Prior sketches, award submissions and their scorecards describe the earlier design, not this candidate. The existing editorial-scout privacy page is intentionally byte-identical.
 
@@ -39,4 +39,4 @@ The site keeps the approved Club Med scale sentence, talk, CV and contacts; proj
 
 The existing public project is `havesomecode-landing` on Vercel, production domain `www.havesomecode.io`; apex remains the Gandi-managed redirect. `vercel.json` builds `dist/` and enables clean article URLs. The Verify workflow performs no publication/deployment. After each successful Vercel production deployment, the IndexNow workflow runs `node scripts/indexnow.mjs`: it checks the public key file `/<key>.txt` (key in `scripts/indexnow.mjs`, written by the build) and POSTs the live sitemap URLs to `https://api.indexnow.org/indexnow` so Bing picks them up. Run it by hand the same way.
 
-The existing review/integration/release chain must accept the exact signed candidate before a release worker uses the preserved deployment commands. Renderer/style vendoring must retain the manifest and exact bytes. This implementation does not deploy or publish drafts.
+After the owner's click, Hermes Comm writes the approved article with `node scripts/article.mjs publish`, commits and pushes `master`. The script validates, pins and builds the snapshot; a failed validation or build restores the original snapshot and manifest. Renderer/style vendoring must retain the manifest and exact bytes.

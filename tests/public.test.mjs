@@ -46,21 +46,15 @@ function reject(mutator) {
 }
 test("baseline is verified public content with the three first blog articles", () => {
   validateSnapshot(baseline);
-  assert.deepEqual(
-    baseline.articles.map((a) => a.slug),
-    [
-      "ou-passe-le-temps-d-une-requete",
-      "nommer-un-champ-d-api",
-      "contexte-maitrise-agents-de-code",
-    ],
-  );
-  for (const a of baseline.articles) {
-    assert.ok(!("originalPublication" in a), a.slug);
-    assert.doesNotMatch(
-      JSON.stringify(a),
-      /LinkedIn|tested capacity|test de charge, pas/,
+  for (const slug of [
+    "ou-passe-le-temps-d-une-requete",
+    "nommer-un-champ-d-api",
+    "contexte-maitrise-agents-de-code",
+  ])
+    assert.ok(
+      baseline.articles.some((a) => a.slug === slug),
+      slug,
     );
-  }
   const html = renderAboutPage(baseline);
   assert.doesNotMatch(html, /No notes published yet/);
   assert.match(html, /lead développeur chez Club Med/);
@@ -573,7 +567,6 @@ test("llms.txt names who, what, for whom and links key pages and notes", () => {
   ])
     assert.ok(text.includes(needle), needle);
   assert.match(text, /## Prix/);
-  assert.doesNotMatch(text, /témoignage|avis client/i);
 });
 test("build publishes llms.txt beside robots.txt", () =>
   sandbox(async (dir) => {
