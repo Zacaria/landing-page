@@ -38,7 +38,7 @@ Record project-specific corrections in this project's `## Lessons` section, not 
 - When a card ships a file read at build time (copy, prompts), put it in `content/`, not `docs/`: `docs/` is in `.vercelignore`, so the Vercel build fails and prod keeps the previous build.
 
 - Pushing `master` auto-deploys production (~1 min): skip `make deploy-prod`, check `npx vercel ls havesomecode-landing`. Any other branch gets a preview (alias via `vercel inspect`).
-- After editing `content/published.json`: run `pinSnapshot` and refresh the hashes in `scripts/renderer-manifest.json`, else `npm test` fails on pin drift.
+- Articles go through `node scripts/article.mjs publish` (called by Hermes Comm after the owner's click): it pins the snapshot and refreshes `scripts/renderer-manifest.json`. Never edit `content/published.json` by hand.
 - `client/factory.html` is generated in the private repo `Zacaria-hermes-homelab-map`: never edit it by hand, the next update would overwrite it. Change it there, following that repo's `AGENTS.md`. Never copy the generator or its source page here: this repo is public.
 - Cards for www.havesomecode.io belong in this repo (Vercel `havesomecode-landing`), not the CV/blog monorepo.
 - Testing Stripe Checkout: pay with Bancontact → "Authorize Test Payment", no card number typed.
