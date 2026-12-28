@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile, access } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
@@ -54,11 +56,33 @@ test("article CLI previews, publishes, updates, detects unchanged and rolls back
         JSON.parse,
       );
     const first = (await snapshot()).articles[0];
+    const originalOthers = (await snapshot()).articles.slice(1);
+    const selected = await snapshot();
+    selected.site.selectedSlugs.push(input.slug);
+    const { pinSnapshot } = await import(pathToFileURL(path.join(dir, "scripts/schema.mjs")));
+    const content = `${JSON.stringify(pinSnapshot(selected), null, 2)}\n`;
+    await writeFile(path.join(dir, "content/published.json"), content);
+    const manifestPath = path.join(dir, "scripts/renderer-manifest.json");
+    const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+    manifest.files["content/published.json"] = createHash("sha256").update(content).digest("hex");
+    await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+    const rejected = run("unpublish", { slug: input.slug, version: "0".repeat(64) });
+    assert.equal(rejected.status, 1);
+    assert.equal((await snapshot()).articles[0].version, first.version);
+    const removed = run("unpublish", { slug: input.slug, version: first.version });
+    assert.equal(removed.status, 0, removed.stderr);
+    assert.equal(JSON.parse(removed.stdout).action, "unpublish");
+    assert.deepEqual((await snapshot()).articles, originalOthers);
+    assert.equal((await snapshot()).site.selectedSlugs.includes(input.slug), false);
+    await assert.rejects(access(path.join(dir, "dist/blog", `${input.slug}.html`)));
+    result = run("publish", input);
+    assert.equal(result.status, 0, result.stderr);
+    const republished = (await snapshot()).articles[0];
     const changed = { ...input, title: "Updated note" };
     result = run("publish", changed);
     assert.equal(result.status, 0, result.stderr);
     assert.equal(JSON.parse(result.stdout).action, "update");
-    assert.equal((await snapshot()).articles[0].publishedAt, first.publishedAt);
+    assert.equal((await snapshot()).articles[0].publishedAt, republished.publishedAt);
     const files = ["content/published.json", "scripts/renderer-manifest.json"];
     const before = await Promise.all(
       files.map((file) => readFile(path.join(dir, file))),

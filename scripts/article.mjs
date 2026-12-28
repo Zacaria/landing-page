@@ -152,14 +152,46 @@ export async function publish(input) {
   }
 }
 
+export async function unpublish(input) {
+  const contentPath = path.join(root, "content/published.json");
+  const manifestPath = path.join(root, "scripts/renderer-manifest.json");
+  const oldContent = await readFile(contentPath);
+  const oldManifest = await readFile(manifestPath);
+  try {
+    if (!input || Object.keys(input).sort().join(",") !== "slug,version" ||
+        typeof input.slug !== "string" || !/^[a-f0-9]{64}$/.test(input.version))
+      throw new Error("Invalid unpublish input");
+    const snapshot = validateSnapshot(JSON.parse(oldContent));
+    const article = snapshot.articles.find((a) => a.slug === input.slug);
+    if (!article || article.version !== input.version)
+      throw new Error("Article missing or changed");
+    snapshot.articles = snapshot.articles.filter((a) => a.slug !== input.slug);
+    snapshot.site.selectedSlugs = snapshot.site.selectedSlugs.filter((s) => s !== input.slug);
+    const content = `${JSON.stringify(validateSnapshot(pinSnapshot(snapshot)), null, 2)}\n`;
+    const manifest = oldManifest.toString().replace(
+      /("content\/published\.json"\s*:\s*")[a-f0-9]{64}("\s*[,}])/,
+      (_, before, after) => `${before}${hash(content)}${after}`,
+    );
+    if (manifest === oldManifest.toString()) throw new Error("Missing snapshot manifest pin");
+    await writeFile(contentPath, content);
+    await writeFile(manifestPath, manifest);
+    await build();
+    return { action: "unpublish", url: `${ORIGIN}/blog/${input.slug}` };
+  } catch (error) {
+    await writeFile(contentPath, oldContent);
+    await writeFile(manifestPath, oldManifest);
+    throw error;
+  }
+}
+
 if (
   process.argv[1] &&
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
   try {
-    const operation = { preview, publish }[process.argv[2]];
+    const operation = { preview, publish, unpublish }[process.argv[2]];
     if (!operation || process.argv.length !== 3)
-      throw new Error("Usage: article.mjs preview|publish");
+      throw new Error("Usage: article.mjs preview|publish|unpublish");
     let input = "";
     for await (const chunk of process.stdin) input += chunk;
     console.log(JSON.stringify(await operation(JSON.parse(input))));

@@ -38,6 +38,8 @@ Vendor these files without editing their bytes and retain a per-file SHA256 mani
 
 `node scripts/article.mjs publish` accepts the same input and returns `action`, `url` and the SHA256 of the built article's `<main>` element. New articles go first; updates preserve the first publication date and position. Identical content is not rewritten. Validation or build failure restores both snapshot and manifest. The CLI uses Node >=22 builtins and needs no node_modules.
 
+`node scripts/article.mjs unpublish` accepts `{slug, version}`, where `version` is the current article's snapshot content digest. Missing or changed articles are refused. It removes only that article and its selection, pins the new snapshot and manifest, and rebuilds; it retains all assets. Validation or build failure restores both files. A successful local build or Git push does not establish that the public URL has disappeared.
+
 ## Build and failure behavior
 
 `make build` reads the canonical public snapshot, validates hashes and structure, renders all pages, verifies each frozen asset's SHA256 and image signature, and stages an allowlisted static tree before replacement. It never copies the snapshot JSON, source modules, tests, fixtures, secrets or private content. Missing/malformed snapshots and failed media verification leave last-known-good output unchanged and fail the command, so deployment must not proceed. Missing provider configuration is irrelevant: the committed public snapshot is sufficient. Notion outage cannot alter the deployed output.
