@@ -7,24 +7,18 @@ Source des décisions : `sites-vitrines/README.md`, section Décisions du 15/12/
 
 - title : `Trouvable et citable par ChatGPT et Claude | HaveSomeCode`
 - description : `Un site que ChatGPT et Claude peuvent lire et citer. 290 €, trois prototypes, tu choisis, en ligne le lendemain.`
-- H1 : `Que ChatGPT et Claude puissent te trouver.`
+- H1 : `Pour que ChatGPT et Claude puissent te trouver.`
 
 ## Hero
 
 Sur-titre : `Référencement pour les IA`
 
-**Que ChatGPT et Claude puissent te trouver.**
+**Pour que ChatGPT et Claude puissent te trouver.**
 
 Aujourd’hui, une partie des gens demandent à ChatGPT ou à Claude qui appeler. Je te fais un site que ces outils peuvent lire et citer, pour un prix dérisoire.
 
 Bouton : `Me demander mon site` (mailto z@havesomecode.io, objet « Un site pour mon activité », corps vide)
 Lien secondaire : `Ce que j'ai déjà construit →` (/projets)
-
-### Variante à choisir par Zacaria : garder son H1
-
-**T'as pas de site.**
-
-Du coup, ChatGPT et Claude ont aucun site à toi à lire. Je t'en fais un qu'ils peuvent lire et citer, pour un prix dérisoire.
 
 Hero d'avant le 29/12/2026 : « T'as pas de site. » / « En 2026, si on cherche quelqu'un qui fait ton travail sur internet, zéro chance qu'on tombe sur toi. Je te résous ça pour un prix dérisoire. »
 

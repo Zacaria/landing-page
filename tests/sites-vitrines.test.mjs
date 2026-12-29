@@ -18,7 +18,7 @@ test("/sites-vitrines is published, in the sitemap, and not linked from the home
     );
     assert.match(
       page,
-      /<h1>Que ChatGPT et Claude puissent te <em>trouver\.<\/em><\/h1>/,
+      /<h1>Pour que ChatGPT et Claude puissent te <em>trouver\.<\/em><\/h1>/,
     );
     for (const text of [
       "290&nbsp;€, une fois",
