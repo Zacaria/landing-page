@@ -343,7 +343,7 @@ Aucun décompte de projets dans le texte public.
 
 - Kanban : retro-arena
 - Logo : retro-arena.webp
-- URL : https://retro-arena.vercel.app/
+- URL : https://arene.havesomecode.io/j/YH4ZigLOZUaq6C4Pj9yapgOY71XbB45t
 - Statut : en test
 - Image : retro-arena.webp
 - Quoi : Un prototype de jeu dans le navigateur, avec un atelier pour dessiner les sorts.
