@@ -11,6 +11,36 @@ import {
 } from "../scripts/projets.mjs";
 
 const source = await readFile("content/projets.md", "utf8");
+test("Les grands voyages follows Les histoires and appears in both outputs", async () => {
+  const sections = parseProjets(source);
+  const projects = pageProjets(sections).flatMap((section) => section.projects);
+  const index = projects.findIndex(
+    (project) => project.title === "Les histoires",
+  );
+  const voyage = projects[index + 1];
+  assert.equal(voyage.title, "Les grands voyages");
+  assert.equal(
+    voyage.url,
+    "https://grands-voyages.chtatar-zacaria.workers.dev/",
+  );
+  assert.ok(voyage.pourquoi);
+  assert.deepEqual(
+    factoryProjets(sections).find((project) => project.id === "grands-voyages"),
+    {
+      id: "grands-voyages",
+      name: "Les grands voyages",
+      site: voyage.url,
+      logo: "/assets/factory-logos/grands-voyages.webp",
+    },
+  );
+  for (const asset of [
+    "client/assets/projets/grands-voyages.webp",
+    "client/assets/factory-logos/grands-voyages.webp",
+  ]) {
+    assert.ok((await readFile(asset)).length > 0);
+  }
+});
+
 test("factory metadata includes both links, a local logo and off-page projects", () => {
   const sections = parseProjets(
     `## A\n### Visible\n- URL : https://example.com\n- Statut : en ligne\n- Image : test.webp\n- Quoi : Un site.\n- Kanban : visible\n- Logo : visible.webp\n- GitHub : Owner/repo\n### Hors page\n- URL : https://github.com/Owner/other\n- Kanban : off-page\n- Page : non\n`,
@@ -127,6 +157,15 @@ test("build writes the public factory list", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "factory-projets-"));
   try {
     await build({ output: path.join(dir, "dist") });
+    const html = await readFile(path.join(dir, "dist/projets.html"), "utf8");
+    assert.match(
+      html,
+      /href="https:\/\/grands-voyages\.chtatar-zacaria\.workers\.dev\/"[^>]*><img src="\/assets\/projets\/grands-voyages\.webp"/,
+    );
+    assert.ok(
+      html.indexOf("<h3>Les histoires</h3>") <
+        html.indexOf("<h3>Les grands voyages</h3>"),
+    );
     assert.deepEqual(
       JSON.parse(
         await readFile(path.join(dir, "dist/factory-projets.json"), "utf8"),
