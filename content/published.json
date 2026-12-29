@@ -1,7 +1,125 @@
 {
   "schemaVersion": 1,
-  "revision": "5efaf36c9e15f2ac7cfa6f24bec7c45d99f9602b5dc26950683dd829beca438f",
+  "revision": "a546424c5ae70d80eaa8673c3c0a1f06625b0549ae83467557fea8c8d3eb1370",
   "articles": [
+    {
+      "slug": "un-batch-ca-va",
+      "title": "Un batch ça va. Plein de batchs ça pue.",
+      "excerpt": "Les batchs s'accumulent, puis la production casse. Ce que j'aime dans les files de messages : pouvoir ralentir, reprendre et comprendre les limites.",
+      "topics": [
+        "Architecture",
+        "Production"
+      ],
+      "seo": {
+        "title": "Un batch ça va. Plein de batchs ça pue.",
+        "description": "Les batchs s'accumulent, puis la production casse. Ce que j'aime dans les files de messages : pouvoir ralentir, reprendre et comprendre les limites."
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Au début, un batch, c'est pratique. Le temps de comprendre le métier, on branche une synchronisation. Puis une deuxième. Puis une autre."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On finit avec une montagne de traitements. Le gars qui les a écrits est parti. Flemme de changer."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Et puis un chouïa plus de trafic, un tout petit batch supplémentaire. Et boom."
+            }
+          ]
+        },
+        {
+          "kind": "heading_2",
+          "spans": [
+            {
+              "text": "Pouvoir ralentir au lieu de tout casser"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Une solution que j'aime bien, c'est de passer progressivement à un système de files, avec un outil comme Kafka. Pas de tout réécrire d'un coup : reprendre les flux qui deviennent difficiles à maîtriser."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Ce qui m'intéresse, c'est de pouvoir réessayer un traitement, attendre qu'un service nous autorise à l'appeler de nouveau, mettre en pause et reprendre."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Une file ne garantit pas tout ça à elle seule. Il faut aussi prévoir la reprise et ce qui se passe lorsqu'un même message est traité plusieurs fois. Mais c'est ce comportement que je cherche : une machine qui peine ne doit pas nous obliger à perdre le travail en cours."
+            }
+          ]
+        },
+        {
+          "kind": "heading_2",
+          "spans": [
+            {
+              "text": "Connaître la limite pour piloter"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Le plus intéressant, c'est de pouvoir aller chercher les limites de l'infrastructure en gardant la maîtrise des conséquences. Si ça ne tient pas, on ralentit. On reprend là où ça a coincé."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "À partir de là, on peut vraiment discuter du projet. Qu'est-ce qu'il faut augmenter pour absorber davantage d'activité ? Où peut-on économiser ? Quelle marge garde-t-on pour les pics ?"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On ne parle plus seulement de faire tourner les traitements. On parle de piloter la machine."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "J'ai payé toute la jauge. J'ai bien l'intention de tout utiliser."
+            }
+          ]
+        }
+      ],
+      "originalPublication": {
+        "publishedAt": "2026-03-25T07:27:21.547Z",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7442472177523814400/"
+      },
+      "schemaVersion": 1,
+      "version": "30f536d517f7690e1614e368608abe64a36aab0e6e526ac4ac67aa60b0cfe12b",
+      "publishedAt": "2026-12-29T02:23:14.029Z"
+    },
     {
       "slug": "pas-remplace-le-code-juste-le-langage",
       "title": "On n'a pas remplacé le code, juste le langage",
