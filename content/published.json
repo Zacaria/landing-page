@@ -1,7 +1,85 @@
 {
   "schemaVersion": 1,
-  "revision": "5fc5850dbd4efea37b381c253acc0666eb7deb778f28dbd0064e4b14ec7e730e",
+  "revision": "1107ea8531f1960b377a2e807364b5892d1585ee3640657adb4d14e4fffb449b",
   "articles": [
+    {
+      "slug": "moins-ecrire-plus-decider",
+      "title": "Moins écrire, plus décider",
+      "excerpt": "Une mauvaise idée bien exécutée par l'IA reste une mauvaise idée. Plus l'exécution s'améliore, plus notre jugement compte.",
+      "topics": [
+        "IA",
+        "Jugement"
+      ],
+      "seo": {
+        "title": "Moins écrire, plus décider",
+        "description": "Une mauvaise idée bien exécutée par l'IA reste une mauvaise idée. Plus l'exécution s'améliore, plus notre jugement compte."
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Le premier changement avec l'IA, ce n'est même pas la vitesse. Enfin si. Au début, c'est surtout ça qu'on regarde."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On voit que ça code vite, déploie, et que c'est plutôt propre. Et on se dit : énorme."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Mais le vrai sujet est ailleurs."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Une mauvaise idée tapée à la main, tu perds du temps. Une mauvaise idée bien exécutée par l'IA, tu peux perdre beaucoup plus. Parce que ça va vite, c'est propre, tu peux croire que c'est juste, alors que c'est juste mieux emballé."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Du coup, notre travail change. Moins taper, plus cadrer. Mieux comprendre ce qu'on veut vraiment, mieux voir quand ça part en vrille. Et surtout, apprendre à trancher."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Perso, c'est ça que j'ai mis du temps à capter. Au début, je voulais surtout que ça fasse à ma place. Alors qu'en fait, plus l'IA exécute bien, plus toi tu dois être bon sur le jugement."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On passe moins de temps à écrire. Et plus de temps à décider."
+            }
+          ]
+        }
+      ],
+      "originalPublication": {
+        "publishedAt": "2026-04-14T06:15:03.923Z",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7449701741530398720/"
+      },
+      "schemaVersion": 1,
+      "version": "7a426b35059699cf0a690eda0b8ff1f3b0b6cc2772564b02aa7afa42faa3b653",
+      "publishedAt": "2026-12-29T02:22:13.451Z"
+    },
     {
       "schemaVersion": 1,
       "slug": "ou-passe-le-temps-d-une-requete",
