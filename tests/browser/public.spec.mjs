@@ -21,7 +21,21 @@ for (const width of [1440, 768, 390, 320]) {
       page
         .getByRole("navigation", { name: "Navigation principale" })
         .getByRole("link"),
-    ).toHaveCount(6);
+    ).toHaveCount(7);
+    await expect(
+      page.getByRole("link", { name: "[ FACTORY ]" }),
+    ).toHaveAttribute("href", "/factory");
+    if (width === 390)
+      expect(
+        await page.evaluate(
+          () =>
+            new Set(
+              [...document.querySelectorAll("nav a")].map(
+                (a) => a.getBoundingClientRect().top,
+              ),
+            ).size,
+        ),
+      ).toBe(2);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

@@ -121,6 +121,19 @@ test("optional fields round-trip with mixed cards and slot boundaries", async ()
   }
 });
 
+test("30-day figures round-trip at their bounds", async () => {
+  const env = makeEnv();
+  for (const kpi30 of [
+    { deliveries: 1112, without_owner_pct: 92.1, parallelism: 3.87 },
+    { deliveries: 0, without_owner_pct: 0, parallelism: 0 },
+    { deliveries: 100000, without_owner_pct: 100, parallelism: 64 },
+  ]) {
+    const input = { v: 1, snapshots: [{ ...state().snapshots[0], kpi30 }] };
+    assert.equal((await handle(post(input), env, NOW)).status, 200);
+    assert.deepEqual(await (await get(env)).json(), input);
+  }
+});
+
 test("invalid states never overwrite the prior value", async (t) => {
   const env = makeEnv();
   await handle(post(state()), env, NOW);
@@ -174,6 +187,33 @@ test("invalid states never overwrite the prior value", async (t) => {
       [-1, 65, 1.5, "12", null].map((slots) => [
         `invalid slots: ${JSON.stringify(slots)}`,
         { v: 1, snapshots: [{ t: T, cards: [], done: [], slots }] },
+      ]),
+    ),
+    ...Object.fromEntries(
+      [
+        null,
+        [],
+        {},
+        { deliveries: 1, without_owner_pct: 1 },
+        ...[
+          { cost: 1 },
+          { deliveries: -1 },
+          { deliveries: 1.5 },
+          { deliveries: 100001 },
+          { without_owner_pct: 100.1 },
+          { without_owner_pct: null },
+          { parallelism: "3" },
+          { parallelism: -0.1 },
+          { parallelism: 64.1 },
+        ].map((change) => ({
+          deliveries: 1,
+          without_owner_pct: 1,
+          parallelism: 1,
+          ...change,
+        })),
+      ].map((kpi30) => [
+        `invalid kpi30: ${JSON.stringify(kpi30)}`,
+        { v: 1, snapshots: [{ t: T, cards: [], done: [], kpi30 }] },
       ]),
     ),
     "card __proto__ extra": `{"v":1,"snapshots":[{"t":${T},"cards":[{"id":"${ID}","room":"work","__proto__":{}}],"done":[]}]}`,

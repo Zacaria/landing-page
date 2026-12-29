@@ -3,7 +3,7 @@
   "files": {
     "scripts/render.mjs": "c7f0f798cc2a09919886dae85aefde6d01d8ed0d203cecdba7b561af16556555",
     "scripts/schema.mjs": "7ee55b78945dfdab9e0a8a38c93ba5effd5277ccb3dead489eabfea04143633a",
-    "client/assets/styles.css": "f25e71f395f68867332d6e138c594320f27ffddc11f4656a52ee13d3f0fdda58",
+    "client/assets/styles.css": "4a2801738ec9c7e4e1438ea35675f07fc348d73382f3e0c184b0ae3138cd6148",
     "client/assets/design-tokens.json": "7997e6d8b09646b6586ec54ec415a88b3f3538d9e972b6f110d5102af6faf977",
     "client/assets/theme-init.js": "a4186cc897008e9707d19962aa5531b63dad13dab4cf4362414ae1f6266d2916",
     "client/assets/site.js": "a0ed5fac9e66794a7b2b56bf8358792aecbe437ddee9dca9aaf35e026ad8f625",
@@ -15,7 +15,7 @@
     "licenses/geist-mono-OFL.txt": "17a3dc24a665b5fc448aa6997ced191fafd7424244d2e85608c4026e86324d53",
     "licenses/geist-OFL.txt": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
     "licenses/instrument-serif-OFL.txt": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521",
-    "content/published.json": "0644dc09c9b5ca65c6d85b12ec58e2d8f4c238f6c343c7d19c14942aadf0c60b",
+    "content/published.json": "aa52ab602f4bc112bb10b5d769d5a139069097b231bfbdb2aeb347d54b82acc8",
     "scripts/appearance.mjs": "0989933e349843f5f092302b55c1f8f5b274de80a1f5fc39bae51613d0abf82a",
     "appearance/catalogue.json": "8b32f175931264a4c7377e1fc61b148c3a51dceea88daf28c0878537f2aabcb9",
     "client/appearance-fallback.css": "dc185a1d648e4d3fa02192cda2879a18b12d8e6283ca19106a73483bd3cd4ce5",

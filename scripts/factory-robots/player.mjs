@@ -42,10 +42,13 @@ const STYLE = `
 :host{--factory-ink:#edf1f8;--factory-muted:#a3aec2;--factory-bg:#0b1019;--factory-line:#222c3e;--factory-line-strong:#4a5873;--factory-accent:#ff9d5c;--factory-ok:#3ddc97;--factory-green:#3ddc97;--factory-blue:#5b9dff;--factory-purple:#b38cff;--factory-yellow:#f2c84b;--factory-mono:"Overpass Mono",ui-monospace,monospace;--factory-font:"Overpass",ui-sans-serif,system-ui,sans-serif;--factory-radius-chip:4px;--factory-radius-control:14px;color-scheme:dark;display:block;color:var(--factory-ink)}
 *{box-sizing:border-box;min-width:0}
 .house{margin:0;border:1px solid var(--factory-line);border-radius:14px}
-.bar{display:flex;align-items:center;min-height:54px;margin:0 0 12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;margin:0 0 12px}
 .status{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 .status i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--factory-muted)}
 .status.live i{background:var(--factory-ok)}.status.stale i{background:var(--factory-accent)}
+.kpi{flex:none;margin:0;white-space:nowrap;font-size:14px;color:var(--factory-muted);font-variant-numeric:tabular-nums}
+.kpi b{margin-right:6px;color:var(--factory-ink)}
+@media(max-width:700px){.kpi span{display:none}}
 `;
 
 const sameDay = (a, b) => a.toDateString() === b.toDateString();
@@ -255,6 +258,21 @@ function statusOf(feed, snapshot, now) {
   ];
 }
 
+const figure = (value, digits = 0) =>
+  value.toLocaleString("fr-FR", { maximumFractionDigits: digits });
+const kpiLine = (kpi) =>
+  h(
+    "p",
+    { className: "kpi" },
+    h("b", null, "30 j"),
+    ` ${figure(kpi.deliveries)} livrées`,
+    h(
+      "span",
+      null,
+      `${DOT}${figure(kpi.without_owner_pct)} % sans moi${DOT}${figure(kpi.parallelism, 1)} en parallèle`,
+    ),
+  );
+
 function Player() {
   const feed = useFeed();
   const { snapshot } = feed;
@@ -287,6 +305,7 @@ function Player() {
       "div",
       { className: "bar" },
       h("p", { className: `status ${tone}` }, h("i"), label),
+      snapshot?.kpi30 && kpiLine(snapshot.kpi30),
     ),
     h(
       "div",

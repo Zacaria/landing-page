@@ -519,6 +519,9 @@ main > section > h2 {
   }
 }
 @media (max-width: 600px) {
+  nav {
+    column-gap: 10px;
+  }
   .intro {
     font-size: 17px;
     margin: 0 0 24px;

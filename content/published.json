@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "72cc5888cf89c08f7e22d36004019ff92837fbfa53ffcd1cba3a60d7e0ae04e5",
+  "revision": "3cdec1cd8befef30088a1db156842ba2f4015d9453c785ff6096389a973eb274",
   "articles": [
     {
       "slug": "piedestal-de-cli",
@@ -703,22 +703,28 @@
       "order": 3
     },
     {
+      "label": "Factory",
+      "href": "/factory",
+      "visible": true,
+      "order": 4
+    },
+    {
       "label": "À propos",
       "href": "/a-propos",
       "visible": true,
-      "order": 4
+      "order": 5
     },
     {
       "label": "Blog",
       "href": "/blog",
       "visible": true,
-      "order": 5
+      "order": 6
     },
     {
       "label": "Contact",
       "href": "/#contact",
       "visible": true,
-      "order": 6
+      "order": 7
     }
   ]
 }

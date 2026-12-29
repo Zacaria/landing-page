@@ -145,6 +145,48 @@ test("says when there is nothing to show or nothing new", async ({ page }) => {
   await expect(status).toHaveText("Dernières nouvelles à 14:31");
 });
 
+for (const [width, text] of [
+  [1280, "30 j 1 112 livrées · 92 % sans moi · 3,9 en parallèle"],
+  [390, "30 j 1 112 livrées"],
+])
+  test(`30-day figures sit on the status line at ${width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    const state = { snapshots: [LATEST] };
+    await open(page, state);
+    const bar = page.locator(".bar");
+    const kpi = page.locator(".kpi");
+    await expect(page.locator(".status")).toHaveText("En direct · 14:31");
+    await expect(kpi).toHaveCount(0);
+    const { height } = await bar.boundingBox();
+    state.snapshots = [
+      {
+        ...NEXT,
+        kpi30: { deliveries: 1112, without_owner_pct: 92.1, parallelism: 3.87 },
+      },
+    ];
+    await page.clock.fastForward(30_000);
+    await expect(kpi).toHaveText(text, { useInnerText: true });
+    const line = await bar.boundingBox();
+    const box = await kpi.boundingBox();
+    expect(line.height).toBe(height);
+    expect(box.height).toBeLessThan(30);
+    expect(box.x + box.width).toBeCloseTo(line.x + line.width, 0);
+    // The longest status still fits beside the figures.
+    state.fail = true;
+    await page.clock.fastForward(86_400_000);
+    await expect(page.locator(".status")).toHaveText(/^Dernières nouvelles/);
+    expect((await bar.boundingBox()).height).toBe(height);
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      ),
+    ).toBe(0);
+  });
+
 for (const width of [1280, 390])
   test(`Queue shows public counts and protects privacy at ${width} px`, async ({
     page,

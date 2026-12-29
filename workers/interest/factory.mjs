@@ -15,9 +15,23 @@ const exactKeys = (value, keys, optional = []) =>
   keys.every((key) => Object.hasOwn(value, key));
 const integerInRange = (value, max) =>
   Number.isInteger(value) && value >= 0 && value <= max;
+const numberInRange = (value, max) =>
+  Number.isFinite(value) && value >= 0 && value <= max;
 const validId = (id) => typeof id === "string" && ID.test(id);
 const invalid = () =>
   Response.json({ ok: false, error: "invalid_state" }, { status: 400 });
+
+function rebuildKpi30(kpi) {
+  if (
+    !exactKeys(kpi, ["deliveries", "without_owner_pct", "parallelism"]) ||
+    !integerInRange(kpi.deliveries, 100_000) ||
+    !numberInRange(kpi.without_owner_pct, 100) ||
+    !numberInRange(kpi.parallelism, 64)
+  )
+    throw new Error("invalid");
+  const { deliveries, without_owner_pct, parallelism } = kpi;
+  return { deliveries, without_owner_pct, parallelism };
+}
 
 function rebuild(input, now) {
   if (
@@ -30,7 +44,7 @@ function rebuild(input, now) {
   const snapshots = [];
   for (const snapshot of input.snapshots) {
     if (
-      !exactKeys(snapshot, ["t", "cards", "done"], ["slots"]) ||
+      !exactKeys(snapshot, ["t", "cards", "done"], ["slots", "kpi30"]) ||
       (Object.hasOwn(snapshot, "slots") &&
         !integerInRange(snapshot.slots, 64)) ||
       !Number.isSafeInteger(snapshot.t) ||
@@ -76,6 +90,8 @@ function rebuild(input, now) {
     });
     const rebuilt = { t: snapshot.t, cards, done };
     if (Object.hasOwn(snapshot, "slots")) rebuilt.slots = snapshot.slots;
+    if (Object.hasOwn(snapshot, "kpi30"))
+      rebuilt.kpi30 = rebuildKpi30(snapshot.kpi30);
     snapshots.push(rebuilt);
   }
   return { v: 1, snapshots };
