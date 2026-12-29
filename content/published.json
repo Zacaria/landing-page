@@ -1,7 +1,69 @@
 {
   "schemaVersion": 1,
-  "revision": "4d43421b2a9c2b7759bcd3c9c73f4257e432281263cd7b42abfccc991220f38c",
+  "revision": "5efaf36c9e15f2ac7cfa6f24bec7c45d99f9602b5dc26950683dd829beca438f",
   "articles": [
+    {
+      "slug": "pas-remplace-le-code-juste-le-langage",
+      "title": "On n'a pas remplacé le code, juste le langage",
+      "excerpt": "Un prompt écrit en direct disparaît en scrollant. Dans un fichier, on peut le retravailler, le rejouer et voir ce qui tient.",
+      "topics": [
+        "IA",
+        "Pratique"
+      ],
+      "seo": {
+        "title": "On n'a pas remplacé le code, juste le langage",
+        "description": "Un prompt écrit en direct disparaît en scrollant. Dans un fichier, on peut le retravailler, le rejouer et voir ce qui tient."
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Quand je me vois prompter en direct, j'ai un peu le sentiment d'écrire du code jetable. Ça marche, puis ça disparaît en scrollant."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Alors je sors le prompt du chat. Je le retravaille dans un fichier, à froid. Et je le réexécute à chaque fois depuis zéro."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Le premier gain, c'est un contexte neuf. Le deuxième, c'est la maîtrise des mots. Le troisième, c'est l'apprentissage du modèle, parce qu'on voit ce qui tient et ce qui casse."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Et là, je réalise un truc assez drôle. On revient à « l'ancien monde ». Du texte dans un fichier, interprété par un logiciel. Sauf que cette fois, le logiciel, c'est un modèle."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Au final, on n'a pas remplacé le code, juste le langage."
+            }
+          ]
+        }
+      ],
+      "originalPublication": {
+        "publishedAt": "2026-03-03T07:08:21.739Z",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7434494863779205120/"
+      },
+      "schemaVersion": 1,
+      "version": "5d12d0d779bfd779c24a6d32bef25976c35a32e90561780044d1680cc7ed5186",
+      "publishedAt": "2026-12-29T02:22:48.432Z"
+    },
     {
       "slug": "langage-naturel-et-ambiguites",
       "title": "Le langage naturel transporte aussi nos ambiguïtés",
