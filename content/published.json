@@ -1,7 +1,421 @@
 {
   "schemaVersion": 1,
-  "revision": "5fc5850dbd4efea37b381c253acc0666eb7deb778f28dbd0064e4b14ec7e730e",
+  "revision": "72cc5888cf89c08f7e22d36004019ff92837fbfa53ffcd1cba3a60d7e0ae04e5",
   "articles": [
+    {
+      "slug": "piedestal-de-cli",
+      "title": "Je descends de mon piédestal de CLI",
+      "excerpt": "Je pensais que l'application Codex était surtout pour les non-développeurs. L'essayer m'a fait changer d'avis.",
+      "topics": [
+        "Outils",
+        "Pratique"
+      ],
+      "seo": {
+        "title": "Je descends de mon piédestal de CLI",
+        "description": "Je pensais que l'application Codex était surtout pour les non-développeurs. L'essayer m'a fait changer d'avis."
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Depuis le piédestal de ma CLI, je me disais que l'application Codex serait intéressante pour des non-devs."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "J'ai essayé par curiosité. Eh ben ciao CLI."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "La vision en un coup d'œil, les git diff faciles, les petites pastilles de notification."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "C'est le feu."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Et je descends de mon piédestal."
+            }
+          ]
+        }
+      ],
+      "originalPublication": {
+        "publishedAt": "2026-04-09T06:08:22.442Z",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7447888118248214528/"
+      },
+      "schemaVersion": 1,
+      "version": "f315a814bb67b9da3c04ca705b660d3a0bc682a5fec55217ac8a17b5d921b66f",
+      "publishedAt": "2026-12-29T02:23:26.954Z"
+    },
+    {
+      "slug": "un-batch-ca-va",
+      "title": "Un batch ça va. Plein de batchs ça pue.",
+      "excerpt": "Les batchs s'accumulent, puis la production casse. Ce que j'aime dans les files de messages : pouvoir ralentir, reprendre et comprendre les limites.",
+      "topics": [
+        "Architecture",
+        "Production"
+      ],
+      "seo": {
+        "title": "Un batch ça va. Plein de batchs ça pue.",
+        "description": "Les batchs s'accumulent, puis la production casse. Ce que j'aime dans les files de messages : pouvoir ralentir, reprendre et comprendre les limites."
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Au début, un batch, c'est pratique. Le temps de comprendre le métier, on branche une synchronisation. Puis une deuxième. Puis une autre."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On finit avec une montagne de traitements. Le gars qui les a écrits est parti. Flemme de changer."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Et puis un chouïa plus de trafic, un tout petit batch supplémentaire. Et boom."
+            }
+          ]
+        },
+        {
+          "kind": "heading_2",
+          "spans": [
+            {
+              "text": "Pouvoir ralentir au lieu de tout casser"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Une solution que j'aime bien, c'est de passer progressivement à un système de files, avec un outil comme Kafka. Pas de tout réécrire d'un coup : reprendre les flux qui deviennent difficiles à maîtriser."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Ce qui m'intéresse, c'est de pouvoir réessayer un traitement, attendre qu'un service nous autorise à l'appeler de nouveau, mettre en pause et reprendre."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Une file ne garantit pas tout ça à elle seule. Il faut aussi prévoir la reprise et ce qui se passe lorsqu'un même message est traité plusieurs fois. Mais c'est ce comportement que je cherche : une machine qui peine ne doit pas nous obliger à perdre le travail en cours."
+            }
+          ]
+        },
+        {
+          "kind": "heading_2",
+          "spans": [
+            {
+              "text": "Connaître la limite pour piloter"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Le plus intéressant, c'est de pouvoir aller chercher les limites de l'infrastructure en gardant la maîtrise des conséquences. Si ça ne tient pas, on ralentit. On reprend là où ça a coincé."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "À partir de là, on peut vraiment discuter du projet. Qu'est-ce qu'il faut augmenter pour absorber davantage d'activité ? Où peut-on économiser ? Quelle marge garde-t-on pour les pics ?"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On ne parle plus seulement de faire tourner les traitements. On parle de piloter la machine."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "J'ai payé toute la jauge. J'ai bien l'intention de tout utiliser."
+            }
+          ]
+        }
+      ],
+      "originalPublication": {
+        "publishedAt": "2026-03-25T07:27:21.547Z",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7442472177523814400/"
+      },
+      "schemaVersion": 1,
+      "version": "30f536d517f7690e1614e368608abe64a36aab0e6e526ac4ac67aa60b0cfe12b",
+      "publishedAt": "2026-12-29T02:23:14.029Z"
+    },
+    {
+      "slug": "pas-remplace-le-code-juste-le-langage",
+      "title": "On n'a pas remplacé le code, juste le langage",
+      "excerpt": "Un prompt écrit en direct disparaît en scrollant. Dans un fichier, on peut le retravailler, le rejouer et voir ce qui tient.",
+      "topics": [
+        "IA",
+        "Pratique"
+      ],
+      "seo": {
+        "title": "On n'a pas remplacé le code, juste le langage",
+        "description": "Un prompt écrit en direct disparaît en scrollant. Dans un fichier, on peut le retravailler, le rejouer et voir ce qui tient."
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Quand je me vois prompter en direct, j'ai un peu le sentiment d'écrire du code jetable. Ça marche, puis ça disparaît en scrollant."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Alors je sors le prompt du chat. Je le retravaille dans un fichier, à froid. Et je le réexécute à chaque fois depuis zéro."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Le premier gain, c'est un contexte neuf. Le deuxième, c'est la maîtrise des mots. Le troisième, c'est l'apprentissage du modèle, parce qu'on voit ce qui tient et ce qui casse."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Et là, je réalise un truc assez drôle. On revient à « l'ancien monde ». Du texte dans un fichier, interprété par un logiciel. Sauf que cette fois, le logiciel, c'est un modèle."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Au final, on n'a pas remplacé le code, juste le langage."
+            }
+          ]
+        }
+      ],
+      "originalPublication": {
+        "publishedAt": "2026-03-03T07:08:21.739Z",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7434494863779205120/"
+      },
+      "schemaVersion": 1,
+      "version": "5d12d0d779bfd779c24a6d32bef25976c35a32e90561780044d1680cc7ed5186",
+      "publishedAt": "2026-12-29T02:22:48.432Z"
+    },
+    {
+      "slug": "langage-naturel-et-ambiguites",
+      "title": "Le langage naturel transporte aussi nos ambiguïtés",
+      "excerpt": "Partager un prompt ne suffit pas à transmettre l'intention. Les nuances techniques restent à comprendre, à reformuler et à préserver.",
+      "topics": [
+        "IA",
+        "Transmission"
+      ],
+      "seo": {
+        "title": "Le langage naturel transporte aussi nos ambiguïtés",
+        "description": "Partager un prompt ne suffit pas à transmettre l'intention. Les nuances techniques restent à comprendre, à reformuler et à préserver."
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On a remplacé le code normé et documenté par notre langage naturel. Sur le papier, c'est plus simple. Moins de friction, plus de vitesse."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Mais dans un sens, c'est même pire. Ce langage est difficile à uniformiser entre deux personnes."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Parce que le langage transporte tout : l'intention, les nuances, les sous-entendus. Nos biais de formulation. Notre tolérance à l'ambiguïté."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Et tout ça, nous le transmettons à l'IA sans même nous en rendre compte. Deux personnes peuvent dire la même chose et obtenir deux comportements différents."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Et maintenant, une question me bloque. Comment transmettons-nous la technique ?"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Avant, c'était simple. RTFM. Il y avait une source de vérité."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Maintenant, on peut partager des prompts prêts à l'emploi. Mais celui qui les utilise ne voit pas forcément les nuances. Et il ne sait pas toujours les adapter sans les casser."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On peut expliquer l'intention. Mais rien ne garantit que le récepteur saura la reformuler avec le même niveau d'exigence. Et il finit par dire que ça ne marche pas, alors que ce qui ne passe pas, ce sont les nuances."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Est-ce qu'on n'est pas arrivés à des exigences techniques devenues trop subtiles pour tenir dans du langage naturel ?"
+            }
+          ]
+        }
+      ],
+      "originalPublication": {
+        "publishedAt": "2026-03-04T07:27:22.314Z",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7434862035550547968/"
+      },
+      "schemaVersion": 1,
+      "version": "f83632dfccd8cd901c455e1417400a3cbd20e10e0fa0652a506dea0a50b38ba0",
+      "publishedAt": "2026-12-29T02:22:34.263Z"
+    },
+    {
+      "slug": "moins-ecrire-plus-decider",
+      "title": "Moins écrire, plus décider",
+      "excerpt": "Une mauvaise idée bien exécutée par l'IA reste une mauvaise idée. Plus l'exécution s'améliore, plus notre jugement compte.",
+      "topics": [
+        "IA",
+        "Jugement"
+      ],
+      "seo": {
+        "title": "Moins écrire, plus décider",
+        "description": "Une mauvaise idée bien exécutée par l'IA reste une mauvaise idée. Plus l'exécution s'améliore, plus notre jugement compte."
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Le premier changement avec l'IA, ce n'est même pas la vitesse. Enfin si. Au début, c'est surtout ça qu'on regarde."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On voit que ça code vite, déploie, et que c'est plutôt propre. Et on se dit : énorme."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Mais le vrai sujet est ailleurs."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Une mauvaise idée tapée à la main, tu perds du temps. Une mauvaise idée bien exécutée par l'IA, tu peux perdre beaucoup plus. Parce que ça va vite, c'est propre, tu peux croire que c'est juste, alors que c'est juste mieux emballé."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Du coup, notre travail change. Moins taper, plus cadrer. Mieux comprendre ce qu'on veut vraiment, mieux voir quand ça part en vrille. Et surtout, apprendre à trancher."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Perso, c'est ça que j'ai mis du temps à capter. Au début, je voulais surtout que ça fasse à ma place. Alors qu'en fait, plus l'IA exécute bien, plus toi tu dois être bon sur le jugement."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On passe moins de temps à écrire. Et plus de temps à décider."
+            }
+          ]
+        }
+      ],
+      "originalPublication": {
+        "publishedAt": "2026-04-14T06:15:03.923Z",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7449701741530398720/"
+      },
+      "schemaVersion": 1,
+      "version": "7a426b35059699cf0a690eda0b8ff1f3b0b6cc2772564b02aa7afa42faa3b653",
+      "publishedAt": "2026-12-29T02:22:13.451Z"
+    },
     {
       "schemaVersion": 1,
       "slug": "ou-passe-le-temps-d-une-requete",

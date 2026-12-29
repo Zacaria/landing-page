@@ -65,6 +65,18 @@ Aucun décompte de projets dans le texte public.
 - Quoi : Les histoires des prophètes de l'islam, à lire en chapitres courts et illustrés, avec une frise pour les situer entre eux. Gratuit et sans compte.
 - Pourquoi : Parfois je me pose une question sur les prophètes et j'aurais aimé avoir une timeline, les faits marquants et de la doc sur le sujet.
 
+### Les grands voyages
+
+- Kanban : grands-voyages
+- Logo : grands-voyages.webp
+- URL : https://grands-voyages.chtatar-zacaria.workers.dev/
+- Statut : en test
+- Image : grands-voyages.webp
+- Quoi : Des récits de grands voyages à lire en chapitres illustrés, d'Ibn Battuta à Zheng He.
+- Pourquoi : J'ai voulu réunir ces récits dans une application à part, où en ajouter d'autres.
+
+<!-- Décision de Zacaria du 25 décembre 2026 : un recueil séparé auquel ajouter des récits, voir README.md du dépôt grands-voyages. -->
+
 ### Shooda
 
 - Kanban : shooda
