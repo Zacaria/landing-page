@@ -342,7 +342,7 @@ Aucun décompte de projets dans le texte public.
 ### Retro Arena
 
 - Kanban : retro-arena
-- Logo : retro-arena.webp
+- Logo : retro-arena-combat.webp
 - URL : https://arene.havesomecode.io/j/YH4ZigLOZUaq6C4Pj9yapgOY71XbB45t
 - Statut : en test
 - Image : retro-arena.webp
