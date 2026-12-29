@@ -1,7 +1,101 @@
 {
   "schemaVersion": 1,
-  "revision": "1107ea8531f1960b377a2e807364b5892d1585ee3640657adb4d14e4fffb449b",
+  "revision": "4d43421b2a9c2b7759bcd3c9c73f4257e432281263cd7b42abfccc991220f38c",
   "articles": [
+    {
+      "slug": "langage-naturel-et-ambiguites",
+      "title": "Le langage naturel transporte aussi nos ambiguïtés",
+      "excerpt": "Partager un prompt ne suffit pas à transmettre l'intention. Les nuances techniques restent à comprendre, à reformuler et à préserver.",
+      "topics": [
+        "IA",
+        "Transmission"
+      ],
+      "seo": {
+        "title": "Le langage naturel transporte aussi nos ambiguïtés",
+        "description": "Partager un prompt ne suffit pas à transmettre l'intention. Les nuances techniques restent à comprendre, à reformuler et à préserver."
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On a remplacé le code normé et documenté par notre langage naturel. Sur le papier, c'est plus simple. Moins de friction, plus de vitesse."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Mais dans un sens, c'est même pire. Ce langage est difficile à uniformiser entre deux personnes."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Parce que le langage transporte tout : l'intention, les nuances, les sous-entendus. Nos biais de formulation. Notre tolérance à l'ambiguïté."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Et tout ça, nous le transmettons à l'IA sans même nous en rendre compte. Deux personnes peuvent dire la même chose et obtenir deux comportements différents."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Et maintenant, une question me bloque. Comment transmettons-nous la technique ?"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Avant, c'était simple. RTFM. Il y avait une source de vérité."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Maintenant, on peut partager des prompts prêts à l'emploi. Mais celui qui les utilise ne voit pas forcément les nuances. Et il ne sait pas toujours les adapter sans les casser."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "On peut expliquer l'intention. Mais rien ne garantit que le récepteur saura la reformuler avec le même niveau d'exigence. Et il finit par dire que ça ne marche pas, alors que ce qui ne passe pas, ce sont les nuances."
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "text": "Est-ce qu'on n'est pas arrivés à des exigences techniques devenues trop subtiles pour tenir dans du langage naturel ?"
+            }
+          ]
+        }
+      ],
+      "originalPublication": {
+        "publishedAt": "2026-03-04T07:27:22.314Z",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7434862035550547968/"
+      },
+      "schemaVersion": 1,
+      "version": "f83632dfccd8cd901c455e1417400a3cbd20e10e0fa0652a506dea0a50b38ba0",
+      "publishedAt": "2026-12-29T02:22:34.263Z"
+    },
     {
       "slug": "moins-ecrire-plus-decider",
       "title": "Moins écrire, plus décider",
