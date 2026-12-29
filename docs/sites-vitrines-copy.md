@@ -5,18 +5,36 @@ Source des décisions : `sites-vitrines/README.md`, section Décisions du 15/12/
 
 ## Méta
 
-- title : `Un site pour ton activité | HaveSomeCode`
-- description : `Pas de site ? Je t'en fais un pour 290 €. Trois prototypes, tu choisis, en ligne le lendemain.`
-- H1 : `T'as pas de site.`
+- title : `Trouvable et citable par ChatGPT et Claude | HaveSomeCode`
+- description : `Un site que ChatGPT et Claude peuvent lire et citer. 290 €, trois prototypes, tu choisis, en ligne le lendemain.`
+- H1 : `Que ChatGPT et Claude puissent te trouver.`
 
 ## Hero
 
-**T'as pas de site.**
+Sur-titre : `Référencement pour les IA`
 
-En 2026, si on cherche quelqu'un qui fait ton travail sur internet, zéro chance qu'on tombe sur toi. Je te résous ça pour un prix dérisoire.
+**Que ChatGPT et Claude puissent te trouver.**
+
+Aujourd’hui, une partie des gens demandent à ChatGPT ou à Claude qui appeler. Je te fais un site que ces outils peuvent lire et citer, pour un prix dérisoire.
 
 Bouton : `Me demander mon site` (mailto z@havesomecode.io, objet « Un site pour mon activité », corps vide)
 Lien secondaire : `Ce que j'ai déjà construit →` (/projets)
+
+### Variante à choisir par Zacaria : garder son H1
+
+**T'as pas de site.**
+
+Du coup, ChatGPT et Claude ont aucun site à toi à lire. Je t'en fais un qu'ils peuvent lire et citer, pour un prix dérisoire.
+
+Hero d'avant le 29/12/2026 : « T'as pas de site. » / « En 2026, si on cherche quelqu'un qui fait ton travail sur internet, zéro chance qu'on tombe sur toi. Je te résous ça pour un prix dérisoire. »
+
+## Le référencement pour les IA
+
+Titre : `Le site, c'est le moyen`
+
+Avant, on tapait « plombier » dans Google. Maintenant une partie des gens posent la question à ChatGPT ou à Claude, et l'IA répond avec ce qu'elle trouve sur le web.
+
+Ton site, c'est le moyen de lui donner des infos claires : ce que tu fais, où, et comment te joindre. La réponse, c'est elle qui la choisit, donc personne peut te promettre que tu seras dedans.
 
 ## Comment ça se passe
 
@@ -41,10 +59,10 @@ Titre : `290 €, une fois`
 Les 10 premiers : 190 €.
 
 Pour ce prix :
-- ton site ;
+- ton site, que ChatGPT et Claude peuvent lire ;
 - ton nom de domaine, la première année ;
 - un formulaire de contact et un bouton d'appel ;
-- ta fiche Google Business ;
+- ta fiche Google Business, avec les mêmes infos que ton site ;
 - un espace pour voir les visites.
 
 ## Ensuite
@@ -69,6 +87,7 @@ Ligne : `Voir ce que j'ai déjà construit →` (/projets)
 ## Notes pour la mise en page (hors page)
 
 - Le schéma animé du process suit les trois temps ci-dessus ; une section par idée.
+- Jamais d'apparition, de rang, de délai de référencement ou de résultat promis (`docs/discours-commercial.md` du dépôt sites-vitrines).
 - Aucun chiffre de résultat, aucun « sans engagement », aucune garantie ajoutée.
 - Non repris faute d'avoir été décidés par Zacaria : abonnement annuel à 90 €, pack de 3 fonctions à 120 € (choix de l'agent dans le README, modifiables). À ajouter seulement s'il les valide.
 - « Une petite modification par mois » et « admin des visites » viennent des décisions 1 et 2 ; aucune durée de délai n'est promise autre que « en ligne le lendemain ».

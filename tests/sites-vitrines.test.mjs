@@ -4,6 +4,7 @@ import { readFile, mkdtemp, rm } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import { build } from "../scripts/build.mjs";
+import { sitesVitrines } from "../scripts/sites-vitrines.mjs";
 
 test("/sites-vitrines is published, in the sitemap, and not linked from the homepage or navigation", async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "sites-vitrines-"));
@@ -13,9 +14,12 @@ test("/sites-vitrines is published, in the sitemap, and not linked from the home
     const page = await read("sites-vitrines.html");
     assert.match(
       page,
-      /<title>Un site pour ton activité \| HaveSomeCode<\/title>/,
+      /<title>Trouvable et citable par ChatGPT et Claude \| HaveSomeCode<\/title>/,
     );
-    assert.match(page, /<h1>T’as pas de <em>site\.<\/em><\/h1>/);
+    assert.match(
+      page,
+      /<h1>Que ChatGPT et Claude puissent te <em>trouver\.<\/em><\/h1>/,
+    );
     for (const text of [
       "290&nbsp;€, une fois",
       "Les 10 premiers : <b>190&nbsp;€</b>",
@@ -40,6 +44,13 @@ test("/sites-vitrines is published, in the sitemap, and not linked from the home
         "<loc>https://www.havesomecode.io/sites-vitrines</loc>",
       ),
     );
+    const llms = await read("llms.txt");
+    const { path: url, price, launch, monthly } = sitesVitrines;
+    for (const needle of [
+      `https://www.havesomecode.io${url}`,
+      `${price} € une fois (${launch} € pour les 10 premiers), puis ${monthly} € par mois`,
+    ])
+      assert.ok(llms.includes(needle), needle);
     for (const file of ["index.html", "offres.html", "projets.html"])
       assert.ok(!(await read(file)).includes("/sites-vitrines"), file);
   } finally {

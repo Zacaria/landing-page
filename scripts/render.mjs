@@ -334,6 +334,10 @@ ${launchDeal} ${conditions}
 - [Modèles gratuits](${ORIGIN}/modeles): trois tableurs pour Excel et Google Sheets (grille de prix, suivi des devis, échéances).
 - [À propos](${ORIGIN}/a-propos): qui est Zacaria Chtatar.
 ${articles.length ? `- [Blog](${ORIGIN}/blog): notes sur les API, l'observabilité et les agents de code.\n` : ""}
+## Sites vitrines
+
+- [Être trouvable et citable par ChatGPT et Claude](${ORIGIN}/sites-vitrines): Zacaria fait, pour les entreprises et les indépendants, un site que ChatGPT et Claude peuvent lire et citer. Trois prototypes au choix, 290 € une fois (190 € pour les 10 premiers), puis 9 € par mois. Personne ne contrôle les réponses d'une IA : aucune apparition n'est promise.
+
 ## Projets
 
 - [Tous les projets](${ORIGIN}/projets)
