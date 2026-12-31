@@ -8,6 +8,11 @@
       "source": "/about",
       "destination": "/a-propos",
       "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/projets",
+      "permanent": true
     }
   ],
   "headers": [

@@ -21,6 +21,15 @@ Aucun décompte de projets dans le texte public.
 
 ## Produits
 
+### Yes-or-No
+
+- Kanban : yes-or-no
+- URL : https://yes-or-no-carjs.sprites.app/
+- Statut : en test
+- Image : yes-or-no.webp
+- Quoi : Un même feu de forêt simulé est rejoué avec et sans le pare-feu proposé par un agent. Un mode libre local permet aussi d'essayer d'autres feux avec un pare-feu fixe, sans proposition de l'agent.
+- Pourquoi : Essayer deux futurs avant de décider.
+
 ### Bagaj
 
 - Kanban : backpack-agent-as-a-service

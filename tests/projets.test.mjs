@@ -11,6 +11,32 @@ import {
 } from "../scripts/projets.mjs";
 
 const source = await readFile("content/projets.md", "utf8");
+test("Yes-or-No is listed with its test status and factory link", async () => {
+  const sections = parseProjets(source);
+  const matches = pageProjets(sections).flatMap((section) => section.projects)
+    .filter((project) => project.kanban === "yes-or-no");
+  assert.equal(matches.length, 1);
+  const project = matches[0];
+  assert.equal(project.title, "Yes-or-No");
+  assert.equal(project.url, "https://yes-or-no-carjs.sprites.app/");
+  assert.equal(project.status, "en test");
+  assert.equal(project.image, "yes-or-no.webp");
+  assert.match(project.quoi, /pare-feu/);
+  assert.match(project.quoi, /local/);
+  assert.match(project.pourquoi, /essayer deux futurs avant de décider/i);
+  assert.deepEqual(factoryProjets(sections).find((p) => p.id === "yes-or-no"), {
+    id: "yes-or-no", name: "Yes-or-No", site: project.url,
+  });
+  assert.ok((await readFile("client/assets/projets/yes-or-no.webp")).length > 0);
+});
+
+test("Vercel redirects only the exact legacy projects route", async () => {
+  const config = JSON.parse(await readFile("vercel.json", "utf8"));
+  assert.deepEqual(config.redirects.filter((r) => r.source.startsWith("/projects")), [
+    { source: "/projects", destination: "/projets", permanent: true },
+  ]);
+});
+
 test("Les grands voyages follows Les histoires and appears in both outputs", async () => {
   const sections = parseProjets(source);
   const projects = pageProjets(sections).flatMap((section) => section.projects);
