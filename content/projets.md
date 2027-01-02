@@ -320,7 +320,7 @@ Aucun décompte de projets dans le texte public.
 
 ### Towako
 
-- Kanban : driving-playground
+- Kanban : towako
 - Logo : towako.webp
 - URL : https://towako.havesomecode.io
 - Statut : en test
